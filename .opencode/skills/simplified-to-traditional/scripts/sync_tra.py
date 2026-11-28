@@ -89,6 +89,9 @@ OVERRIDES = [
     ("麵皮", "面皮"),
     # 261022-hlm-bei-jing-wang: 庚辰本眉批 uses 閑筆, not 閒筆.
     ("忙中閒筆", "忙中閑筆"),
+    # 261119-backup-opencode-sqlite-sessions: database tables, not old watches.
+    ("舊錶 `session`", "舊表 `session`"),
+    ("這也是舊錶仍然值得關注", "這也是舊表仍然值得關注"),
 ]
 
 # One-Simplified-to-many-Traditional forms where OpenCC can pick the wrong
