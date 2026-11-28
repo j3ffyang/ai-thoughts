@@ -38,6 +38,17 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 BASE_DEFAULT = "https://github.com/j3ffyang/ai-thoughts/blob/main/docs/"
 
+
+def _default_out(source: Path, name: str) -> Path:
+    """Where a converter artifact lands.
+
+    docs/ holds articles and their translations only. Every converter output is
+    regenerable, so for an article there it goes to exports/ at the repo root.
+    """
+    if source.parent.name == "docs":
+        return source.parent.parent / "exports" / name
+    return source.with_name(name)
+
 KEEP = {
     "p", "h1", "h2", "h3", "h4", "strong", "em", "b", "i", "code",
     "ul", "ol", "li", "blockquote", "a", "hr", "br",
@@ -345,7 +356,7 @@ def main() -> int:
     ap.add_argument("--image-dir", type=Path, default=None,
                     help="where table PNGs go (default: imgs/linkedin-tables/ beside a docs/ article)")
     ap.add_argument("--out", type=Path, default=None,
-                    help="html output path (default: <source>-linkedin.html, beside the article)")
+                    help="html output path (default: exports/<article>-linkedin.html)")
     ap.add_argument("--base", default=BASE_DEFAULT,
                     help="base URL for relative links")
     ap.add_argument("--no-clip", action="store_true", help="do not touch the clipboard")
@@ -403,7 +414,7 @@ def main() -> int:
     if args.print_html:
         print(fragment)
     else:
-        out = args.out or args.source.with_name(f"{title}-linkedin.html")
+        out = args.out or _default_out(args.source, f"{title}-linkedin.html")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(payload, encoding="utf-8")
         print(f"html:    {out}")

@@ -25,11 +25,11 @@ scripts/md2rich.py docs/261108-hermes-guest-hardening.md
 Output:
 
 ```
-html:    docs/261108-hermes-guest-hardening-linkedin.html
+html:    exports/261108-hermes-guest-hardening-linkedin.html
 clipboard: rich text ready — paste into the article editor
 ```
 
-The HTML lands **beside the article**, named `<article>-linkedin.html`, so the source and its LinkedIn rendering sit together. Both artefacts are gitignored (`*-linkedin.html`, `imgs/linkedin-tables/`) — they are regenerable, and only the Markdown belongs in history.
+The HTML lands in `exports/` at the repo root, named `<article>-linkedin.html`. `docs/` holds articles and their translations only, so converter output — always regenerable — never sits beside the source. Both artefacts are gitignored (`*-linkedin.html`, `imgs/linkedin-tables/`) — they are regenerable, and only the Markdown belongs in history.
 
 Then in the article editor: click into the body, `Ctrl+V`. Images and table screenshots are inside the payload, so nothing is uploaded by hand. If the clipboard owner has died, open the HTML file and copy the rendered page instead — `Ctrl+A`, `Ctrl+C`.
 
