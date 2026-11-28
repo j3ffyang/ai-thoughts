@@ -89,9 +89,11 @@ tail -f ~/.hermes/logs/gateway.log ~/.hermes/logs/errors.log
 ```
 
 ```text
-2026-11-11 23:45:28,754 INFO hermes_plugins.platforms__discord.adapter: [Discord] slash '/status' invoked by user=j3ffyang id=475063352813420566 channel=1568090466938003627 guild=None
-2026-11-11 23:45:29,139 INFO gateway.platforms.base: [Discord] Sending response (411 chars) to 1568090466938003627
+2026-11-11 23:45:28,754 INFO hermes_plugins.platforms__discord.adapter: [Discord] slash '/status' invoked by user=j3ffyang id=UmQucrinLLRFKyVivC channel=RVddGqnLbvVlEpbnIOd guild=None
+2026-11-11 23:45:29,139 INFO gateway.platforms.base: [Discord] Sending response (411 chars) to RVddGqnLbvVlEpbnIOd
 ```
+
+Note: User and channel IDs were replaced with random letters of the same length for privacy. Repeated channel IDs use the same replacement.
 
 Hermes received `/status` and delivered a 411-character response in **0.385 seconds** — comfortably inside Discord's three-second window, with the timeout banner gone.
 

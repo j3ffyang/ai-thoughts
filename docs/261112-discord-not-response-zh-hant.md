@@ -93,9 +93,11 @@ tail -f ~/.hermes/logs/gateway.log ~/.hermes/logs/errors.log
 ```
 
 ```text
-2026-11-11 23:45:28,754 INFO hermes_plugins.platforms__discord.adapter: [Discord] slash '/status' invoked by user=j3ffyang id=475063352813420566 channel=1568090466938003627 guild=None
-2026-11-11 23:45:29,139 INFO gateway.platforms.base: [Discord] Sending response (411 chars) to 1568090466938003627
+2026-11-11 23:45:28,754 INFO hermes_plugins.platforms__discord.adapter: [Discord] slash '/status' invoked by user=j3ffyang id=UmQucrinLLRFKyVivC channel=RVddGqnLbvVlEpbnIOd guild=None
+2026-11-11 23:45:29,139 INFO gateway.platforms.base: [Discord] Sending response (411 chars) to RVddGqnLbvVlEpbnIOd
 ```
+
+註：為保護隱私，使用者 ID 和頻道 ID 已替換為等長隨機字母。同一頻道 ID 的替代值保持一致。
 
 Hermes 收到了 `/status`，並在 **0.385 秒**內送出 411 個字元的回覆——穩穩落在 Discord 的三秒視窗之內，超時橫幅消失了。
 

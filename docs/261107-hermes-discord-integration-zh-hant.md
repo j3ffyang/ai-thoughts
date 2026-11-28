@@ -152,8 +152,10 @@ hermes gateway setup     # choose Discord, paste the token
 
 ```bash
 DISCORD_BOT_TOKEN=your-bot-token
-DISCORD_ALLOWED_USERS=284102345871466496
+DISCORD_ALLOWED_USERS=iSyGVZHuOVUoWiSxQQ
 ```
+
+註：為保護隱私，本文中的使用者 ID 和頻道 ID 使用等長隨機字母替代。同一 ID 的替代值保持一致。使用前，請將這些佔位符替換為真實的數字 Discord ID。
 
 `DISCORD_ALLOWED_USERS` 是一個逗號分隔的**使用者 ID** 列表（Discord 設定 → 高階 → 開啟開發者模式 → 右鍵某個使用者 → Copy User ID）。沒有它——或者沒有 `DISCORD_ALLOWED_ROLES`，也沒有用 `DISCORD_ALLOWED_CHANNELS` 把機器人限制在特定頻道——閘道器會拒絕所有人。
 
@@ -195,7 +197,7 @@ Discord 沒有提供建立頻道的 CLI，所以這一部分是一次圖形介�
 # ~/.hermes/config.yaml — the mode this install runs
 discord:
   no_thread_channels:
-    - 123456789012345678   # <channel id> — reply inline instead of opening a thread
+    - nIPRYfJdaLeMyIdQlN   # <channel id> — reply inline instead of opening a thread
 ```
 
 擴音及頻道本來就地回覆，所以不需要 `no_thread_channels`。如果想讓它在擴音及的同時，每條頂層訊息仍開一個執行緒，加上 `free_response_auto_thread: true`（它需要 `discord.auto_thread`，後者預設開著）。
@@ -232,7 +234,7 @@ hermes gateway status
 
 ```bash
 # ~/.hermes/.env
-DISCORD_ALLOWED_USERS=284102345871466496,198765432109876543
+DISCORD_ALLOWED_USERS=iSyGVZHuOVUoWiSxQQ,BXYHPXhWGCOxkMqCgl
 ```
 
 ```bash
@@ -248,8 +250,8 @@ hermes gateway status
 
 ```bash
 # ~/.hermes/.env
-DISCORD_ALLOWED_CHANNELS=123456789012345678
-DISCORD_IGNORED_CHANNELS=987654321098765432   # optional hard deny
+DISCORD_ALLOWED_CHANNELS=nIPRYfJdaLeMyIdQlN
+DISCORD_IGNORED_CHANNELS=QUtAQJXjsyTZCDeYoq   # optional hard deny
 ```
 
 設定了 `DISCORD_ALLOWED_CHANNELS` 後，機器人只在這些頻道和私信裡回答，別處一律不答。私信不遵守那張列表——使用者允許名單是它們唯一的關卡。

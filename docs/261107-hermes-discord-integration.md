@@ -148,8 +148,10 @@ Manual path — `~/.hermes/.env`:
 
 ```bash
 DISCORD_BOT_TOKEN=your-bot-token
-DISCORD_ALLOWED_USERS=284102345871466496
+DISCORD_ALLOWED_USERS=iSyGVZHuOVUoWiSxQQ
 ```
+
+Note: User and channel IDs in this article use same-length random letters for privacy. Repeated IDs use the same replacement. Replace these placeholders with real numeric Discord IDs before use.
 
 `DISCORD_ALLOWED_USERS` is a comma-separated list of **user IDs** (Discord Settings → Advanced → Developer Mode → right-click a user → Copy User ID). Without it — or `DISCORD_ALLOWED_ROLES`, or `DISCORD_ALLOWED_CHANNELS` scoping the bot to specific channels — the gateway denies everyone.
 
@@ -191,7 +193,7 @@ An install-time permission only sets the ceiling; on a private channel this over
 # ~/.hermes/config.yaml — the mode this install runs
 discord:
   no_thread_channels:
-    - 123456789012345678   # <channel id> — reply inline instead of opening a thread
+    - nIPRYfJdaLeMyIdQlN   # <channel id> — reply inline instead of opening a thread
 ```
 
 A mention-free channel already replies inline, so it needs no `no_thread_channels`. To force one thread per top-level message in one, add `free_response_auto_thread: true` (it needs `discord.auto_thread`, which is on by default).
@@ -228,7 +230,7 @@ Before the first invite, leave **Community** off — no discovery, no vanity lin
 
 ```bash
 # ~/.hermes/.env
-DISCORD_ALLOWED_USERS=284102345871466496,198765432109876543
+DISCORD_ALLOWED_USERS=iSyGVZHuOVUoWiSxQQ,BXYHPXhWGCOxkMqCgl
 ```
 
 ```bash
@@ -244,8 +246,8 @@ hermes gateway status
 
 ```bash
 # ~/.hermes/.env
-DISCORD_ALLOWED_CHANNELS=123456789012345678
-DISCORD_IGNORED_CHANNELS=987654321098765432   # optional hard deny
+DISCORD_ALLOWED_CHANNELS=nIPRYfJdaLeMyIdQlN
+DISCORD_IGNORED_CHANNELS=QUtAQJXjsyTZCDeYoq   # optional hard deny
 ```
 
 With `DISCORD_ALLOWED_CHANNELS` set, the bot answers in those channels and in DMs, and nowhere else. DMs do not honour that list — the user allowlist is their only gate.
