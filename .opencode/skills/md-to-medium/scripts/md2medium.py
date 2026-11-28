@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["markdown", "beautifulsoup4"]
+# dependencies = ["markdown", "beautifulsoup4", "pymdown-extensions"]
 # ///
 """Convert a Markdown article into a Medium paste payload.
 
@@ -216,7 +216,7 @@ def convert(md_text: str, base: str, *, tables: str = "image",
     """
     html = markdown.markdown(
         strip_frontmatter(md_text),
-        extensions=["extra", "sane_lists", "nl2br"],
+        extensions=["extra", "pymdownx.superfences", "sane_lists", "nl2br"],
     )
     soup = BeautifulSoup(html, "html.parser")
     notes: list[str] = []
