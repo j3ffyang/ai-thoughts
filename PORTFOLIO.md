@@ -41,7 +41,7 @@ The rest of the collection — article translation, Traditional-Chinese twin syn
 
 | Repo | Purpose | Articles |
 |------|---------|----------|
-| **[ai-thoughts](https://github.com/negtivspace/ai-thoughts)** | Articles & essays: AI platforms (OpenClaw, Hermes), solo entrepreneurship, privacy, technical deep-dives. Bilingual: English + Simplified/Traditional Chinese | 59 articles |
+| **[ai-thoughts](https://github.com/negtivspace/ai-thoughts)** | Articles & essays: AI platforms (OpenClaw, Hermes), solo entrepreneurship, privacy, technical deep-dives. Bilingual: English + Simplified/Traditional Chinese | 60 articles |
 
 ### Tools & Extensions
 
@@ -51,14 +51,14 @@ The rest of the collection — article translation, Traditional-Chinese twin syn
 
 ## 📝 Latest Articles
 
-1. **["A TradingView MCP: Three Tools Over an Endpoint Nobody Documents"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261111-tradingview-mcp.md)** (Nov 2026)
-2. **["Projecting a Page Onto Another Machine: a Local MCP Over SSH"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261110-projecting-a-page-onto-another-machine.md)** (Nov 2026)
-3. **["The Bot Runs as You: Hardening a ⚕ Hermes Agent for Guests"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261108-hermes-guest-hardening.md)** (Nov 2026)
-4. **["Running a Private ⚕ Hermes Agent on a VPS, Wired to Discord"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261107-hermes-discord-integration.md)** (Nov 2026)
-5. **["Disable the Skills You Will Never Use in Hermes ⚕"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261105-hermes-skill-index.md)** (Nov 2026)
-6. **["What I Tell My Team About AI"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261104-what-i-tell-my-team-about-ai.md)** (Nov 2026)
+1. **["When Hermes Stopped Answering on Discord"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261112-discord-not-response.md)** (Nov 2026)
+2. **["A TradingView MCP: Three Tools Over an Endpoint Nobody Documents"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261111-tradingview-mcp.md)** (Nov 2026)
+3. **["Projecting a Page Onto Another Machine: a Local MCP Over SSH"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261110-projecting-a-page-onto-another-machine.md)** (Nov 2026)
+4. **["The Bot Runs as You: Hardening a ⚕ Hermes Agent for Guests"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261108-hermes-guest-hardening.md)** (Nov 2026)
+5. **["Running a Private ⚕ Hermes Agent on a VPS, Wired to Discord"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261107-hermes-discord-integration.md)** (Nov 2026)
+6. **["Disable the Skills You Will Never Use in Hermes ⚕"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261105-hermes-skill-index.md)** (Nov 2026)
 
-👉 See all 59 articles at **[ai-thoughts/docs](https://github.com/negtivspace/ai-thoughts/tree/main/docs)**
+👉 See all 60 articles at **[ai-thoughts/docs](https://github.com/negtivspace/ai-thoughts/tree/main/docs)**
 
 ---
 
@@ -335,7 +335,7 @@ The rule set is public: [`ai-thoughts/AGENTS.md`](https://github.com/j3ffyang/ai
 ## 🔗 Quick Links
 
 - **GitHub:** [@negtivspace](https://github.com/negtivspace)
-- **Blog:** [ai-thoughts](https://github.com/negtivspace/ai-thoughts) — 59 articles on AI, privacy, and entrepreneurship
+- **Blog:** [ai-thoughts](https://github.com/negtivspace/ai-thoughts) — 60 articles on AI, privacy, and entrepreneurship
 - **Gists & Experiments:** [Personal gists](https://gist.github.com/j3ffyang)
 
 ---
@@ -362,7 +362,7 @@ npm run build  # or load the extension manually in Chrome
 ```bash
 git clone https://github.com/negtivspace/ai-thoughts
 cd docs
-# 59 articles: AI platforms, privacy, solo entrepreneurship, technical deep-dives
+# 60 articles: AI platforms, privacy, solo entrepreneurship, technical deep-dives
 ```
 
 ---
@@ -373,4 +373,4 @@ Most repos are **MIT License** — see individual repos for details.
 
 ---
 
-**Last Updated:** November 21, 2026 | Tracking: 6 active repos, 59 published articles, 20+ published skills
+**Last Updated:** November 28, 2026 | Tracking: 6 active repos, 60 published articles, 20+ published skills

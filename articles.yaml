@@ -632,3 +632,10 @@ rows:
       - { label: "projecting-a-page-onto-another-machine", path: "docs/261110-projecting-a-page-onto-another-machine-zh-hans.md", lang: zh, label_zh: "把页面投射到另一台机器" }
     desc_en: "Projecting a Plex page fullscreen onto a second laptop over SSH — the four faults behind a one-line goal (a poisoned DNS answer, Firefox's missing proxy flag, Hyprland's Lua dispatchers, v2rayN's X11 dependency), a fifth silent-page symptom, and the 390-line local MCP that hides them"
     desc_zh: "把 Plex 页面全屏投射到第二台笔记本、走 SSH——一句话目标背后的四个故障（被污染的 DNS 应答、Firefox 缺少代理开关、Hyprland 的 Lua 派发器、v2rayN 只支持 X11）、第五个静音症状，以及把这些都藏起来的 390 行本地 MCP"
+  - section: hermes
+    status: published
+    links:
+      - { label: "hermes-discord-timeout", path: "docs/261112-discord-not-response.md", lang: en }
+      - { label: "hermes-discord-timeout", path: "docs/261112-discord-not-response-zh-hans.md", lang: zh, label_zh: "当 Hermes 在 Discord 上不再回应" }
+    desc_en: "Diagnosing a Discord slash command that stopped answering — a systemd user service torn down with every SSH logout, the manager PID that gave it away, a 5 s restart against Discord's 3 s window, and the one command that fixed it; with a blueprint infographic"
+    desc_zh: "排查 Discord 斜杠命令不再应答——systemd 用户服务随每次 SSH 注销被拆掉、暴露问题的管理器 PID 变化、5 秒重启撞上 3 秒窗口，以及一条修好它的命令；附蓝图风格信息图"
