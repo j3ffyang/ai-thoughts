@@ -7,6 +7,14 @@ name: ClawHub Skill Sync
 on:
   workflow_dispatch:
     inputs:
+      skill:
+        description: "Exact skill folder name, or ALL for an approved bulk release"
+        type: string
+        required: true
+      source_sha:
+        description: "Full source commit SHA; use the same SHA for preview and publish"
+        type: string
+        required: true
       dry_run:
         description: "Preview only — do not publish to ClawHub"
         type: boolean
@@ -14,6 +22,12 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  SELECTED_SKILL: ${{ inputs.skill }}
+  SOURCE_COMMIT: ${{ inputs.source_sha }}
+
+concurrency:
+  group: clawhub-skill-sync
+  cancel-in-progress: false
 
 jobs:
   dry-run:
@@ -24,6 +38,16 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+
+      - name: Validate source revision and scope
+        run: |
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$SOURCE_COMMIT" ]]
+          [[ "$SELECTED_SKILL" == ALL || "$SELECTED_SKILL" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
+          [[ "$SELECTED_SKILL" == ALL || -f ".opencode/skills/$SELECTED_SKILL/SKILL.md" ]]
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
@@ -44,7 +68,12 @@ jobs:
         env:
           SOURCE_REPOSITORY: ${{ github.repository }}
           SOURCE_REF: ${{ github.ref }}
-        run: python3 scripts/clawhub_publish.py --dry-run
+        run: |
+          if [[ "$SELECTED_SKILL" == ALL ]]; then
+            python3 scripts/clawhub_publish.py --all --dry-run
+          else
+            python3 scripts/clawhub_publish.py --skill "$SELECTED_SKILL" --dry-run
+          fi
 
   publish:
     if: github.repository_owner == 'j3ffyang' && !inputs.dry_run
@@ -54,6 +83,16 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+
+      - name: Validate source revision and scope
+        run: |
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$SOURCE_COMMIT" ]]
+          [[ "$SELECTED_SKILL" == ALL || "$SELECTED_SKILL" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
+          [[ "$SELECTED_SKILL" == ALL || -f ".opencode/skills/$SELECTED_SKILL/SKILL.md" ]]
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
@@ -95,4 +134,9 @@ jobs:
         env:
           SOURCE_REPOSITORY: ${{ github.repository }}
           SOURCE_REF: ${{ github.ref }}
-        run: python3 scripts/clawhub_publish.py
+        run: |
+          if [[ "$SELECTED_SKILL" == ALL ]]; then
+            python3 scripts/clawhub_publish.py --all
+          else
+            python3 scripts/clawhub_publish.py --skill "$SELECTED_SKILL"
+          fi
