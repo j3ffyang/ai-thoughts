@@ -46,6 +46,17 @@ MAX_IMAGES = 4
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 BASE = "https://github.com/j3ffyang/ai-thoughts/blob/main/docs/"
 
+
+def _default_out(source: Path, name: str) -> Path:
+    """Where a converter artifact lands.
+
+    docs/ holds articles and their translations only. Every converter output is
+    regenerable, so for an article there it goes to exports/ at the repo root.
+    """
+    if source.parent.name == "docs":
+        return source.parent.parent / "exports" / name
+    return source.with_name(name)
+
 # Code points X counts as two: CJK, Hangul, kana, full-width forms, emoji.
 WEIGHT2 = (
     (0x1100, 0x115F), (0x2E80, 0x303E), (0x3041, 0x33FF),
@@ -56,6 +67,13 @@ WEIGHT2 = (
 )
 
 FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.S)
+# The zh twins carry a script cross-link and a 原文 line at the top. They
+# belong to the repo file, not to a thread; a post that opens with two GitHub
+# URLs reads like a mistake.
+TRANSLATION_HEADER = re.compile(
+    r"^(?:>\s*)?(?:繁体版|簡體版|简体版)：.*$\n?|^\*\*原文：\*\*.*$\n?",
+    re.M,
+)
 URL_RE = re.compile(r"https?://[^\s<>\"']+")
 TRAILING = ".,;:!?)]}'\""
 
@@ -240,17 +258,41 @@ def render_block_png(tag: Tag, out: Path, kind: str) -> None:
         leftover.unlink(missing_ok=True)
 
 
+_CJK_RANGES = (
+    (0x2E80, 0x2FFF), (0x3000, 0x303F), (0x3040, 0x30FF),
+    (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF),
+    (0xFE30, 0xFE4F), (0xFF00, 0xFFEF),
+)
+
+
+def _is_cjk(ch: str) -> bool:
+    if not ch:
+        return False
+    o = ord(ch)
+    return any(lo <= o <= hi for lo, hi in _CJK_RANGES)
+
+
 def split_sentences(text: str) -> list[str]:
-    parts = re.split(r"(?<=[.!?])\s+", text)
-    return [p for p in parts if p]
+    # English sentences end with .!? and then whitespace; Chinese ones end with
+    # 。！？； and take no space, so the lookbehind has to fire on its own.
+    parts = re.split(r"(?<=[.!?])\s+|(?<=[。！？；])", text)
+    return [p.strip() for p in parts if p.strip()]
 
 
-def pack(chunks: list[str], limit: int, sep: str) -> list[str]:
+def pack(chunks: list[str], limit: int, sep: str, *, cjk: bool = False) -> list[str]:
     """Greedily join chunks under the limit; never drop a chunk."""
+    def join(a: str, b: str) -> str:
+        if not a:
+            return b
+        # A space between two Chinese sentences is a typo, not a separator.
+        if cjk and (_is_cjk(a[-1]) or _is_cjk(b[0])):
+            return a + b
+        return f"{a}{sep}{b}"
+
     out: list[str] = []
     current = ""
     for chunk in chunks:
-        candidate = f"{current}{sep}{chunk}" if current else chunk
+        candidate = join(current, chunk)
         if weighted_len(candidate) <= limit:
             current = candidate
             continue
@@ -263,7 +305,7 @@ def pack(chunks: list[str], limit: int, sep: str) -> list[str]:
         words = chunk.split(" ")
         piece = ""
         for word in words:
-            cand = f"{piece} {word}" if piece else word
+            cand = join(piece, word)
             if weighted_len(cand) <= limit:
                 piece = cand
                 continue
@@ -291,7 +333,7 @@ def split_block(text: str, limit: int) -> list[str]:
     """
     if "\n" in text:
         return pack(text.split("\n"), limit, "\n")
-    return pack(split_sentences(text), limit, " ")
+    return pack(split_sentences(text), limit, " ", cjk=True)
 
 
 def _hard_cut(word: str, limit: int) -> str:
@@ -308,7 +350,7 @@ def convert(md_text: str, source_dir: Path, limit: int = DEFAULT_LIMIT,
             image_dir: Path | None = None, stem: str = "block"
             ) -> tuple[list[Post], list[str]]:
     html = markdown.markdown(
-        FRONTMATTER.sub("", md_text, count=1),
+        TRANSLATION_HEADER.sub("", FRONTMATTER.sub("", md_text, count=1)),
         extensions=["extra", "sane_lists", "nl2br"],
     )
     soup = BeautifulSoup(html, "html.parser")
@@ -357,7 +399,7 @@ def convert(md_text: str, source_dir: Path, limit: int = DEFAULT_LIMIT,
             pieces = split_block(text, budget)
 
         for piece in pieces:
-            candidate = f"{current.text}\n\n{piece}" if current.text else piece
+            candidate = f"{current.text}\n{piece}" if current.text else piece
             if weighted_len(candidate) <= budget:
                 current.text = candidate
                 continue
@@ -546,7 +588,7 @@ def main() -> int:
     if args.print_text or (args.at is not None and not args.post):
         print(thread)
     elif args.at is None:
-        out = args.out or args.source.with_name(f"{args.source.stem}-twitter.txt")
+        out = args.out or _default_out(args.source, f"{args.source.stem}-twitter.txt")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(thread + "\n", encoding="utf-8")
         print(f"thread:  {out}")

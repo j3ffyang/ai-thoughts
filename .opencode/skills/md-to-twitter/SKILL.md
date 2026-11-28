@@ -27,7 +27,7 @@ scripts/md2twitter.py docs/261111-skill-vs-mcp.md
 
 From the repo root, prefix the skill directory: `.opencode/skills/md-to-twitter/scripts/md2twitter.py`. The bare `scripts/…` form assumes the skill directory is the working directory.
 
-Output: `docs/261111-skill-vs-mcp-twitter.txt`, a numbered thread. Each post is separated by `---`, and any image the post carries is listed under it.
+Output: `exports/261111-skill-vs-mcp-twitter.txt`, a numbered thread. Each post is separated by `---`, and any image the post carries is listed under it.
 
 ```
 posts:   64  (1 image(s))
@@ -68,13 +68,24 @@ Signing is OAuth 1.0a HMAC-SHA1. Neither the JSON body nor the multipart body is
 | flag | what it does |
 | --- | --- |
 | *(default)* | thread at 280 weighted characters |
-| `--limit N` | custom ceiling; `--limit 25000` produces a single long post |
+| `--limit N` | custom ceiling; `--limit 25000` produces a single long post — **X Premium only** |
 | `--number` | prefix each post with `n/N` |
 | `--at N` | act on post N only: print it, or with `--post`, send just that one |
 | `--reply-to ID` | chain this post under an existing tweet |
 | `--code image` | screenshot each code block to PNG and attach it |
 | `--tables image` | screenshot each table to PNG and attach it |
 | `--image-dir DIR` | where block PNGs go (default `imgs/twitter-blocks/` beside a `docs/` article) |
+
+**The long post needs X Premium.** A free account cannot exceed 280 characters per post — the composer refuses the paste, even though the file itself is valid. With Premium, `--limit 25000` produces one post carrying the whole article: a 2,300-word piece lands around 6,900 weighted characters, far under the 25,000 ceiling. Premium also allows four images per post, which is how the infographic gets attached.
+
+Always pass `--out` on that run. The default filename is `<article>-twitter.txt` — exactly what the thread mode writes — so `--limit 25000` without `--out` silently overwrites the thread with a single long post:
+
+```sh
+md2twitter.py docs/<article>.md --limit 25000 --out exports/<article>-long.txt
+sed '/^  \[image:/d' exports/<article>-long.txt | wl-copy
+```
+
+The `sed` removes the trailing `  [image: …]` note the file appends; the image itself is uploaded by hand.
 
 ## Code and tables
 
@@ -133,6 +144,10 @@ The script does not summarise. Condensing 13,500 characters into a readable thre
 | image types | png, jpeg, webp, gif |
 
 Weighted counting follows X's rules: most characters cost 1, CJK and emoji cost 2, and every URL costs 23 however long it is. A Chinese article therefore produces roughly twice as many posts as the same article in English.
+
+A Chinese source is split at `。！？；` as well as at `. ! ?`, and adjacent CJK pieces are joined without a space, so a post ends on a sentence boundary instead of mid-phrase. The `繁体版` / `簡體版` cross-link and the `**原文：**` line at the top of a translated file are dropped before conversion — they point at the repo file, and keeping them opened the thread with two GitHub URLs.
+
+Source blocks are packed with a single newline, not a blank line. A post therefore reads as one continuous piece; joining with a blank line left four-block posts looking like scattered fragments.
 
 ## Known edges
 
