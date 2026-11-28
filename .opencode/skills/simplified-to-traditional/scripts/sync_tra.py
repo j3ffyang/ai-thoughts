@@ -87,6 +87,8 @@ OVERRIDES = [
     ("餘閱", "余閱"),
     ("薛姨媽雲", "薛姨媽云"),
     ("麵皮", "面皮"),
+    # 261022-hlm-bei-jing-wang: 庚辰本眉批 uses 閑筆, not 閒筆.
+    ("忙中閒筆", "忙中閑筆"),
 ]
 
 # One-Simplified-to-many-Traditional forms where OpenCC can pick the wrong
