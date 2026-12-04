@@ -114,6 +114,13 @@ rows:
   - section: second-brain
     status: published
     links:
+      - { label: "What a Session Forgets", path: "docs/261119-codify-work-skill.md", lang: en }
+      - { label: "codify-work-skill", path: "docs/261119-codify-work-skill-zh-hans.md", lang: zh, label_zh: "一场会话结束后，什么会被忘掉？" }
+    desc_en: "A two-session test of codify-work: can a fresh agent repeat a task without being given the same correction?"
+    desc_zh: "用两次会话测试 codify-work：不用再纠正一次，新的智能体还能把同一件事做对吗？"
+  - section: second-brain
+    status: published
+    links:
       - { label: "2nd-brain-design", path: "docs/260710-2nd-brain-design.md", lang: en }
     desc_en: "Design doc for an AI-powered bilingual knowledge assistant (\"2nd Brain\") on Obsidian — architecture, milestones, and tech stack"
     desc_zh: "基于Obsidian的中英双语AI知识助手（\"第二大脑\"）设计文档——架构、里程碑与技术栈"
