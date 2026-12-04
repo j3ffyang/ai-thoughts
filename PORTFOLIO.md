@@ -67,6 +67,8 @@ The rest of the collection — article translation, Traditional-Chinese twin syn
 *Timeline is editorial — edit it directly in `scripts/portfolio_template.md`, then regenerate.*
 
 ### Q4 2026 (Current)
+- **Dec 4:** Published [What a Session Forgets](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261119-codify-work-skill.md)
+- **Dec 4:** Added `--visible-links` to the LinkedIn Markdown converter
 - **Nov 17:** Published "A Skill or an MCP Server? Two Ways to Give an Agent a Trick"
 - **Nov 17:** Published "Projecting a Page Onto Another Machine: a Local MCP Over SSH"
 - **Nov 12:** Published "A TradingView MCP: Three Tools Over an Endpoint Nobody Documents"
