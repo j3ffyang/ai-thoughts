@@ -179,6 +179,14 @@ rows:
   - section: personal
     status: published
     links:
+      - { label: "Your OpenCode Conversations Are One SQLite File", path: "docs/261119-backup-opencode-sqlite-sessions.md", lang: en }
+      - { label: "OpenCode SQLite backup (Simplified Chinese)", path: "docs/261119-backup-opencode-sqlite-sessions-zh-hans.md", lang: zh, label_zh: "OpenCode：你的所有对话，都在一个 SQLite 文件里（简体）" }
+      - { label: "OpenCode SQLite backup (Traditional Chinese)", path: "docs/261119-backup-opencode-sqlite-sessions-zh-hant.md", lang: zh, label_zh: "OpenCode：你的所有對話，都在一個 SQLite 檔案裡（繁體）" }
+    desc_en: "Back up a live OpenCode SQLite database, verify the restored conversations, and fix session paths after moving projects."
+    desc_zh: "备份正在使用的 OpenCode SQLite 数据库，验证恢复后的对话，并在迁移项目后修正会话路径。"
+  - section: personal
+    status: published
+    links:
       - { label: "lossless-pptx-extraction", path: "docs/260919-lossless-pptx-extraction.md", lang: en }
       - { label: "lossless-pptx-extraction", path: "docs/260919-lossless-pptx-extraction-chn.md", lang: zh, label_zh: "无损提取 PPTX" }
     desc_en: "Engineering deep-dive: extracting PowerPoint decks into full-data Markdown — OOXML shape walking, content vs layout chrome vs unrenderable objects, a 5-point losslessness audit, and why the pipeline stays local instead of running in CI"

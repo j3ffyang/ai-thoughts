@@ -22,7 +22,29 @@
 | [ollama-gpu](docs/260716-ollama-gpu.md) | 在Arch Linux上以AMD GPU（GPD Win 4）运行Ollama——排查GPU利用率过低并切换到ROCm版本 |
 | [2nd-brain-design](docs/260710-2nd-brain-design.md) | 基于Obsidian的中英双语AI知识助手（"第二大脑"）设计文档——架构、里程碑与技术栈 |
 
-### 二、Hermes Agent ⚕
+### 二、个人技术、隐私与游戏
+
+| 文章 | 简介 |
+|---|---|
+| [Your OpenCode Conversations Are One SQLite File](docs/261119-backup-opencode-sqlite-sessions.md) · [OpenCode：你的所有对话，都在一个 SQLite 文件里（简体）](docs/261119-backup-opencode-sqlite-sessions-zh-hans.md) · [OpenCode：你的所有對話，都在一個 SQLite 檔案裡（繁體）](docs/261119-backup-opencode-sqlite-sessions-zh-hant.md) | 备份正在使用的 OpenCode SQLite 数据库，验证恢复后的对话，并在迁移项目后修正会话路径。 |
+| [projecting-a-page-onto-another-machine](docs/261110-projecting-a-page-onto-another-machine.md) · [把页面投射到另一台机器](docs/261110-projecting-a-page-onto-another-machine-zh-hans.md) | 把 Plex 页面全屏投射到第二台笔记本、走 SSH——一句话目标背后的四个故障（被污染的 DNS 应答、Firefox 缺少代理开关、Hyprland 的 Lua 派发器、v2rayN 只支持 X11）、第五个静音症状，以及把这些都藏起来的 390 行本地 MCP |
+| [medical-record-review](docs/261021-medical-record-review.md) · [智能体可以审计的健康档案](docs/261021-medical-record-review-zh-hans.md) | 一套两层技能，用于 AI 辅助复阅个人与家庭病历：只追加的数据行、冲突协议、变更闸门、证据分级——以及它仍然做不到什么的诚实清单 |
+| [cursor-to-vscodium](docs/261014-cursor-to-vscodium.md) · [用一个最小化的 VSCodium AppImage 取代 Cursor](docs/261014-cursor-to-vscodium-zh-hans.md) | 用 VSCodium AppImage 加三个 Open VSX 扩展取代 Cursor——文件树里的 git 状态标记、Vim 键位、内置预览中的 Mermaid 与本地 PlantUML；为什么 Cursor 的强制智能体与后端路由才是真正的问题、还剩多少遥测面、让编辑器保持惰性的设置，以及诚实的 795 MiB Electron 体积与一步卸载；附视觉总结信息图 |
+| [unix-is-art](docs/261011-unix-is-art.md) · [Unix 是艺术](docs/261011-unix-is-art-zh-hans.md) | 一篇把 Unix 哲学当作美学的个人随笔——它从 1974 到 2004 年的历史（Thompson 与 Ritchie、McIlroy、Kernighan 与 Pike、Raymond）、它背后的思想与对它的批评、对 Dennis Ritchie 的纪念，以及 Unix 如何塑造了我 |
+| [secret-handling](docs/261009-secret-handling.md) · [把机密挡在 Git 之外](docs/261009-secret-handling-zh-hans.md) | 一份让机密远离 git 的简短清单——为什么已提交的机密就已泄露、该补上哪些 .gitignore 模式、该在哪里声明政策（README、AGENTS.md），以及三条用来验证没有东西在藏匿的命令；附视觉总结信息图 |
+| [encrypt-linux](docs/261002-encrypt-linux.md) · [加密 Linux：从一次入侵到 LUKS 与 Veracrypt](docs/261002-encrypt-linux-zh-hans.md) | 一段个人 Linux 安全故事——20 多年前的一次入侵如何把我从检测篡改（tripwire）推向预防它：LUKS 全盘加密（xfs 根分区、明文的 /boot）、Veracrypt USB 卷、威胁模型及其诚实的边界、AES-NI 开销、TRIM，以及两块加密磁盘之间的每日 rsync 备份；附视觉总结信息图 |
+| [brisova-malware-analysis](docs/260929-brisova-malware-analysis.md) · [Brisova 恶意构建期载荷剖析](docs/260929-brisova-malware-analysis-chn.md) | 剖析一次恶意 GitHub 仓库邀请：一个混淆的 Tailwind/PostCSS 插件在构建期执行 npm install sql.js socket.io-client form-data axios，并加载 C2/凭据窃取工具集——含静态分析与沙箱动态分析、零信任处置策略及完整 IoC；附视觉总结信息图 |
+| [play-rdr2-with-opencode](docs/260921-play-rdr2-with-opencode.md) · [和 AI 智能体一起玩《荒野大镖客 2》](docs/260921-play-rdr2-with-opencode-chn.md) | 和 AI 智能体一起玩《荒野大镖客 2》——在 OpenCode 中用自定义技能与 AGENTS.md 记录一次通关，运行于 Arch Linux + Steam/Proton |
+| [rdr2-ch2-playthrough-notes](docs/260921-rdr2-ch2-playthrough.md) · [《荒野大镖客 2》第二章通关笔记](docs/260921-rdr2-ch2-playthrough-chn.md) | 工作参考：《荒野大镖客 2》第二章通关笔记——金条、传奇动物、饰品、抢劫与挑战，由 rdr2-playthrough 技能维护 |
+| [lossless-pptx-extraction](docs/260919-lossless-pptx-extraction.md) · [无损提取 PPTX](docs/260919-lossless-pptx-extraction-chn.md) | 工程深潜：把 PowerPoint 演示文稿完整提取为 Markdown——OOXML 形状遍历、内容与版式装饰及不可渲染对象的区分、五点无损审计，以及为何这条流水线选择本地运行而非 CI |
+| [happy-birthday-linux](docs/260828-happy-birthday-linux-from-aix-to-arch.md) · [生日快乐，Linux](docs/260828-happy-birthday-linux-from-aix-to-arch-chn.md) | 三十五年的 Linux 个人旅程——从 IBM 的 AIX 起步、被入侵后养成安全习惯、兜兜转转的发行版岁月最终停在 Arch，如今每一台机器都是 Arch Linux；附视觉总结信息图 |
+| [arch-hyprland-gpd-win4-egpu](docs/260807-gpd-dual-amd-gpu.md) · [arch-hyprland-gpd-win4-egpu_chn](docs/260807-gpd-dual-amd-gpu-chn.md) | 掌机上的双 AMD GPU（iGPU + eGPU，OCuLink 连接 RX 7600M XT）渲染卸载指南——验证命令、稳定 DRM 符号链接与调整日志 |
+| [brave-browser-privacy](docs/260706-brave-post.md) | 为什么我选择Brave的深度分析：本地密钥管理、Shields隐私防护、WebRTC控制与Tor集成（英文） |
+| [brave-browser-privacy](docs/260706-brave-post-chn.md) | 為什麼我開始使用Brave的深度分析：本地密鑰管理、隱私防護、WebRTC控制及Tor整合（繁體中文） |
+| [immutable-os-strategy](docs/260622-immutable-os.md) | "不可变操作系统"选型策略——为何一位使用Linux四分之一世纪的老用户坚持原生Arch与Debian LTS，而非Bazzite/Silverblue |
+| [dcs-joystick-tuning](docs/260620-dcs-joystick-tuning.md) | DCS World新手入门指南：VKB Gladiator NXT EVO摇杆 + 无数字键盘的键位映射、游戏模式飞行与摇杆轴调校 |
+
+### 三、Hermes Agent ⚕
 
 | 文章 | 简介 |
 |---|---|
@@ -50,7 +72,7 @@
 | [hermes-openrouter-elephant-alpha](docs/260414-hermes-elephant-alpha.md) | 将Hermes接入OpenRouter免费Elephant-Alpha模型的实操指南（作为OpenClaw的替代方案），含WhatsApp集成与多用户配置 |
 | [hermes-openrouter-elephant-alpha_chn](docs/260414-hermes-elephant-alpha-chn.md) | 使用 Hermes 连接 OpenRouter 免费 Elephant-Alpha 模型的配置指南（简体中文） |
 
-### 三、跨平台与比较
+### 四、跨平台与比较
 
 | 文章 | 简介 |
 |---|---|
@@ -76,27 +98,6 @@
 | [opencode-vs-claude-code](docs/260513-choose-cc-opencode.md) | OpenCode与Claude Code的比较：用于运行Claude Opus和其他模型（中英双语） |
 | [opencode-vs-claude-code_chn](docs/260513-choose-cc-opencode-chn.md) | OpenCode 与 Claude Code 对比（简体中文） |
 | [engageOpenClaw](docs/260420-engage-openclaw.md) | 使用OpenClaw与Hermes三个月后的复盘：多步骤AI任务编排与章节配图生成工作流 |
-
-### 四、个人技术、隐私与游戏
-
-| 文章 | 简介 |
-|---|---|
-| [projecting-a-page-onto-another-machine](docs/261110-projecting-a-page-onto-another-machine.md) · [把页面投射到另一台机器](docs/261110-projecting-a-page-onto-another-machine-zh-hans.md) | 把 Plex 页面全屏投射到第二台笔记本、走 SSH——一句话目标背后的四个故障（被污染的 DNS 应答、Firefox 缺少代理开关、Hyprland 的 Lua 派发器、v2rayN 只支持 X11）、第五个静音症状，以及把这些都藏起来的 390 行本地 MCP |
-| [medical-record-review](docs/261021-medical-record-review.md) · [智能体可以审计的健康档案](docs/261021-medical-record-review-zh-hans.md) | 一套两层技能，用于 AI 辅助复阅个人与家庭病历：只追加的数据行、冲突协议、变更闸门、证据分级——以及它仍然做不到什么的诚实清单 |
-| [cursor-to-vscodium](docs/261014-cursor-to-vscodium.md) · [用一个最小化的 VSCodium AppImage 取代 Cursor](docs/261014-cursor-to-vscodium-zh-hans.md) | 用 VSCodium AppImage 加三个 Open VSX 扩展取代 Cursor——文件树里的 git 状态标记、Vim 键位、内置预览中的 Mermaid 与本地 PlantUML；为什么 Cursor 的强制智能体与后端路由才是真正的问题、还剩多少遥测面、让编辑器保持惰性的设置，以及诚实的 795 MiB Electron 体积与一步卸载；附视觉总结信息图 |
-| [unix-is-art](docs/261011-unix-is-art.md) · [Unix 是艺术](docs/261011-unix-is-art-zh-hans.md) | 一篇把 Unix 哲学当作美学的个人随笔——它从 1974 到 2004 年的历史（Thompson 与 Ritchie、McIlroy、Kernighan 与 Pike、Raymond）、它背后的思想与对它的批评、对 Dennis Ritchie 的纪念，以及 Unix 如何塑造了我 |
-| [secret-handling](docs/261009-secret-handling.md) · [把机密挡在 Git 之外](docs/261009-secret-handling-zh-hans.md) | 一份让机密远离 git 的简短清单——为什么已提交的机密就已泄露、该补上哪些 .gitignore 模式、该在哪里声明政策（README、AGENTS.md），以及三条用来验证没有东西在藏匿的命令；附视觉总结信息图 |
-| [encrypt-linux](docs/261002-encrypt-linux.md) · [加密 Linux：从一次入侵到 LUKS 与 Veracrypt](docs/261002-encrypt-linux-zh-hans.md) | 一段个人 Linux 安全故事——20 多年前的一次入侵如何把我从检测篡改（tripwire）推向预防它：LUKS 全盘加密（xfs 根分区、明文的 /boot）、Veracrypt USB 卷、威胁模型及其诚实的边界、AES-NI 开销、TRIM，以及两块加密磁盘之间的每日 rsync 备份；附视觉总结信息图 |
-| [brisova-malware-analysis](docs/260929-brisova-malware-analysis.md) · [Brisova 恶意构建期载荷剖析](docs/260929-brisova-malware-analysis-chn.md) | 剖析一次恶意 GitHub 仓库邀请：一个混淆的 Tailwind/PostCSS 插件在构建期执行 npm install sql.js socket.io-client form-data axios，并加载 C2/凭据窃取工具集——含静态分析与沙箱动态分析、零信任处置策略及完整 IoC；附视觉总结信息图 |
-| [play-rdr2-with-opencode](docs/260921-play-rdr2-with-opencode.md) · [和 AI 智能体一起玩《荒野大镖客 2》](docs/260921-play-rdr2-with-opencode-chn.md) | 和 AI 智能体一起玩《荒野大镖客 2》——在 OpenCode 中用自定义技能与 AGENTS.md 记录一次通关，运行于 Arch Linux + Steam/Proton |
-| [rdr2-ch2-playthrough-notes](docs/260921-rdr2-ch2-playthrough.md) · [《荒野大镖客 2》第二章通关笔记](docs/260921-rdr2-ch2-playthrough-chn.md) | 工作参考：《荒野大镖客 2》第二章通关笔记——金条、传奇动物、饰品、抢劫与挑战，由 rdr2-playthrough 技能维护 |
-| [lossless-pptx-extraction](docs/260919-lossless-pptx-extraction.md) · [无损提取 PPTX](docs/260919-lossless-pptx-extraction-chn.md) | 工程深潜：把 PowerPoint 演示文稿完整提取为 Markdown——OOXML 形状遍历、内容与版式装饰及不可渲染对象的区分、五点无损审计，以及为何这条流水线选择本地运行而非 CI |
-| [happy-birthday-linux](docs/260828-happy-birthday-linux-from-aix-to-arch.md) · [生日快乐，Linux](docs/260828-happy-birthday-linux-from-aix-to-arch-chn.md) | 三十五年的 Linux 个人旅程——从 IBM 的 AIX 起步、被入侵后养成安全习惯、兜兜转转的发行版岁月最终停在 Arch，如今每一台机器都是 Arch Linux；附视觉总结信息图 |
-| [arch-hyprland-gpd-win4-egpu](docs/260807-gpd-dual-amd-gpu.md) · [arch-hyprland-gpd-win4-egpu_chn](docs/260807-gpd-dual-amd-gpu-chn.md) | 掌机上的双 AMD GPU（iGPU + eGPU，OCuLink 连接 RX 7600M XT）渲染卸载指南——验证命令、稳定 DRM 符号链接与调整日志 |
-| [brave-browser-privacy](docs/260706-brave-post.md) | 为什么我选择Brave的深度分析：本地密钥管理、Shields隐私防护、WebRTC控制与Tor集成（英文） |
-| [brave-browser-privacy](docs/260706-brave-post-chn.md) | 為什麼我開始使用Brave的深度分析：本地密鑰管理、隱私防護、WebRTC控制及Tor整合（繁體中文） |
-| [immutable-os-strategy](docs/260622-immutable-os.md) | "不可变操作系统"选型策略——为何一位使用Linux四分之一世纪的老用户坚持原生Arch与Debian LTS，而非Bazzite/Silverblue |
-| [dcs-joystick-tuning](docs/260620-dcs-joystick-tuning.md) | DCS World新手入门指南：VKB Gladiator NXT EVO摇杆 + 无数字键盘的键位映射、游戏模式飞行与摇杆轴调校 |
 
 ### 五、历史、文化与哲思
 

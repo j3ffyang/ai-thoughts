@@ -21,7 +21,28 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [ollama-gpu](docs/260716-ollama-gpu.md) | Running Ollama on Arch Linux with AMD GPUs (GPD Win 4) — diagnosing low GPU utilization and switching to the ROCm build |
 | [2nd-brain-design](docs/260710-2nd-brain-design.md) | Design doc for an AI-powered bilingual knowledge assistant ("2nd Brain") on Obsidian — architecture, milestones, and tech stack |
 
-### II. Hermes Agent ⚕
+### II. Personal Tech, Privacy & Gaming
+
+| Article | Description |
+|---|---|
+| [Your OpenCode Conversations Are One SQLite File](docs/261119-backup-opencode-sqlite-sessions.md) | Back up a live OpenCode SQLite database, verify the restored conversations, and fix session paths after moving projects. |
+| [projecting-a-page-onto-another-machine](docs/261110-projecting-a-page-onto-another-machine.md) | Projecting a Plex page fullscreen onto a second laptop over SSH — the four faults behind a one-line goal (a poisoned DNS answer, Firefox's missing proxy flag, Hyprland's Lua dispatchers, v2rayN's X11 dependency), a fifth silent-page symptom, and the 390-line local MCP that hides them |
+| [medical-record-review](docs/261021-medical-record-review.md) | A two-layer skill for AI-assisted review of personal and family medical records: append-only data, conflict protocol, change gate, evidence grading — and the honest list of what it still cannot do |
+| [cursor-to-vscodium](docs/261014-cursor-to-vscodium.md) | Replacing Cursor with a VSCodium AppImage and three Open VSX extensions — git status tags in the file tree, Vim keys, Mermaid in the built-in preview and local PlantUML; why Cursor's forced agent and backend routing are the real problem, what telemetry surface remains, the settings that make the editor inert, and an honest 795 MiB Electron footprint with a one-step uninstall; with a visual summary infographic |
+| [unix-is-art](docs/261011-unix-is-art.md) | A personal essay on the Unix philosophy as an aesthetic — its history from 1974 to 2004 (Thompson and Ritchie, McIlroy, Kernighan and Pike, Raymond), the ideas behind it and the critics of it, a remembrance of Dennis Ritchie, and what Unix made me |
+| [secret-handling](docs/261009-secret-handling.md) | A short checklist for keeping secrets out of git — why a committed secret is already compromised, the .gitignore patterns to add, where to state the policy (README, AGENTS.md), and three commands to verify nothing is hiding; with a visual summary infographic |
+| [encrypt-linux](docs/261002-encrypt-linux.md) | A personal Linux security story — how a break-in 20+ years ago pushed me from detecting tampering (tripwire) to preventing it: LUKS full-disk encryption (xfs root, cleartext /boot), Veracrypt USB volumes, the threat model and its honest limits, AES-NI overhead, TRIM, and a daily rsync backup between two encrypted disks; with a visual summary infographic |
+| [brisova-malware-analysis](docs/260929-brisova-malware-analysis.md) | Anatomy of a malicious GitHub repo invite: an obfuscated Tailwind/PostCSS plugin that runs npm install sql.js socket.io-client form-data axios at build time and loads a C2/credential-stealer toolset — static and sandboxed dynamic analysis, a zero-trust handling strategy, and full IoCs; with a visual summary infographic |
+| [play-rdr2-with-opencode](docs/260921-play-rdr2-with-opencode.md) | Playing Red Dead Redemption 2 with an AI agent — documenting a playthrough in OpenCode with a custom skill and an AGENTS.md, on Arch Linux via Steam/Proton |
+| [rdr2-ch2-playthrough-notes](docs/260921-rdr2-ch2-playthrough.md) | Working reference: RDR2 Chapter 2 playthrough notes — gold bars, legendary animals, trinkets, robberies, and challenges, maintained with the rdr2-playthrough skill |
+| [lossless-pptx-extraction](docs/260919-lossless-pptx-extraction.md) | Engineering deep-dive: extracting PowerPoint decks into full-data Markdown — OOXML shape walking, content vs layout chrome vs unrenderable objects, a 5-point losslessness audit, and why the pipeline stays local instead of running in CI |
+| [happy-birthday-linux](docs/260828-happy-birthday-linux-from-aix-to-arch.md) | A 35-year Linux journey in one personal story — AIX at IBM, getting hacked and the security habit it forged, the distro years ending at Arch, and every machine now Arch Linux; with a visual summary infographic |
+| [arch-hyprland-gpd-win4-egpu](docs/260807-gpd-dual-amd-gpu.md) | Dual AMD GPUs on a handheld — iGPU + eGPU (RX 7600M XT via OCuLink) rendering offload, verification commands, and stable DRM symlinks |
+| [brave-browser-privacy](docs/260706-brave-post.md) | Deep dive into why I switched to Brave: local keychain, Shields, WebRTC control, Tor integration, and real-world privacy difference |
+| [immutable-os-strategy](docs/260622-immutable-os.md) | Personal strategy on "immutable" OS choices — why a quarter-century Linux power user sticks with native Arch Linux and Debian LTS over Bazzite/Silverblue |
+| [dcs-joystick-tuning](docs/260620-dcs-joystick-tuning.md) | Beginner's guide to DCS World with a VKB Gladiator NXT EVO joystick and a no-numpad keyboard — game-mode flying, keybindings, and axis tuning |
+
+### III. Hermes Agent ⚕
 
 | Article | Description |
 |---|---|
@@ -42,7 +63,7 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [hermes-connect-nvidiamodel-openrouter](docs/260421-hermes-connect-nvidiamodel-openrouter.md) | Guide to connecting Hermes to Nvidia Nemotron free model via OpenRouter, with primary and fallback model configuration |
 | [hermes-openrouter-elephant-alpha](docs/260414-hermes-elephant-alpha.md) | Practical guide to setting up Hermes with OpenRouter's free Elephant-Alpha model as an alternative to OpenClaw, including WhatsApp integration and multi-user configuration |
 
-### III. Cross-Platform & Comparative
+### IV. Cross-Platform & Comparative
 
 | Article | Description |
 |---|---|
@@ -65,26 +86,6 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [ai-combination](docs/260701-ai-combination2.md) | Optimizing AI usage: from Doubao user to power user — combine OpenRouter, OpenCode, and Hermes/OpenClaw SKILL.md workflows |
 | [choose-between-opencode-and-claude-code](docs/260513-choose-cc-opencode.md) | Comparison of OpenCode vs Claude Code for running Claude Opus and other models |
 | [engageOpenClaw](docs/260420-engage-openclaw.md) | Reflections after 3 months with OpenClaw and Hermes: orchestrating multi-step AI tasks and per-section image generation workflows |
-
-### IV. Personal Tech, Privacy & Gaming
-
-| Article | Description |
-|---|---|
-| [projecting-a-page-onto-another-machine](docs/261110-projecting-a-page-onto-another-machine.md) | Projecting a Plex page fullscreen onto a second laptop over SSH — the four faults behind a one-line goal (a poisoned DNS answer, Firefox's missing proxy flag, Hyprland's Lua dispatchers, v2rayN's X11 dependency), a fifth silent-page symptom, and the 390-line local MCP that hides them |
-| [medical-record-review](docs/261021-medical-record-review.md) | A two-layer skill for AI-assisted review of personal and family medical records: append-only data, conflict protocol, change gate, evidence grading — and the honest list of what it still cannot do |
-| [cursor-to-vscodium](docs/261014-cursor-to-vscodium.md) | Replacing Cursor with a VSCodium AppImage and three Open VSX extensions — git status tags in the file tree, Vim keys, Mermaid in the built-in preview and local PlantUML; why Cursor's forced agent and backend routing are the real problem, what telemetry surface remains, the settings that make the editor inert, and an honest 795 MiB Electron footprint with a one-step uninstall; with a visual summary infographic |
-| [unix-is-art](docs/261011-unix-is-art.md) | A personal essay on the Unix philosophy as an aesthetic — its history from 1974 to 2004 (Thompson and Ritchie, McIlroy, Kernighan and Pike, Raymond), the ideas behind it and the critics of it, a remembrance of Dennis Ritchie, and what Unix made me |
-| [secret-handling](docs/261009-secret-handling.md) | A short checklist for keeping secrets out of git — why a committed secret is already compromised, the .gitignore patterns to add, where to state the policy (README, AGENTS.md), and three commands to verify nothing is hiding; with a visual summary infographic |
-| [encrypt-linux](docs/261002-encrypt-linux.md) | A personal Linux security story — how a break-in 20+ years ago pushed me from detecting tampering (tripwire) to preventing it: LUKS full-disk encryption (xfs root, cleartext /boot), Veracrypt USB volumes, the threat model and its honest limits, AES-NI overhead, TRIM, and a daily rsync backup between two encrypted disks; with a visual summary infographic |
-| [brisova-malware-analysis](docs/260929-brisova-malware-analysis.md) | Anatomy of a malicious GitHub repo invite: an obfuscated Tailwind/PostCSS plugin that runs npm install sql.js socket.io-client form-data axios at build time and loads a C2/credential-stealer toolset — static and sandboxed dynamic analysis, a zero-trust handling strategy, and full IoCs; with a visual summary infographic |
-| [play-rdr2-with-opencode](docs/260921-play-rdr2-with-opencode.md) | Playing Red Dead Redemption 2 with an AI agent — documenting a playthrough in OpenCode with a custom skill and an AGENTS.md, on Arch Linux via Steam/Proton |
-| [rdr2-ch2-playthrough-notes](docs/260921-rdr2-ch2-playthrough.md) | Working reference: RDR2 Chapter 2 playthrough notes — gold bars, legendary animals, trinkets, robberies, and challenges, maintained with the rdr2-playthrough skill |
-| [lossless-pptx-extraction](docs/260919-lossless-pptx-extraction.md) | Engineering deep-dive: extracting PowerPoint decks into full-data Markdown — OOXML shape walking, content vs layout chrome vs unrenderable objects, a 5-point losslessness audit, and why the pipeline stays local instead of running in CI |
-| [happy-birthday-linux](docs/260828-happy-birthday-linux-from-aix-to-arch.md) | A 35-year Linux journey in one personal story — AIX at IBM, getting hacked and the security habit it forged, the distro years ending at Arch, and every machine now Arch Linux; with a visual summary infographic |
-| [arch-hyprland-gpd-win4-egpu](docs/260807-gpd-dual-amd-gpu.md) | Dual AMD GPUs on a handheld — iGPU + eGPU (RX 7600M XT via OCuLink) rendering offload, verification commands, and stable DRM symlinks |
-| [brave-browser-privacy](docs/260706-brave-post.md) | Deep dive into why I switched to Brave: local keychain, Shields, WebRTC control, Tor integration, and real-world privacy difference |
-| [immutable-os-strategy](docs/260622-immutable-os.md) | Personal strategy on "immutable" OS choices — why a quarter-century Linux power user sticks with native Arch Linux and Debian LTS over Bazzite/Silverblue |
-| [dcs-joystick-tuning](docs/260620-dcs-joystick-tuning.md) | Beginner's guide to DCS World with a VKB Gladiator NXT EVO joystick and a no-numpad keyboard — game-mode flying, keybindings, and axis tuning |
 
 ### V. History, Culture & Philosophy
 
