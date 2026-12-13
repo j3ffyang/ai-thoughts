@@ -68,7 +68,7 @@ First the rules, in `AGENTS.md`. Second the small file, injected with one config
 }
 ```
 
-In the global `~/.config/opencode/opencode.jsonc`, use an absolute path instead: the docs do not say what a relative one resolves against.
+In the global `~/.config/opencode/opencode.jsonc`, use an absolute path instead: a relative entry is searched from the workspace up to the project root, not from the config file's directory.
 
 Third the detail, in ordinary files read only when something points at them — which is exactly how OpenCode already loads skills. A one-line description of every skill sits in context; the body loads only when the description matches. Same machine, applied to procedures instead of facts. Hermes' docs reach that conclusion from the other direction, recommending a skill over a memory entry for anything that would compete for the 2,200-character budget.
 
