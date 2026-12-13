@@ -1,119 +1,64 @@
 ---
 name: pkg-usage-audit
-description: Use when the user asks which installed packages have never been used, which packages can be removed, or whether pacman tracks execution — on an Arch Linux host. Encodes the atime-versus-ctime method, its two proven false-positive classes (read-only mounts under systemd hardening, and atime resets by package upgrades), and the script that produces the report. Triggers on unused packages, never executed, never run, last used, package cleanup, remove packages, disk space, pacman usage tracking, atime, orphans, Qdtq, what can I uninstall.
+description: Use when reviewing unused, redundant, or orphaned Arch Linux packages, comparing a host to a slim baseline, or checking what pacman can safely remove. Distinguish package relationships from evidence of use. Preview the exact removal before asking for approval.
 ---
 
-# Package Usage Audit
+# Package usage audit
 
-Answer "which packages have never been executed" on an Arch Linux host with evidence, not guesses.
+Pacman records package transactions. It does not record every execution. An orphan is a dependency relationship, not a usage verdict. Keep the audit read-only unless the user approves a specific removal.
 
-## About this skill
+## 1. Classify the packages
 
-- **pacman does not record execution.** It logs install, upgrade, and remove only. There is no `pacman` query for "never run".
-- The only retroactive evidence is the file **access time** (`atime`).
-- The method gives a **lower bound**, never proof. Read "Blind spots" before you state a verdict.
-- Everything here is read-only. Never remove a package without the user's explicit approval.
+Confirm the target with `hostnamectl --static`. For a comparison, run the same queries on both hosts.
 
-## Preconditions
-
-1. Confirm the host with `hostnamectl`.
-2. Check the mount options of `/usr` with `findmnt -no TARGET,OPTIONS -T /usr`.
-3. If the options contain `noatime`, stop. atime carries no evidence on that mount.
-4. If the options contain `lazytime`, read "Blind spots" and report the weaker claim.
-5. Confirm `relatime` or `strictatime`. Both are usable.
-
-## Why the method works
-
-| Time | Source | Meaning |
-|---|---|---|
-| `ctime` | inode change, set by pacman at install | when the file was written to disk |
-| `atime` | kernel, on every read or mmap | when the file was last opened |
-| `mtime` | file content (from the build, not the install) | not useful here |
-
-If no file of a package has `atime > ctime`, the kernel did not read that package after install. The package did not run.
-
-## Procedure
-
-1. Run the script:
-
-```bash
-.opencode/skills/pkg-usage-audit/scripts/pkg_usage_audit.py
-```
-
-2. Read the STRONG section. Treat those packages as unused candidates.
-3. Read the WEAK section. Do not call those packages unused.
-4. For each WEAK package, apply these tests in order:
-   - If the package ships a unit file, check `systemctl is-active` and `journalctl -u`. A running unit proves use.
-   - If pacman upgraded the package recently, look at its `silent deps`. A dependency that no one read implies the parent did not run.
-   - Look in the shell history for the command name. Absence proves nothing. Presence only dates an older run.
-5. Filter out data-only packages. Data packages stay required even when unused. Examples: `licenses`, `xcb-proto`, `yay-bin-debug`, icon themes, firmware.
-6. Check the reverse dependencies with `pacman -Qi PKG`. A package with a live reverse dependency is not removable alone.
-7. Report candidates as "no read since DATE", never as "never used".
-8. Propose removal with `pacman -Rsp` first. Show the cascade to the user. Wait for approval.
-
-## Verdict rules
-
-| Evidence | Allowed claim |
+| Query | What it lists |
 |---|---|
-| No file read, last package event 30 or more days ago, no unit file | **strong candidate**, unused for at least that period |
-| Package ships a unit file | unknown until `journalctl -u` is checked |
-| Package upgraded inside the window | unknown. atime was reset by the upgrade |
-| Files exist but are data only | unused, and not removable |
-| Shell history shows the command | it ran at some point. Date it, or state it as undated |
-| Running service or mapped library | used. Do not report it |
+| `pacman -Qq` | All installed package names. Compare these lists to identify packages absent from the other host. |
+| `pacman -Qqe` | Explicit install targets. The same package can be explicit on one host and dependency-installed on the other. |
+| `pacman -Qdtq` | Dependency-installed packages with no installed package declaring them required or optional. These are orphans. |
+| `pacman -Qdttq` | The orphan list plus dependency-installed packages that another package only optionally uses. |
 
-## Blind spots
+An empty orphan list says nothing about unused explicit applications. For names found only in the broader query, check `Optional For` with `pacman -Qi`. Do not add them to an orphan removal by default.
 
-State these limits in the report. Do not hide them.
+## 2. Identify the job
 
-1. **Read-only mounts erase the evidence.** A unit with `ProtectSystem=`, `ProtectSystem=strict`, or `ReadOnlyPaths=` remounts `/usr` read-only. A read-only mount cannot update atime. Every daemon under that hardening looks unused.
-   - Worked example: `firewalld` runs with `ProtectSystem=yes`. Its package `python-firewall` showed `atime` equal to install date while the daemon was 4 hours old. Its `__pycache__` was empty, because Python could not write it there either.
-   - Confirm the mechanism with a user namespace:
+For each candidate, check `Install Reason`, `Required By`, `Optional For`, and `Installed Size` with `pacman -Qi`. Then check what would disappear:
 
-```bash
-touch -a -d '2 days ago' /tmp/f; cat /tmp/f          # atime moves
-unshare -rm sh -c 'mount --bind /tmp /tmp; mount -o remount,ro,bind /tmp; cat /tmp/f'
-stat -c %x /tmp/f                                     # atime unchanged
+- List the package files with `pacman -Ql`. For a familiar command, use `pacman -Qo /path/to/command` to identify its provider. For example, `gvim` can supply `/usr/bin/vim`.
+- If the package ships units, check system and user services, sockets, and timers as applicable. An `active (exited)` oneshot can do real work. For example, `alsa-utils` can restore mixer state at startup even when nobody runs `alsamixer`.
+- Check relevant launchers, keybindings, editor plugins, and local build requirements. These consumers need not appear in pacman's dependency graph.
+- For apparent duplicates, identify the workflow each serves. A second host's inventory is a comparison point. Its hardware and workloads may differ.
+
+## 3. Grade the evidence
+
+| Finding | What to report |
+|---|---|
+| Running executable, loaded library, or relevant service invocation | **Observed use.** Name the component and observation. |
+| No use found across relevant checks with a known time window | **No observed use in the checked window.** Name the sources and dates. |
+| Incomplete history, conflicting evidence, or unclear purpose | **Unknown.** State what the evidence cannot establish. |
+
+Command history can show an invocation, but not whether it succeeded. Missing history cannot rule out launches from a GUI, another shell, a plugin, or a service. Never classify a package as “never called” from timestamps or missing history.
+
+For optional timestamp triage, check `findmnt -no TARGET,OPTIONS -T /usr`. If access times are usable, run the bundled helper from this skill's directory:
+
+```sh
+LC_ALL=C python3 scripts/pkg_usage_audit.py --min-age-days 30
 ```
 
-2. **Upgrades reset the clock.** pacman writes a new inode. atime and ctime both become the upgrade time. A package used heavily before the upgrade looks unused after it. Use `pacman.log` dates to find the window.
-3. **`relatime` is coarse.** The kernel updates atime at most once per day, and only when the stored value is older than 24 hours. Every result is accurate to about one day.
-4. **`lazytime` and `noatime` remove the evidence.** `noatime` makes the audit impossible. `lazytime` delays the update.
-5. **Data packages are read on demand.** Firmware loads only for hardware you own. Icon themes and brush sets load only for the matching application. "No read" is correct and still not removable.
-6. **The journal is short.** Find its start with `journalctl --list-boots`. Service evidence does not reach further back.
-7. **Root-only tools hide from shell history.** A tool run with `sudo` appears in the history of that shell only. Absence in history is not evidence.
+Treat the helper's `STRONG`, `WEAK`, `USED`, and `silent deps` labels only as leads. A read does not establish execution. Unchanged timestamps do not establish non-use. `ctime` records inode changes, not necessarily installation. Read-only service mounts and `noatime` suppress access updates. `relatime` limits updates, and `lazytime` can delay persistence. If timestamps are unusable, skip this check rather than changing mount options.
 
-## Going forward — real tracking
+An upgrade can replace a binary while an older instance keeps running. In one audit, a Firefox process still used the deleted executable while the current launcher showed no later access. Compare `/proc/<pid>/exe` and the package transaction date before drawing conclusions.
 
-atime is inference. Two options give ground truth.
+## 4. Preview and verify removal
 
-- **auditd.** The `audit` package is often installed. It is off by default. Add an `execve` rule:
+Record `pacman -Qdtq` before removal. For each proposed target, report its job, the evidence, and what removal would affect. Give the reinstall path for any tool the user may need again.
 
-```bash
-# /etc/audit/rules.d/exec.rules
--a always,exit -F arch=b64 -S execve -k exec
+Preview the **named targets** using the same removal flags you intend to apply:
+
+```sh
+pacman -Rp --print-format '%n %v' -- <package>...
 ```
 
-  Then query with `ausearch -k exec --start recent`.
-- **bpftrace**, for a one-off window:
+Replace the placeholders with exact installed names. If pacman rejects the transaction, report the blocker. Do not bypass a dependency check. Show the preview and wait for explicit approval before removing anything. Do not expand a named removal into recursive cleanup.
 
-```bash
-bpftrace -e 'tracepoint:syscalls:sys_enter_execve { @[str(args->filename)] = count(); }'
-```
-
-## Verification
-
-- The script prints the mount options. Confirm `relatime` or `strictatime`.
-- Compare one known-used package and one known-unused package against `stat`, before you trust a run.
-- On a box with `linux-firmware-*`, confirm the split. Firmware for hardware you own shows as read. Firmware for absent hardware shows as unread.
-
-## Error Handling
-
-- **`noatime` mount**: stop the audit and report that the evidence is absent.
-- **Empty STRONG section**: report "no candidates found in this window". Do not weaken the thresholds to produce output.
-- **User asks for proof**: state that atime is a lower bound, then offer auditd for the future.
-
-## References
-
-- `scripts/pkg_usage_audit.py` — the audit. Read-only. Options: `--min-age-days`, `--tolerance`, `--show-used`.
-- `docs/261020-package-usage-audit.md` — the worked session, with numbers, and the VLC plugin triage that preceded it.
+After the approved transaction, query each target with `pacman -Q`. Verify that any command or service the user intended to keep is still available. Run `pacman -Qdtq` again. Report newly exposed orphans separately. For example, removing Meld exposed `gtksourceview4` in one audit. That second removal needs its own review.
