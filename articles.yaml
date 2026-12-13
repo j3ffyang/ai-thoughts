@@ -546,6 +546,11 @@ rows:
   - section: cross
     status: published
     links:
+      - { label: "agent-memory-runbook", path: "docs/261121-agent-memory-runbook.md", lang: en }
+    desc_en: "A procedure for turning an agent's session history into memory that survives it, in Hermes and OpenCode — the push and pull layers, Hermes' 2,200 and 1,375 character budgets and write gate, the OpenCode instructions slot, the five-step distillation loop, and the honest limits; with a blueprint-style infographic"
+  - section: cross
+    status: published
+    links:
       - { label: "agent-not-model", path: "docs/261022-agent-not-model.md", lang: en }
       - { label: "agent-not-model", path: "docs/261022-agent-not-model-zh-hans.md", lang: zh, label_zh: "智能体，而非模型" }
     desc_en: "Why the model is the least interesting part of the stack — benchmarks as marketing, a twentieth-of-the-price comparison against GPT-5.2, the librarian who hands you five books or a cart of thirty, one turn of the agent loop, and the three files where instruction lives; with a hand-drawn infographic"

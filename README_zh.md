@@ -12,7 +12,35 @@
 
 ## 目录
 
-### 一、第二大脑与知识管理
+### 一、跨平台与比较
+
+| 文章 | 简介 |
+|---|---|
+| [agent-memory-runbook](docs/261121-agent-memory-runbook.md) | A procedure for turning an agent's session history into memory that survives it, in Hermes and OpenCode — the push and pull layers, Hermes' 2,200 and 1,375 character budgets and write gate, the OpenCode instructions slot, the five-step distillation loop, and the honest limits; with a blueprint-style infographic |
+| [skill-vs-mcp](docs/261111-skill-vs-mcp.md) · [技能还是 MCP 服务器](docs/261111-skill-vs-mcp-zh-hans.md) | 技能还是 MCP 服务器？同一件事用两种方式各建一遍——流程对能力，各自在创建、上下文和运行上要付什么代价，为什么把一个服务器打包起来只是部署上的选择而不是安全收益，以及决定它的四个问题 |
+| [what-i-tell-my-team-about-ai](docs/261104-what-i-tell-my-team-about-ai.md) · [我告诉团队关于 AI 的那些话](docs/261104-what-i-tell-my-team-about-ai-zh-hans.md) | 我给团队的 AI 使用规则：许可不是问题，可解释性才是——解释不清的东西不能交付、掌控运行框架、先小后大，以及为自己留一份 SKILL.md 并警惕它的三种失效；附手绘风格信息图 |
+| [memory-md-budget](docs/261101-memory-md.md) · [MEMORY.md 是预算，不是文档](docs/261101-memory-md-zh-hans.md) | 为什么 MEMORY.md 是一份提示词预算而不是文档——Claude Code、OpenClaw、Codex 与 Hermes 在会话开始时各自限制了什么、由谁执行、如何在 OpenCode 里自己搭出这个槽位、什么时候不该建，以及为什么记忆文件绝不能放在会公开发布的仓库里；附蓝图风格信息图 |
+| [agent-not-model](docs/261022-agent-not-model.md) · [智能体，而非模型](docs/261022-agent-not-model-zh-hans.md) | 为什么模型是整条技术栈里最不有趣的部分——把基准测试当作营销、与 GPT-5.2 相差二十分之一的价格对比、图书管理员递给你五本书还是一车三十本、智能体循环的一轮，以及指令所栖身的三个文件；附手绘风格信息图 |
+| [ste100-agent-instructions](docs/261019-ste100-agent-instructions.md) · [ASD-STE100：规则，而非词语](docs/261019-ste100-agent-instructions-zh-hans.md) | 面向智能体指令的 ASD-STE100 简化技术英语——标准的历史与规则、三个实例、对两份规则文件所做的 linter 前后测量，以及一个不把散文语感压平的技能；附视觉总结信息图 |
+| [brave-leo-local-data](docs/261013-brave-leo-local-data.md) · [Brave 的 Leo AI 把你的数据存放在哪里？](docs/261013-brave-leo-local-data-zh-hans.md) | 深入 Brave Leo 的本地存储——AIChat 这一个 SQLite 数据库、存放对话/页面/搜索来源的数据表、静止加密为何在缺少密钥环时退回硬编码密钥、这份结构化的本地数据还能拿做什么，以及为什么把它在团队范围内收割并不值得 |
+| [what-to-know-work-with-ai](docs/260922-what-to-know-work-with-ai.md) · [与 AI 智能体高效协作，你应该懂些什么？](docs/260922-what-to-know-work-with-ai-zh-hans.md) | 与 AI 智能体高效协作真正需要知道什么——把期望说清是用户的责任；有用的技能（Markdown、技能、Python、YAML/GitHub Actions、Git、Linux、AGENTS.md/SKILL.md）；为何“补丁摞补丁”的智能体代码会变得无法维护；以及绝不单独交出去的四件事 |
+| [agent-session-persistence](docs/260920-agent-session-persistence.md) · [OpenCode 中的智能体会话持久化](docs/260920-agent-session-persistence-chn.md) | OpenCode 编码智能体的会话存在磁盘何处、如何恢复——单一 SQLite 存储及其内容（模式与计数）、在团队规模下它变成的业务数据、上下文压缩、自动清理，以及如何备份 |
+| [opencode-create-skill-onfly](docs/260906-opencode-create-skill-onfly.md) · [opencode-create-skill-onfly](docs/260906-opencode-create-skill-onfly-chn.md) | 随手创建 SKILL.md、AGENTS.md 和 PERSONA.md，而不是去淘别人的技能——三个自定义层次、日复一日使用得来的真实好处，以及作为日常智能体的 OpenCode |
+| [agents-md-not-a-persona](docs/260821-agents-md-not-a-persona.md) · [AGENTS.md 不是人格设定](docs/260821-agents-md-not-a-persona-chn.md) | AGENTS.md 不是人格设定——它是一部用伤疤写成的宪章：每条规则追溯到真实事故（自克隆仓库、撒谎的文档、提示洪水），不绑定特定工具的通用法则 |
+| [zhihu-skill-opencode](docs/260815-zhihu-config-in-opencode.md) · [zhihu-skill-opencode_chn](docs/260815-zhihu-config-in-opencode-chn.md) | 在 OpenCode 中安装 zhihu 技能与官方 zhihu-cli 的全程记录——包括无头环境下密钥链不可用时通过 ZHIHU_ACCESS_SECRET 完成认证的路径 |
+| [AGENTS + opencode.jsonc 架构](docs/260811-agents-opencode-config.md) · [AGENTS + opencode.jsonc 架构（中文）](docs/260811-agents-opencode-config-chn.md) | OpenCode AGENTS.md 与 opencode.jsonc 架构、优先级与工作流：双配置表面如何加载、消解冲突、评估权限并在子模块上下文隔离墙间运作；对照 anomalyco/opencode 源码 HEAD e11dbd0 严格复核。 |
+| [port-skill-to-opencode](docs/260811-port-skill-to-opencode.md) · [port-skill-to-opencode](docs/260811-port-skill-to-opencode-chn.md) | 将现有 Hermes Agent 技能移植到 OpenCode——复制文件夹、重写 frontmatter、修正路径并测试路由器 |
+| [opencode-git-underrated](docs/260809-opencode-git-underrated.md) | 一位用了十五年 git 的用户，如何在两天内用 OpenCode 产出比过去多数年份更多的自动化——9 步思维流循环、分工与复利架构 |
+| [opencode-git-underrated_chn](docs/260809-opencode-git-underrated-chn.md) | OpenCode + Git：被低估的组合——十五年 git 老手两天内构建的自动化系统与思维流循环（简体中文） |
+| [ai-agent-collaboration](docs/260808-ai-agent-collaboration.md) · [ai-agent-collaboration_chn](docs/260808-ai-agent-collaboration-chn.md) | 跨三个仓库自动发布技能到 ClawHub 的真实实践——关于 AGENTS.md、SKILL.md、项目边界与 AI 协作架构的启发 |
+| [opencode-is-best](docs/260802-opencode-is-best.md) · [opencode-is-best_chn](docs/260802-opencode-is-best-chn.md) | 免供应商锁定、big-pickle 模型、可执行的规范约定与 OpenRouter 统一计费——为什么这套方案最合我意 |
+| [ai-combination](docs/260701-ai-combination2.md) | 优化AI使用方式：从豆包用户到进阶用户——组合 OpenRouter、OpenCode 与 Hermes/OpenClaw 的 SKILL.md 工作流 |
+| [ai-combination_chn](docs/260701-ai-combination2-chn.md) | 豆包用户到 AI 进阶用户：OpenRouter + OpenCode + AI Agent 组合策略（简体中文） |
+| [opencode-vs-claude-code](docs/260513-choose-cc-opencode.md) | OpenCode与Claude Code的比较：用于运行Claude Opus和其他模型（中英双语） |
+| [opencode-vs-claude-code_chn](docs/260513-choose-cc-opencode-chn.md) | OpenCode 与 Claude Code 对比（简体中文） |
+| [engageOpenClaw](docs/260420-engage-openclaw.md) | 使用OpenClaw与Hermes三个月后的复盘：多步骤AI任务编排与章节配图生成工作流 |
+
+### 二、第二大脑与知识管理
 
 | 文章 | 简介 |
 |---|---|
@@ -22,7 +50,7 @@
 | [ollama-gpu](docs/260716-ollama-gpu.md) | 在Arch Linux上以AMD GPU（GPD Win 4）运行Ollama——排查GPU利用率过低并切换到ROCm版本 |
 | [2nd-brain-design](docs/260710-2nd-brain-design.md) | 基于Obsidian的中英双语AI知识助手（"第二大脑"）设计文档——架构、里程碑与技术栈 |
 
-### 二、个人技术、隐私与游戏
+### 三、个人技术、隐私与游戏
 
 | 文章 | 简介 |
 |---|---|
@@ -44,7 +72,7 @@
 | [immutable-os-strategy](docs/260622-immutable-os.md) | "不可变操作系统"选型策略——为何一位使用Linux四分之一世纪的老用户坚持原生Arch与Debian LTS，而非Bazzite/Silverblue |
 | [dcs-joystick-tuning](docs/260620-dcs-joystick-tuning.md) | DCS World新手入门指南：VKB Gladiator NXT EVO摇杆 + 无数字键盘的键位映射、游戏模式飞行与摇杆轴调校 |
 
-### 三、Hermes Agent ⚕
+### 四、Hermes Agent ⚕
 
 | 文章 | 简介 |
 |---|---|
@@ -71,33 +99,6 @@
 | [hermes-connect-nvidiamodel-openrouter](docs/260421-hermes-connect-nvidiamodel-openrouter.md) | 将Hermes接入OpenRouter上的Nvidia Nemotron免费模型，含主备模型配置 |
 | [hermes-openrouter-elephant-alpha](docs/260414-hermes-elephant-alpha.md) | 将Hermes接入OpenRouter免费Elephant-Alpha模型的实操指南（作为OpenClaw的替代方案），含WhatsApp集成与多用户配置 |
 | [hermes-openrouter-elephant-alpha_chn](docs/260414-hermes-elephant-alpha-chn.md) | 使用 Hermes 连接 OpenRouter 免费 Elephant-Alpha 模型的配置指南（简体中文） |
-
-### 四、跨平台与比较
-
-| 文章 | 简介 |
-|---|---|
-| [skill-vs-mcp](docs/261111-skill-vs-mcp.md) · [技能还是 MCP 服务器](docs/261111-skill-vs-mcp-zh-hans.md) | 技能还是 MCP 服务器？同一件事用两种方式各建一遍——流程对能力，各自在创建、上下文和运行上要付什么代价，为什么把一个服务器打包起来只是部署上的选择而不是安全收益，以及决定它的四个问题 |
-| [what-i-tell-my-team-about-ai](docs/261104-what-i-tell-my-team-about-ai.md) · [我告诉团队关于 AI 的那些话](docs/261104-what-i-tell-my-team-about-ai-zh-hans.md) | 我给团队的 AI 使用规则：许可不是问题，可解释性才是——解释不清的东西不能交付、掌控运行框架、先小后大，以及为自己留一份 SKILL.md 并警惕它的三种失效；附手绘风格信息图 |
-| [memory-md-budget](docs/261101-memory-md.md) · [MEMORY.md 是预算，不是文档](docs/261101-memory-md-zh-hans.md) | 为什么 MEMORY.md 是一份提示词预算而不是文档——Claude Code、OpenClaw、Codex 与 Hermes 在会话开始时各自限制了什么、由谁执行、如何在 OpenCode 里自己搭出这个槽位、什么时候不该建，以及为什么记忆文件绝不能放在会公开发布的仓库里；附蓝图风格信息图 |
-| [agent-not-model](docs/261022-agent-not-model.md) · [智能体，而非模型](docs/261022-agent-not-model-zh-hans.md) | 为什么模型是整条技术栈里最不有趣的部分——把基准测试当作营销、与 GPT-5.2 相差二十分之一的价格对比、图书管理员递给你五本书还是一车三十本、智能体循环的一轮，以及指令所栖身的三个文件；附手绘风格信息图 |
-| [ste100-agent-instructions](docs/261019-ste100-agent-instructions.md) · [ASD-STE100：规则，而非词语](docs/261019-ste100-agent-instructions-zh-hans.md) | 面向智能体指令的 ASD-STE100 简化技术英语——标准的历史与规则、三个实例、对两份规则文件所做的 linter 前后测量，以及一个不把散文语感压平的技能；附视觉总结信息图 |
-| [brave-leo-local-data](docs/261013-brave-leo-local-data.md) · [Brave 的 Leo AI 把你的数据存放在哪里？](docs/261013-brave-leo-local-data-zh-hans.md) | 深入 Brave Leo 的本地存储——AIChat 这一个 SQLite 数据库、存放对话/页面/搜索来源的数据表、静止加密为何在缺少密钥环时退回硬编码密钥、这份结构化的本地数据还能拿做什么，以及为什么把它在团队范围内收割并不值得 |
-| [what-to-know-work-with-ai](docs/260922-what-to-know-work-with-ai.md) · [与 AI 智能体高效协作，你应该懂些什么？](docs/260922-what-to-know-work-with-ai-zh-hans.md) | 与 AI 智能体高效协作真正需要知道什么——把期望说清是用户的责任；有用的技能（Markdown、技能、Python、YAML/GitHub Actions、Git、Linux、AGENTS.md/SKILL.md）；为何“补丁摞补丁”的智能体代码会变得无法维护；以及绝不单独交出去的四件事 |
-| [agent-session-persistence](docs/260920-agent-session-persistence.md) · [OpenCode 中的智能体会话持久化](docs/260920-agent-session-persistence-chn.md) | OpenCode 编码智能体的会话存在磁盘何处、如何恢复——单一 SQLite 存储及其内容（模式与计数）、在团队规模下它变成的业务数据、上下文压缩、自动清理，以及如何备份 |
-| [opencode-create-skill-onfly](docs/260906-opencode-create-skill-onfly.md) · [opencode-create-skill-onfly](docs/260906-opencode-create-skill-onfly-chn.md) | 随手创建 SKILL.md、AGENTS.md 和 PERSONA.md，而不是去淘别人的技能——三个自定义层次、日复一日使用得来的真实好处，以及作为日常智能体的 OpenCode |
-| [agents-md-not-a-persona](docs/260821-agents-md-not-a-persona.md) · [AGENTS.md 不是人格设定](docs/260821-agents-md-not-a-persona-chn.md) | AGENTS.md 不是人格设定——它是一部用伤疤写成的宪章：每条规则追溯到真实事故（自克隆仓库、撒谎的文档、提示洪水），不绑定特定工具的通用法则 |
-| [zhihu-skill-opencode](docs/260815-zhihu-config-in-opencode.md) · [zhihu-skill-opencode_chn](docs/260815-zhihu-config-in-opencode-chn.md) | 在 OpenCode 中安装 zhihu 技能与官方 zhihu-cli 的全程记录——包括无头环境下密钥链不可用时通过 ZHIHU_ACCESS_SECRET 完成认证的路径 |
-| [AGENTS + opencode.jsonc 架构](docs/260811-agents-opencode-config.md) · [AGENTS + opencode.jsonc 架构（中文）](docs/260811-agents-opencode-config-chn.md) | OpenCode AGENTS.md 与 opencode.jsonc 架构、优先级与工作流：双配置表面如何加载、消解冲突、评估权限并在子模块上下文隔离墙间运作；对照 anomalyco/opencode 源码 HEAD e11dbd0 严格复核。 |
-| [port-skill-to-opencode](docs/260811-port-skill-to-opencode.md) · [port-skill-to-opencode](docs/260811-port-skill-to-opencode-chn.md) | 将现有 Hermes Agent 技能移植到 OpenCode——复制文件夹、重写 frontmatter、修正路径并测试路由器 |
-| [opencode-git-underrated](docs/260809-opencode-git-underrated.md) | 一位用了十五年 git 的用户，如何在两天内用 OpenCode 产出比过去多数年份更多的自动化——9 步思维流循环、分工与复利架构 |
-| [opencode-git-underrated_chn](docs/260809-opencode-git-underrated-chn.md) | OpenCode + Git：被低估的组合——十五年 git 老手两天内构建的自动化系统与思维流循环（简体中文） |
-| [ai-agent-collaboration](docs/260808-ai-agent-collaboration.md) · [ai-agent-collaboration_chn](docs/260808-ai-agent-collaboration-chn.md) | 跨三个仓库自动发布技能到 ClawHub 的真实实践——关于 AGENTS.md、SKILL.md、项目边界与 AI 协作架构的启发 |
-| [opencode-is-best](docs/260802-opencode-is-best.md) · [opencode-is-best_chn](docs/260802-opencode-is-best-chn.md) | 免供应商锁定、big-pickle 模型、可执行的规范约定与 OpenRouter 统一计费——为什么这套方案最合我意 |
-| [ai-combination](docs/260701-ai-combination2.md) | 优化AI使用方式：从豆包用户到进阶用户——组合 OpenRouter、OpenCode 与 Hermes/OpenClaw 的 SKILL.md 工作流 |
-| [ai-combination_chn](docs/260701-ai-combination2-chn.md) | 豆包用户到 AI 进阶用户：OpenRouter + OpenCode + AI Agent 组合策略（简体中文） |
-| [opencode-vs-claude-code](docs/260513-choose-cc-opencode.md) | OpenCode与Claude Code的比较：用于运行Claude Opus和其他模型（中英双语） |
-| [opencode-vs-claude-code_chn](docs/260513-choose-cc-opencode-chn.md) | OpenCode 与 Claude Code 对比（简体中文） |
-| [engageOpenClaw](docs/260420-engage-openclaw.md) | 使用OpenClaw与Hermes三个月后的复盘：多步骤AI任务编排与章节配图生成工作流 |
 
 ### 五、历史、文化与哲思
 
@@ -147,7 +148,7 @@
 | [md-to-medium](https://clawhub.ai/j3ffyang/skills/md-to-medium) | Convert a Markdown article into an HTML fragment Medium's story editor accepts on paste. Medium deletes any image whose source is a data: URI, silently, so this converter never inlines bytes: every image is pointed at a public URL and the script refuses to pass until those images are pushed. Tables become hosted PNGs, because Medium draws no table. The article's H1 is dropped for the Title field. Use when the user wants to publish a markdown draft to Medium, asks for Medium rich text, or reports that a LinkedIn payload pasted into Medium lost its images. |
 | [lan-latency-triage](https://clawhub.ai/j3ffyang/skills/lan-latency-triage) | Use when diagnosing host-to-host reachability, latency, or packet-loss faults on the LAN — "can't ping the other machine", ping times out, ARP/neigh INCOMPLETE, huge or variable LAN RTT, WiFi power save, DTIM buffering, or an intermittent drop. Encodes the differential-measurement ladder (control group, ARP layer, firewall, AP isolation, rate sweep, per-packet ping trace) that separates a layer-2 fault from a firewall from a DTIM stall. Triggers on ping, latency, packet loss, neigh, arp, INCOMPLETE, FAILED, DTIM, power save, BSSID, RSSI, unreachable, timeouts, one host can't reach another. |
 | [medical-record-review](https://clawhub.ai/j3ffyang/skills/medical-record-review) | Review personal or family health records (lab results, imaging, prescriptions, medication, symptom notes): compare every metric across the full history, draw time trends, report and track data conflicts, grade evidence, and highlight clinical risks. Generic layer — it contains no patient data. The project layer injects the profile and all paths. Triggers: health record, medical record, lab result, bloodtest, imaging, prescription, medication, symptom, trend, review, analysis, intake, index, registry, merge, rename, audit, 健康档案, 化验, 处方, 用药, 趋势, 复阅, 分析, 建档, 整理, 合并, 更名, 审计, 注册表. Never diagnose, never prescribe, never edit source data.  |
-| [pkg-usage-audit](https://clawhub.ai/j3ffyang/skills/pkg-usage-audit) | Use when the user asks which installed packages have never been used, which packages can be removed, or whether pacman tracks execution — on an Arch Linux host. Encodes the atime-versus-ctime method, its two proven false-positive classes (read-only mounts under systemd hardening, and atime resets by package upgrades), and the script that produces the report. Triggers on unused packages, never executed, never run, last used, package cleanup, remove packages, disk space, pacman usage tracking, atime, orphans, Qdtq, what can I uninstall. |
+| [pkg-usage-audit](https://clawhub.ai/j3ffyang/skills/pkg-usage-audit) | Use when reviewing unused, redundant, or orphaned Arch Linux packages, comparing a host to a slim baseline, or checking what pacman can safely remove. Distinguish package relationships from evidence of use. Preview the exact removal before asking for approval. |
 | [rental-property-sell-or-hold](https://clawhub.ai/j3ffyang/skills/rental-property-sell-or-hold) | Review and analyze a personal sell-or-hold decision for rental property against a stock or fixed-income alternative. Use when the user asks whether to sell rental condos or houses and move the money into investments, when comparing rent yield with fixed income, when modeling a 3-year sell-or-hold scenario with break-even returns, or when checking a personal investment assessment document. Covers Canadian tax concepts (Capital Cost Allowance (CCA), terminal loss, principal residence, personal-use losses) where the owner is a Canadian resident. Triggers: sell or hold, rental yield, net yield, cash flow, break-even, condo, strata fee, property tax, CCA, fixed income, ETF, concentration, 售房, 持有, 租金收益率, 固定收益. |
 | [zhihu-for-opencode](https://clawhub.ai/j3ffyang/skills/zhihu-for-opencode) | 使用知乎开放平台搜索知乎和全网内容、获取热榜、调用知乎直答，或读取当前用户自己的知乎创作、关注与收藏。用户提到知乎搜索、社区观点、真实经验、热点、热榜、知乎直答、我的知乎内容、我的关注、我的收藏、开放平台、API、MCP、Access Secret，或要求查看、安装和配置知乎 Skill 时使用。深度研究优先返回搜索原始来源；本人数据只读取完成任务所需的最小范围。 |
 | [custom-infographic](https://clawhub.ai/j3ffyang/skills/custom-infographic) | Generate a professional infographic from an article, document, URL, or topic, using the baoyu layout x style system (21 layouts x 21 styles). Original author 宝玉 (JimLiu); ported & customized by j3ffyang. Use when the user asks to create an infographic, 信息图, visual summary, 可视化, or a high-density information image, or wants an article turned into a visual poster. |
