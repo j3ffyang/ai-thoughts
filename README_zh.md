@@ -16,7 +16,7 @@
 
 | 文章 | 简介 |
 |---|---|
-| [agent-memory-runbook](docs/261121-agent-memory-runbook.md) | A procedure for turning an agent's session history into memory that survives it, in Hermes and OpenCode — the push and pull layers, Hermes' 2,200 and 1,375 character budgets and write gate, the OpenCode instructions slot, the five-step distillation loop, and the honest limits; with a blueprint-style infographic |
+| [agent-memory-runbook](docs/261121-agent-memory-runbook.md) · [智能体记忆运行手册：Hermes 与 OpenCode（简体）](docs/261121-agent-memory-runbook-zh-hans.md) · [智慧體記憶執行手冊：Hermes 與 OpenCode（繁體）](docs/261121-agent-memory-runbook-zh-hant.md) | 把智能体的会话历史变成能活过会话的记忆的流程，覆盖 Hermes 与 OpenCode——「推」与「拉」两层、2,200 与 1,375 字符预算与写入闸门、OpenCode 的 instructions 槽位、五步蒸馏循环，以及诚实的边界；附蓝图风格信息图 |
 | [skill-vs-mcp](docs/261111-skill-vs-mcp.md) · [技能还是 MCP 服务器](docs/261111-skill-vs-mcp-zh-hans.md) | 技能还是 MCP 服务器？同一件事用两种方式各建一遍——流程对能力，各自在创建、上下文和运行上要付什么代价，为什么把一个服务器打包起来只是部署上的选择而不是安全收益，以及决定它的四个问题 |
 | [what-i-tell-my-team-about-ai](docs/261104-what-i-tell-my-team-about-ai.md) · [我告诉团队关于 AI 的那些话](docs/261104-what-i-tell-my-team-about-ai-zh-hans.md) | 我给团队的 AI 使用规则：许可不是问题，可解释性才是——解释不清的东西不能交付、掌控运行框架、先小后大，以及为自己留一份 SKILL.md 并警惕它的三种失效；附手绘风格信息图 |
 | [memory-md-budget](docs/261101-memory-md.md) · [MEMORY.md 是预算，不是文档](docs/261101-memory-md-zh-hans.md) | 为什么 MEMORY.md 是一份提示词预算而不是文档——Claude Code、OpenClaw、Codex 与 Hermes 在会话开始时各自限制了什么、由谁执行、如何在 OpenCode 里自己搭出这个槽位、什么时候不该建，以及为什么记忆文件绝不能放在会公开发布的仓库里；附蓝图风格信息图 |
