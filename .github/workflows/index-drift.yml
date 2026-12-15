@@ -45,6 +45,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          # The generator orders skills by each skill's last commit, so a
+          # shallow clone changes the table and the check fails on nothing.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
