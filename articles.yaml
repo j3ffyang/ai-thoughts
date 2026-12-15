@@ -551,6 +551,13 @@ rows:
   - section: cross
     status: published
     links:
+      - { label: "where-agent-capability", path: "docs/261119-where-agent-capability-comes-from.md", lang: en }
+      - { label: "where-agent-capability-zh-hans", path: "docs/261119-where-agent-capability-comes-from-zh-hans.md", lang: zh, label_zh: "智能体能带到下一场会话的能力，从哪里来？" }
+    desc_en: "What survived deleting 366 sessions, 34,262 messages and 607 MB of transcript — and why: rules, skills, docs and commit messages carry an agent's durable capability, not the chat history; across OpenCode, OpenClaw and Hermes"
+    desc_zh: "删掉 366 场会话、34,262 条消息、607 MB 对话记录之后还剩下什么，以及为什么——规则、技能、文档与提交信息才是智能体持久能力的所在，而不是聊天记录；横跨 OpenCode、OpenClaw 与 Hermes"
+  - section: cross
+    status: published
+    links:
       - { label: "agent-memory-runbook", path: "docs/261121-agent-memory-runbook.md", lang: en }
       - { label: "agent-memory-runbook-zh-hans", path: "docs/261121-agent-memory-runbook-zh-hans.md", lang: zh, label_zh: "智能体记忆运行手册：Hermes 与 OpenCode（简体）" }
       - { label: "agent-memory-runbook-zh-hant", path: "docs/261121-agent-memory-runbook-zh-hant.md", lang: zh, label_zh: "智慧體記憶執行手冊：Hermes 與 OpenCode（繁體）" }
