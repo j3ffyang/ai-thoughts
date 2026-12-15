@@ -1,0 +1,68 @@
+name: Index Drift
+
+# Read-only check. Fails a change when the generated index files stop matching
+# articles.yaml, so an article cannot be registered without its READMEs and
+# portfolio. The date line is ignored: PORTFOLIO.md's "Last Updated" moves with
+# the calendar, not with the content.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "articles.yaml"
+      - "README.md"
+      - "README_zh.md"
+      - "PORTFOLIO.md"
+      - "docs/**"
+      - "scripts/gen_readmes.py"
+      - "scripts/gen_portfolio.py"
+      - "scripts/portfolio_template.md"
+      - ".github/workflows/index-drift.yml"
+  pull_request:
+    paths:
+      - "articles.yaml"
+      - "README.md"
+      - "README_zh.md"
+      - "PORTFOLIO.md"
+      - "docs/**"
+      - "scripts/gen_readmes.py"
+      - "scripts/gen_portfolio.py"
+      - "scripts/portfolio_template.md"
+      - ".github/workflows/index-drift.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: index-drift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install generator dependencies
+        run: pip install pyyaml
+
+      - name: Check the READMEs match articles.yaml
+        run: python3 scripts/gen_readmes.py --check
+
+      - name: Check PORTFOLIO matches the manifest
+        run: |
+          python3 scripts/gen_portfolio.py
+          if git diff -U0 -- PORTFOLIO.md \
+            | grep -E '^[+-]' \
+            | grep -vE '^(\+\+\+|---)' \
+            | grep -v 'Last Updated'; then
+            echo "::error::PORTFOLIO.md is stale beyond the date line — run python3 scripts/gen_portfolio.py"
+            exit 1
+          fi
