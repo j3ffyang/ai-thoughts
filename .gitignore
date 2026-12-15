@@ -27,6 +27,7 @@ imgs/twitter-blocks/
 *-linkedin.html
 *-medium.html
 *-twitter.txt
+exports/
 
 # Python bytecode from skill scripts (regenerated on every run)
 __pycache__/
