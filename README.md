@@ -12,7 +12,17 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 
 ## Contents
 
-### I. Cross-Platform & Comparative
+### I. Second Brain & Knowledge Management
+
+| Article | Description |
+|---|---|
+| [flight-fare-watch-design](docs/261214-flight-fare-watch-design.md) | The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code |
+| [What a Session Forgets](docs/261119-codify-work-skill.md) | A two-session test of codify-work: can a fresh agent repeat a task without being given the same correction? |
+| [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm.md) | Query your personal vault with a local LLM — no cloud, no API keys |
+| [ollama-gpu](docs/260716-ollama-gpu.md) | Running Ollama on Arch Linux with AMD GPUs (GPD Win 4) — diagnosing low GPU utilization and switching to the ROCm build |
+| [2nd-brain-design](docs/260710-2nd-brain-design.md) | Design doc for an AI-powered bilingual knowledge assistant ("2nd Brain") on Obsidian — architecture, milestones, and tech stack |
+
+### II. Cross-Platform & Comparative
 
 | Article | Description |
 |---|---|
@@ -36,15 +46,6 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [ai-combination](docs/260701-ai-combination2.md) | Optimizing AI usage: from Doubao user to power user — combine OpenRouter, OpenCode, and Hermes/OpenClaw SKILL.md workflows |
 | [choose-between-opencode-and-claude-code](docs/260513-choose-cc-opencode.md) | Comparison of OpenCode vs Claude Code for running Claude Opus and other models |
 | [engageOpenClaw](docs/260420-engage-openclaw.md) | Reflections after 3 months with OpenClaw and Hermes: orchestrating multi-step AI tasks and per-section image generation workflows |
-
-### II. Second Brain & Knowledge Management
-
-| Article | Description |
-|---|---|
-| [What a Session Forgets](docs/261119-codify-work-skill.md) | A two-session test of codify-work: can a fresh agent repeat a task without being given the same correction? |
-| [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm.md) | Query your personal vault with a local LLM — no cloud, no API keys |
-| [ollama-gpu](docs/260716-ollama-gpu.md) | Running Ollama on Arch Linux with AMD GPUs (GPD Win 4) — diagnosing low GPU utilization and switching to the ROCm build |
-| [2nd-brain-design](docs/260710-2nd-brain-design.md) | Design doc for an AI-powered bilingual knowledge assistant ("2nd Brain") on Obsidian — architecture, milestones, and tech stack |
 
 ### III. Personal Tech, Privacy & Gaming
 
@@ -119,6 +120,7 @@ Developed in this repo and auto-published to [ClawHub](https://clawhub.ai/j3ffya
 
 | Skill | Description |
 |---|---|
+| [flight-fare-watch](https://clawhub.ai/j3ffyang/skills/flight-fare-watch) | Watch flight fares for one route across a date window and report the cheapest fare a person can buy, with price history, airline preference and stop limits. Use when the user asks to track flight prices, find the cheapest airfare between two cities, monitor fares over several days, compare airlines on a route, or record fare trends. Runs on Google Flights with no account. Booking, Duffel and Travelpayouts are optional. |
 | [pkg-usage-audit](https://clawhub.ai/j3ffyang/skills/pkg-usage-audit) | Use when reviewing unused, redundant, or orphaned Arch Linux packages, comparing a host to a slim baseline, or checking what pacman can safely remove. Distinguish package relationships from evidence of use. Preview the exact removal before asking for approval. |
 | [md-to-linkedin](https://clawhub.ai/j3ffyang/skills/md-to-linkedin) | Convert a Markdown article into rich text for LinkedIn's article editor, which has no Markdown and renders no tables. Headings, bold, italics, lists, quotes, links and fenced code become real HTML; tables become bullet lists, because the editor cannot draw one, or screenshot to PNG when the grid matters. Writes an HTML file beside the article for the browser copy path. Use when the user wants to publish a markdown draft as a LinkedIn article, asks for LinkedIn rich text, or needs the article editor formatting preserved. |
 | [codify-work](https://clawhub.ai/j3ffyang/skills/codify-work) | Use when I ask to “turn what we just did into a skill” or “write down how we did this.” Capture the procedure that worked, the failure that cost time, and the check a fresh session can use to verify the result. |

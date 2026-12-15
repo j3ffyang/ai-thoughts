@@ -41,7 +41,7 @@ The rest of the collection — article translation, Traditional-Chinese twin syn
 
 | Repo | Purpose | Articles |
 |------|---------|----------|
-| **[ai-thoughts](https://github.com/negtivspace/ai-thoughts)** | Articles & essays: AI platforms (OpenClaw, Hermes), solo entrepreneurship, privacy, technical deep-dives. Bilingual: English + Simplified/Traditional Chinese | 62 articles |
+| **[ai-thoughts](https://github.com/negtivspace/ai-thoughts)** | Articles & essays: AI platforms (OpenClaw, Hermes), solo entrepreneurship, privacy, technical deep-dives. Bilingual: English + Simplified/Traditional Chinese | 63 articles |
 
 ### Tools & Extensions
 
@@ -51,14 +51,14 @@ The rest of the collection — article translation, Traditional-Chinese twin syn
 
 ## 📝 Latest Articles
 
-1. **["Agent Memory Runbook: Hermes and OpenCode"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261121-agent-memory-runbook.md)** (Nov 2026)
-2. **["What a Session Forgets"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261119-codify-work-skill.md)** (Nov 2026)
-3. **["When Hermes Stopped Answering on Discord"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261112-discord-not-response.md)** (Nov 2026)
-4. **["A TradingView MCP: Three Tools Over an Endpoint Nobody Documents"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261111-tradingview-mcp.md)** (Nov 2026)
-5. **["Projecting a Page Onto Another Machine: a Local MCP Over SSH"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261110-projecting-a-page-onto-another-machine.md)** (Nov 2026)
-6. **["The Bot Runs as You: Hardening a ⚕ Hermes Agent for Guests"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261108-hermes-guest-hardening.md)** (Nov 2026)
+1. **["Flight fare watch — design blueprint"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261214-flight-fare-watch-design.md)** (Dec 2026)
+2. **["Agent Memory Runbook: Hermes and OpenCode"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261121-agent-memory-runbook.md)** (Nov 2026)
+3. **["What a Session Forgets"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261119-codify-work-skill.md)** (Nov 2026)
+4. **["When Hermes Stopped Answering on Discord"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261112-discord-not-response.md)** (Nov 2026)
+5. **["A TradingView MCP: Three Tools Over an Endpoint Nobody Documents"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261111-tradingview-mcp.md)** (Nov 2026)
+6. **["Projecting a Page Onto Another Machine: a Local MCP Over SSH"](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261110-projecting-a-page-onto-another-machine.md)** (Nov 2026)
 
-👉 See all 62 articles at **[ai-thoughts/docs](https://github.com/negtivspace/ai-thoughts/tree/main/docs)**
+👉 See all 63 articles at **[ai-thoughts/docs](https://github.com/negtivspace/ai-thoughts/tree/main/docs)**
 
 ---
 
@@ -67,6 +67,8 @@ The rest of the collection — article translation, Traditional-Chinese twin syn
 *Timeline is editorial — edit it directly in `scripts/portfolio_template.md`, then regenerate.*
 
 ### Q4 2026 (Current)
+- **Dec 15:** Added the `flight-fare-watch` skill and its [design blueprint](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261214-flight-fare-watch-design.md), plus a doc-drift check that fails when the page and the code disagree
+- **Dec 13:** Published [Agent Memory Runbook: Hermes and OpenCode](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261121-agent-memory-runbook.md) with its infographic and Chinese twins
 - **Dec 4:** Published [What a Session Forgets](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261119-codify-work-skill.md)
 - **Dec 4:** Added `--visible-links` to the LinkedIn Markdown converter
 - **Nov 17:** Published "A Skill or an MCP Server? Two Ways to Give an Agent a Trick"
@@ -337,7 +339,7 @@ The rule set is public: [`ai-thoughts/AGENTS.md`](https://github.com/j3ffyang/ai
 ## 🔗 Quick Links
 
 - **GitHub:** [@negtivspace](https://github.com/negtivspace)
-- **Blog:** [ai-thoughts](https://github.com/negtivspace/ai-thoughts) — 62 articles on AI, privacy, and entrepreneurship
+- **Blog:** [ai-thoughts](https://github.com/negtivspace/ai-thoughts) — 63 articles on AI, privacy, and entrepreneurship
 - **Gists & Experiments:** [Personal gists](https://gist.github.com/j3ffyang)
 
 ---
@@ -364,7 +366,7 @@ npm run build  # or load the extension manually in Chrome
 ```bash
 git clone https://github.com/negtivspace/ai-thoughts
 cd docs
-# 62 articles: AI platforms, privacy, solo entrepreneurship, technical deep-dives
+# 63 articles: AI platforms, privacy, solo entrepreneurship, technical deep-dives
 ```
 
 ---
@@ -375,4 +377,4 @@ Most repos are **MIT License** — see individual repos for details.
 
 ---
 
-**Last Updated:** December 14, 2026 | Tracking: 6 active repos, 62 published articles, 20+ published skills
+**Last Updated:** December 15, 2026 | Tracking: 6 active repos, 63 published articles, 20+ published skills

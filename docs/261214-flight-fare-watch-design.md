@@ -2,6 +2,8 @@
 
 This page is the build blueprint for `flight-fare-watch`. The blueprint reproduces the current behaviour and does not invite a variant. Every stage, string, unit, ordering rule, and tie-break below comes from `scripts/watch.py`. The source observations in section 5 are the exception: they come from `reference/sources.md`.
 
+**Skill:** [source on GitHub](https://github.com/j3ffyang/ai-thoughts/tree/main/.opencode/skills/flight-fare-watch) · [ClawHub](https://clawhub.ai/j3ffyang/skills/flight-fare-watch)
+
 The rule that governs every decision: a failed read, a filtered date, and a cheap fare must never look alike.
 
 ## How to read this page

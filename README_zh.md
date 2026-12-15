@@ -12,7 +12,18 @@
 
 ## 目录
 
-### 一、跨平台与比较
+### 一、第二大脑与知识管理
+
+| 文章 | 简介 |
+|---|---|
+| [flight-fare-watch-design](docs/261214-flight-fare-watch-design.md) | The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code |
+| [What a Session Forgets](docs/261119-codify-work-skill.md) · [一场会话结束后，什么会被忘掉？](docs/261119-codify-work-skill-zh-hans.md) | 用两次会话测试 codify-work：不用再纠正一次，新的智能体还能把同一件事做对吗？ |
+| [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm.md) | 让个人笔记可被本地大模型检索问答——全程本地，无需云端与 API 密钥 |
+| [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm-chn.md) | 用 Obsidian + Karpathy LLM Wiki + Ollama 打造本地 AI 知识库（简体中文） |
+| [ollama-gpu](docs/260716-ollama-gpu.md) | 在Arch Linux上以AMD GPU（GPD Win 4）运行Ollama——排查GPU利用率过低并切换到ROCm版本 |
+| [2nd-brain-design](docs/260710-2nd-brain-design.md) | 基于Obsidian的中英双语AI知识助手（"第二大脑"）设计文档——架构、里程碑与技术栈 |
+
+### 二、跨平台与比较
 
 | 文章 | 简介 |
 |---|---|
@@ -39,16 +50,6 @@
 | [opencode-vs-claude-code](docs/260513-choose-cc-opencode.md) | OpenCode与Claude Code的比较：用于运行Claude Opus和其他模型（中英双语） |
 | [opencode-vs-claude-code_chn](docs/260513-choose-cc-opencode-chn.md) | OpenCode 与 Claude Code 对比（简体中文） |
 | [engageOpenClaw](docs/260420-engage-openclaw.md) | 使用OpenClaw与Hermes三个月后的复盘：多步骤AI任务编排与章节配图生成工作流 |
-
-### 二、第二大脑与知识管理
-
-| 文章 | 简介 |
-|---|---|
-| [What a Session Forgets](docs/261119-codify-work-skill.md) · [一场会话结束后，什么会被忘掉？](docs/261119-codify-work-skill-zh-hans.md) | 用两次会话测试 codify-work：不用再纠正一次，新的智能体还能把同一件事做对吗？ |
-| [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm.md) | 让个人笔记可被本地大模型检索问答——全程本地，无需云端与 API 密钥 |
-| [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm-chn.md) | 用 Obsidian + Karpathy LLM Wiki + Ollama 打造本地 AI 知识库（简体中文） |
-| [ollama-gpu](docs/260716-ollama-gpu.md) | 在Arch Linux上以AMD GPU（GPD Win 4）运行Ollama——排查GPU利用率过低并切换到ROCm版本 |
-| [2nd-brain-design](docs/260710-2nd-brain-design.md) | 基于Obsidian的中英双语AI知识助手（"第二大脑"）设计文档——架构、里程碑与技术栈 |
 
 ### 三、个人技术、隐私与游戏
 
@@ -139,6 +140,7 @@
 
 | 技能 | 简介 |
 |---|---|
+| [flight-fare-watch](https://clawhub.ai/j3ffyang/skills/flight-fare-watch) | Watch flight fares for one route across a date window and report the cheapest fare a person can buy, with price history, airline preference and stop limits. Use when the user asks to track flight prices, find the cheapest airfare between two cities, monitor fares over several days, compare airlines on a route, or record fare trends. Runs on Google Flights with no account. Booking, Duffel and Travelpayouts are optional. |
 | [pkg-usage-audit](https://clawhub.ai/j3ffyang/skills/pkg-usage-audit) | Use when reviewing unused, redundant, or orphaned Arch Linux packages, comparing a host to a slim baseline, or checking what pacman can safely remove. Distinguish package relationships from evidence of use. Preview the exact removal before asking for approval. |
 | [md-to-linkedin](https://clawhub.ai/j3ffyang/skills/md-to-linkedin) | Convert a Markdown article into rich text for LinkedIn's article editor, which has no Markdown and renders no tables. Headings, bold, italics, lists, quotes, links and fenced code become real HTML; tables become bullet lists, because the editor cannot draw one, or screenshot to PNG when the grid matters. Writes an HTML file beside the article for the browser copy path. Use when the user wants to publish a markdown draft as a LinkedIn article, asks for LinkedIn rich text, or needs the article editor formatting preserved. |
 | [codify-work](https://clawhub.ai/j3ffyang/skills/codify-work) | Use when I ask to “turn what we just did into a skill” or “write down how we did this.” Capture the procedure that worked, the failure that cost time, and the check a fresh session can use to verify the result. |

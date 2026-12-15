@@ -121,6 +121,11 @@ rows:
   - section: second-brain
     status: published
     links:
+      - { label: "flight-fare-watch-design", path: "docs/261214-flight-fare-watch-design.md", lang: en }
+    desc_en: "The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code"
+  - section: second-brain
+    status: published
+    links:
       - { label: "2nd-brain-design", path: "docs/260710-2nd-brain-design.md", lang: en }
     desc_en: "Design doc for an AI-powered bilingual knowledge assistant (\"2nd Brain\") on Obsidian — architecture, milestones, and tech stack"
     desc_zh: "基于Obsidian的中英双语AI知识助手（\"第二大脑\"）设计文档——架构、里程碑与技术栈"
