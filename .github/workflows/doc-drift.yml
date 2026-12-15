@@ -1,0 +1,39 @@
+name: Doc Drift
+
+# Read-only check. Fails a change when the design doc stops matching the skill
+# code, so the blueprint cannot quietly become false. It never publishes
+# anything and never touches ClawHub.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/261214-flight-fare-watch-design.md"
+      - ".opencode/skills/flight-fare-watch/**"
+      - "scripts/check_flight_fare_watch_doc.py"
+      - ".github/workflows/doc-drift.yml"
+  pull_request:
+    paths:
+      - "docs/261214-flight-fare-watch-design.md"
+      - ".opencode/skills/flight-fare-watch/**"
+      - "scripts/check_flight_fare_watch_doc.py"
+      - ".github/workflows/doc-drift.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: doc-drift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the design doc against the code
+        run: python3 scripts/check_flight_fare_watch_doc.py
