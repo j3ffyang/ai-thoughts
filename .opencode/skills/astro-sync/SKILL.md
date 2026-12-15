@@ -80,7 +80,6 @@ Convert a polished Markdown draft into a ready-to-publish AstroPaper post in the
 10. **Write the post** to `src/data/blog/<category>/<filename>` with the frontmatter followed by the polished body.
 11. **Report** `postPath` and `imagesCopied` to the user.
 12. **Commit & push (only after approval):** ask the user explicitly whether to commit. On approval, stage the post and any new images in `astro_journal`, commit with a concise message, and push to `origin`. Without approval, leave the changes uncommitted and say so.
-13. **Registration check (ai-thoughts sources only):** confirm the article's path appears in `ai-thoughts/articles.yaml`. If it does not, tell the user it is unregistered and stop there — never edit the manifest yourself. A `history` source has no manifest to check.
 
 ## Verification
 
@@ -93,7 +92,6 @@ Convert a polished Markdown draft into a ready-to-publish AstroPaper post in the
 - No hardcoded `/posts/...` links were introduced.
 - No relative cross-links to other articles remain: grep the post for `](` followed by a filename ending in `.md`. Every article link is an absolute `j3ffyang` URL.
 - If committed: the post and new images are staged together, and `origin/main` is up to date.
-- For an `ai-thoughts` source, the article's path appears in `articles.yaml`; if it does not, the gap was reported to the user.
 - Optional but recommended: run `npx astro build` in the blog repo — it reproduces content-sync/YAML errors (which `astro check` can miss) and confirms the post renders into `dist/`. Use `npx` directly — `pnpm` is not installed on this machine and `pnpm run ...` fails with "command not found"; `npx` resolves the local `astro` binary fine.
 
 ## Error Handling
