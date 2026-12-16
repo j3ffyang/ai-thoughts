@@ -19,7 +19,7 @@ From the repository root:
 
 ```sh
 uv run .opencode/skills/md-to-twitter/scripts/md2twitter.py \
-  docs/261214-flight-fare-watch-design-zh-hans.md --article
+  docs/261214-flight-fare-watch-design-zh-hans.md
 ```
 
 Output:
@@ -82,7 +82,6 @@ setsid -f wl-copy --type text/html < exports/<stem>-twitter-article.html
 
 | Flag | Effect |
 | --- | --- |
-| `--article` | build the Article export |
 | `--tables list` | bullet list per table (default) |
 | `--tables image` | one screenshot per table |
 | `--article-code fenced` | literal fences in the HTML (default) |
@@ -93,7 +92,6 @@ setsid -f wl-copy --type text/html < exports/<stem>-twitter-article.html
 ## Article mode boundaries
 
 - It never posts through the API.
-- It rejects thread options such as `--limit` and `--post`.
 - `--out` must name an HTML file.
 - Native table insertion remains untested; tables are lists or screenshots.
 
