@@ -290,10 +290,17 @@ def main(argv: list[str] | None = None) -> int:
                 # The CLI exits non-zero when a skill is held for review; it is accepted.
                 print(f"published {folder.name} as {name} (pending review)")
             elif state != "PUBLISHED":
-                print(f"failed {folder.name}: rc={proc.returncode}, status={state}. "
-                      "Check `info <slug>` before retrying: a failed publish can leave a draft "
-                      "that reserves the slug, and a retry creates <slug>-2.",
+                detail = next((line.strip() for line in (proc.stdout + proc.stderr).splitlines()
+                               if line.strip() and not line.startswith("npm")
+                               and "Publishing skill" not in line), "")
+                print(f"failed {folder.name}: rc={proc.returncode}, status={state}. {detail}",
                       file=sys.stderr)
+                if "Daily limit reached" in detail:
+                    print("stopped: the registry allows 20 new skills per 24 hours; resume tomorrow",
+                          file=sys.stderr)
+                else:
+                    print("check `info <slug>` before retrying: a failed publish can leave a draft "
+                          "that reserves the slug, and a retry creates <slug>-2.", file=sys.stderr)
                 return 1
             else:
                 print(f"published {folder.name} as {name}")

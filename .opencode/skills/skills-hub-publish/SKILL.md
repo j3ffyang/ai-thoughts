@@ -101,4 +101,5 @@ Then open `https://skills-hub.ai/skills/<slug>` and check the description, categ
 - **The slug comes from the frontmatter `name`, not the folder.** A mismatch publishes under the name and leaves the folder confusingly named.
 - **Warnings about referenced assets are not fatal.** A SKILL.md that names generated files triggers a warning because those files do not exist in the skill folder.
 - **Draft is not a promotion path.** `--draft` keeps a skill out of listings, and there is no documented command to promote it; publishing public after approval is simpler.
+- **The registry limits creation.** It allows 20 new skills per 24 hours; drafts and duplicate slugs count against it. When the limit is reached, stop and resume the rest the next day. Adding a version to an existing skill is still allowed.
 - **A failed publish can leave a draft.** The draft reserves the slug. Retrying creates `<slug>-2`, and `version` fails with "Version 1.0.0 already exists". After a failure, run `info <slug>`; if the status is `DRAFT`, `unpublish <slug>` to archive it, then publish again. The script checks the status after each publish and never retries automatically.
