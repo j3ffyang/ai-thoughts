@@ -146,7 +146,7 @@ def exists(slug: str) -> bool:
 
 def status(slug: str) -> str:
     """PUBLISHED, DRAFT, MISSING or UNKNOWN; retry only on a registry incident."""
-    for attempt in range(3):
+    for attempt in range(5):
         proc = run(["info", slug])
         out = proc.stdout + proc.stderr
         if proc.returncode == 0:
@@ -154,8 +154,8 @@ def status(slug: str) -> str:
             return (m.group(1) if m else "UNKNOWN").upper()
         if "Skill not found" in out:
             return "MISSING"
-        if attempt < 2:
-            time.sleep(3)
+        if attempt < 4:
+            time.sleep(4)
     return "UNKNOWN"
 
 
