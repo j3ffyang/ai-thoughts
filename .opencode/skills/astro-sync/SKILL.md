@@ -1,5 +1,6 @@
 ---
 name: astro-sync
+category: docs
 description: >
   Convert and polish a Markdown article into AstroPaper-compatible post format
   for the astro_journal blog (everbox.io). Use when the user wants to publish

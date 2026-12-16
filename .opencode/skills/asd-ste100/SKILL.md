@@ -1,5 +1,6 @@
 ---
 name: asd-ste100
+category: docs
 description: >
   Apply ASD-STE100 Simplified Technical English to written instructions: one
   action per sentence, imperative mood, condition first, one name per item,
