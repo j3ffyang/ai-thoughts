@@ -1,5 +1,6 @@
 ---
 name: simplified-to-traditional
+category: docs
 description: >
   Convert a Simplified-Chinese article in ai-thoughts/docs/ into its Traditional-Chinese
   twin, and keep the two in sync. The Simplified article is the source of truth and
