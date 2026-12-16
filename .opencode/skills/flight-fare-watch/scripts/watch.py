@@ -865,7 +865,7 @@ def validate(opts: argparse.Namespace) -> list[str]:
             elif opts.source != "auto":
                 print(f"warn: source {name} skipped, {how}", file=sys.stderr)
         if not usable:
-            errors.append("no usable source: " + ", ".join(f"{n}" for n in names))
+            errors.append("no usable source: " + ", ".join(names or ADAPTERS))
         opts.sources = usable
     return errors
 
