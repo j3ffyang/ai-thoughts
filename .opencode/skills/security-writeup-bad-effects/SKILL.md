@@ -1,5 +1,6 @@
 ---
 name: security-writeup-bad-effects
+category: security
 description: >
   Add a plain per-section "Bad effect:" statement to each section of a
   defensive security or incident-analysis write-up, naming the concrete harm
