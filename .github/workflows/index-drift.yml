@@ -39,6 +39,7 @@ concurrency:
 
 jobs:
   drift:
+    if: github.repository_owner == 'j3ffyang'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
