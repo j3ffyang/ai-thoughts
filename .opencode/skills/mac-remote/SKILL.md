@@ -115,14 +115,24 @@ Moving an app to Trash does not remove its preferences or support data. Emptying
 
 ## How the tunnel works
 
-The target **dials out**; the relay never dials in. A consumer router drops inbound connections, IPv6 included, so the reverse direction is the only one available:
+The target **dials out**; the relay never dials in. A consumer router drops inbound connections, IPv6 included, so the reverse direction is the only one available.
+
+The target holds one outbound SSH connection with a remote forward. The workstation connects to the relay; the relay proxies that connection into the forward, which ends at `target:22`.
 
 ```
-<target>-away ──ssh──> <relay>:22
-                       └─ proxy to 127.0.0.1:<port>
-                                 ▲
-                                 │ reverse forward held by the target
-   mac ──outbound ssh -N -R 127.0.0.1:<port>:localhost:22────────────────┘
+        workstation                     relay                           target (mac)
+        │                               │                               │
+        ├──────────────────────────────>│                               │
+        │ ssh <target>-away             │                               │
+        │ (ProxyJump relay)             │                               │
+        │                               │                               │
+        │                               │<──────────────────────────────┤
+        │                               │ outbound ssh -N -R            │
+        │                               │ 127.0.0.1:<port>:localhost:22 │
+        │                               │                               │
+        │                               │ the relay proxies the         │
+        │                               │ client's connection into      │
+        │                               │ the forward, to target:22     │
 ```
 
 - The listener binds **`127.0.0.1` only** on the relay. Nothing is exposed to the internet.
