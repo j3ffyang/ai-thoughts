@@ -1,5 +1,6 @@
 ---
 name: mac-remote
+category: ops
 description: Inspect or administer a macOS machine over SSH, on the LAN or through a reverse tunnel. Every command requires explicit approval before execution, including read-only checks. Use for health reports, app launches, VSCodium workspace setup, SSH UI automation, screenshot permissions, app removal, and tunnel diagnosis.
 ---
 
