@@ -17,6 +17,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 CLI = ["npx", "-y", "@skills-hub-ai/cli"]
@@ -71,6 +72,16 @@ def exists(slug: str) -> bool:
     return run(["info", slug]).returncode == 0
 
 
+def auth_ok(attempts: int = 3) -> bool:
+    """whoami flaps during a registry incident; retry before blaming the login."""
+    for attempt in range(attempts):
+        if run(["whoami"]).returncode == 0:
+            return True
+        if attempt < attempts - 1:
+            time.sleep(3)
+    return False
+
+
 def publish(folder: Path) -> subprocess.CompletedProcess[str]:
     return run(["publish", str(folder), "--visibility", "public",
                 "--github-repo", REPO_URL])
@@ -120,8 +131,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {line}")
         return 0
 
-    if args.publish and run(["whoami"]).returncode != 0:
-        print("error: not signed in. Run: npx -y @skills-hub-ai/cli login --api-key \"$SKILLS_HUB_API_KEY\"",
+    if args.publish and not auth_ok():
+        print("error: not signed in, or skills-hub is having trouble. Check `npx -y @skills-hub-ai/cli whoami`",
               file=sys.stderr)
         return 1
 
@@ -169,6 +180,9 @@ def main(argv: list[str] | None = None) -> int:
                 skipped += 1
                 continue
             proc = publish(folder)
+            if proc.returncode != 0 and "having trouble" in (proc.stderr + proc.stdout):
+                time.sleep(5)
+                proc = publish(folder)
             if proc.returncode != 0:
                 print(f"failed {folder.name}: {(proc.stderr or proc.stdout).strip()}", file=sys.stderr)
                 return 1
