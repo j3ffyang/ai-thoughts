@@ -1,5 +1,6 @@
 ---
 name: codify-work
+category: meta
 description: >
   Use when I ask to “turn what we just did into a skill” or “write down how we did this.” Capture the procedure that worked, the failure that cost time, and the check a fresh session can use to verify the result.
 ---
