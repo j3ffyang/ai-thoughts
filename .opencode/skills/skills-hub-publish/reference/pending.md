@@ -8,7 +8,6 @@ page shows the findings.
 | --- | --- | --- | --- |
 | custom-infographic | 2026-12-16 | PENDING_REVIEW | 49 files, scripts, external image API |
 | medical-record-review | 2026-12-16 | PENDING_REVIEW | healthcare content, held for security review |
-| security-writeup-bad-effects | 2026-12-16 | PENDING_REVIEW | security content, held for security review |
 
 Remove a row once the skill is published. Do not retry a held skill: its version
 is reserved.
