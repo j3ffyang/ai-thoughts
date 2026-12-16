@@ -281,13 +281,14 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             proc = publish(folder)
             state = status(name)
-            if proc.returncode != 0 or state != "PUBLISHED":
+            if proc.returncode != 0 or state not in ("PUBLISHED", "PENDING_REVIEW"):
                 print(f"failed {folder.name}: rc={proc.returncode}, status={state}. "
                       "Check `info <slug>` before retrying: a failed publish can leave a draft "
                       "that reserves the slug, and a retry creates <slug>-2.",
                       file=sys.stderr)
                 return 1
-            print(f"published {folder.name} as {name}")
+            print(f"published {folder.name} as {name}"
+                  + (" (pending review)" if state == "PENDING_REVIEW" else ""))
             published += 1
         print(f"published {published}, skipped {skipped}")
 
