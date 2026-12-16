@@ -1,5 +1,6 @@
 ---
 name: resize-for-banner
+category: creative
 description: >
   Resize an image into a Twitter/X header banner (5:2, 1500x600) using
   ImageMagick. The image is rescaled to fit and the leftover space is padded
