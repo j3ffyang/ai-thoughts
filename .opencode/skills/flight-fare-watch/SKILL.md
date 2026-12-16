@@ -1,5 +1,6 @@
 ---
 name: flight-fare-watch
+category: analysis
 description: "Watch flight fares for one route across a date window and report the cheapest fare a person can buy, with price history, airline preference and stop limits. Use when the user asks to track flight prices, find the cheapest airfare between two cities, monitor fares over several days, compare airlines on a route, or record fare trends. Runs on Google Flights with no account. Booking, Duffel and Travelpayouts are optional."
 ---
 
