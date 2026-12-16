@@ -92,6 +92,10 @@ OVERRIDES = [
     # 261119-backup-opencode-sqlite-sessions: database tables, not old watches.
     ("舊錶 `session`", "舊表 `session`"),
     ("這也是舊錶仍然值得關注", "這也是舊表仍然值得關注"),
+    # 261114-pi: 匯校本里 = "in the collated edition" (裡), not the unit 里.
+    ("匯校本里", "匯校本裡"),
+    # 261114-pi: 並不 = "not at all" (並), not 併 (merge).
+    ("併不需要", "並不需要"),
 ]
 
 # One-Simplified-to-many-Traditional forms where OpenCC can pick the wrong
