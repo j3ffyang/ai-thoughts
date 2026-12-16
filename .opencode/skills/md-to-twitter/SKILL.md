@@ -1,5 +1,6 @@
 ---
 name: md-to-twitter
+category: docs
 description: >
   Convert a Markdown article into an X Article: an HTML body with real headings,
   lists and code, plus an ordered asset manifest and paste instructions. Tables
