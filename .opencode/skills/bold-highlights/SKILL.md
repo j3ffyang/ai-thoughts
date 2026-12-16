@@ -1,5 +1,6 @@
 ---
 name: bold-highlights
+category: docs
 description: >
   Add sparse, deliberate bold highlights to a few key concepts so readers can
   scan and capture the article's core points. Use when polishing an article in
