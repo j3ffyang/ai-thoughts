@@ -281,6 +281,11 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             proc = publish(folder)
             state = status(name)
+            if state == "MISSING" and proc.returncode != 0:
+                # Nothing reserved the slug, so one retry is safe. A DRAFT is not.
+                time.sleep(4)
+                proc = publish(folder)
+                state = status(name)
             if state == "PENDING_REVIEW":
                 # The CLI exits non-zero when a skill is held for review; it is accepted.
                 print(f"published {folder.name} as {name} (pending review)")
