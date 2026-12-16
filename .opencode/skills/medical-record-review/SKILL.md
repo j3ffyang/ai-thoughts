@@ -1,5 +1,6 @@
 ---
 name: medical-record-review
+category: healthcare
 description: >
   Review personal or family health records (lab results, imaging, prescriptions, medication, symptom notes): compare every metric across the full history, draw time trends, report and track data conflicts, grade evidence, and highlight clinical risks.
   Generic layer — it contains no patient data. The project layer injects the profile and all paths.
