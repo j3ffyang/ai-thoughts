@@ -17,6 +17,8 @@ Publishes the skills in `.opencode/skills/` to [skills-hub.ai](https://skills-hu
 - **Never publish without a plan and an explicit yes.** Run the plan, show the table, wait.
 - **Never read, echo or store the API key.** Authentication is the CLI's job; the session lives in `~/.skills-hub/`.
 - **New skills only by default.** An existing slug is listed for a case-by-case `version` decision; the script does not overwrite it.
+- **Only committed and pushed skills.** A folder with modified or untracked files is refused. The whole run is refused when local `HEAD` is not on `j3ffyang/main`. Untracked skills stay out.
+- **Scan before upload.** Every text file is checked for private keys, API keys, tokens and non-example email addresses. A hit blocks that skill, and the match is never printed.
 - **Scan for secrets before publishing.** The whole folder uploads: scripts, references and config. Run `credential-scan` first when the skill touches keys, hosts or personal data.
 
 ## Prerequisites
@@ -39,7 +41,7 @@ The key stays in `~/.skills-hub/`, never in this repository.
 python3 .opencode/skills/skills-hub-publish/scripts/publish_all.py
 ```
 
-It walks every folder under `.opencode/skills/`, checks the frontmatter, runs the CLI's `--dry-run` for each skill, and prints:
+It walks every folder under `.opencode/skills/`, and for each skill applies the gates in this order: category present, repository pushed, folder clean, no secret hit, then the CLI's `--dry-run`. A blocked skill is reported with its reason and never uploaded. It prints:
 
 | Column | Meaning |
 | --- | --- |
@@ -71,7 +73,7 @@ After the plan and an explicit yes:
 python3 .opencode/skills/skills-hub-publish/scripts/publish_all.py --publish
 ```
 
-- Publishes each **new** skill as `--visibility public` with the repository URL.
+- Publishes each **new** skill that passed every gate, as `--visibility public` with the repository URL.
 - Skips a slug that already exists and reports it, so versioning stays a per-skill decision.
 - Stops on the first failure and prints the CLI's message.
 - `--only md-to-twitter,astro-sync` limits the run.
@@ -94,7 +96,8 @@ Then open `https://skills-hub.ai/skills/<slug>` and check the description, categ
 
 ## Pitfalls
 
-- **The whole folder uploads.** A stray `__pycache__` is skipped by the CLI; a stray key, token or personal file is not. Scan first.
+- **The whole folder uploads.** A stray `__pycache__` is skipped by the CLI; a stray key, token or personal file is not. The gate scans text files, so treat a binary attachment as a manual review item.
+- **An uncommitted skill is invisible on purpose.** Publishing from the working tree would put a skill on the registry whose source link does not contain it. Commit and push first.
 - **The slug comes from the frontmatter `name`, not the folder.** A mismatch publishes under the name and leaves the folder confusingly named.
 - **Warnings about referenced assets are not fatal.** A SKILL.md that names generated files triggers a warning because those files do not exist in the skill folder.
 - **Draft is not a promotion path.** `--draft` keeps a skill out of listings, and there is no documented command to promote it; publishing public after approval is simpler.

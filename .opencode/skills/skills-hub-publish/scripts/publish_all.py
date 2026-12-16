@@ -25,10 +25,73 @@ REPO_URL = "https://github.com/j3ffyang/ai-thoughts"
 ROOT = Path(__file__).resolve().parents[4]
 SKILLS = ROOT / ".opencode" / "skills"
 CATEGORIES = Path(__file__).resolve().parents[1] / "reference" / "categories.json"
+TEXT_SUFFIXES = {".md", ".py", ".sh", ".json", ".txt", ".yml", ".yaml",
+                 ".toml", ".ini", ".cfg", ".js", ".ts"}
+SECRET_PATTERNS = (
+    ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+    ("API key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}")),
+    ("OpenRouter key", re.compile(r"\bsk-or-v1-[A-Za-z0-9]{20,}")),
+    ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
+    ("GitHub token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b")),
+    ("Slack token", re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}")),
+    ("AWS key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("Bearer token", re.compile(r"\bBearer\s+[A-Za-z0-9._-]{20,}")),
+    ("email address", re.compile(r"\b[A-Za-z0-9._%+-]+@(?!example\.)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
+)
 
 
 def run(args: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(CLI + args, capture_output=True, text=True, cwd=ROOT)
+
+
+def git_clean(folder: Path) -> bool:
+    proc = subprocess.run(["git", "status", "--porcelain", "--", str(folder)],
+                          cwd=ROOT, capture_output=True, text=True)
+    return proc.returncode == 0 and not proc.stdout.strip()
+
+
+_REMOTE_HEAD: str | None = None
+
+
+def pushed() -> bool:
+    """True when local HEAD equals the canonical remote's main."""
+    global _REMOTE_HEAD
+    if _REMOTE_HEAD is None:
+        proc = subprocess.run(["git", "ls-remote", "j3ffyang", "refs/heads/main"],
+                              cwd=ROOT, capture_output=True, text=True)
+        parts = proc.stdout.split()
+        _REMOTE_HEAD = parts[0] if proc.returncode == 0 and parts else ""
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                          capture_output=True, text=True).stdout.strip()
+    return bool(_REMOTE_HEAD) and head == _REMOTE_HEAD
+
+
+def scan_secrets(folder: Path) -> list[str]:
+    """Return labels and locations; never echo the matched value."""
+    hits = []
+    for path in sorted(folder.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8", errors="ignore").splitlines()
+        except OSError:
+            continue
+        for number, line in enumerate(lines, 1):
+            for label, pattern in SECRET_PATTERNS:
+                if pattern.search(line):
+                    hits.append(f"{label} at {path.relative_to(folder)}:{number}")
+    return hits
+
+
+def gate(folder: Path, pushed_ok: bool) -> str | None:
+    if not pushed_ok:
+        return "unpushed commits: push before publishing"
+    if not git_clean(folder):
+        return "uncommitted or untracked files"
+    hits = scan_secrets(folder)
+    if hits:
+        return "secret risk: " + "; ".join(hits[:3])
+    return None
 
 
 def frontmatter(path: Path) -> dict[str, str]:
@@ -69,7 +132,16 @@ def dry_run(folder: Path) -> dict:
 
 
 def exists(slug: str) -> bool:
-    return run(["info", slug]).returncode == 0
+    """Retry only on a registry incident; a real 404 is immediate."""
+    for attempt in range(3):
+        proc = run(["info", slug])
+        if proc.returncode == 0:
+            return True
+        if "Skill not found" in (proc.stdout + proc.stderr):
+            return False
+        if attempt < 2:
+            time.sleep(3)
+    return False
 
 
 def auth_ok(attempts: int = 3) -> bool:
@@ -136,6 +208,7 @@ def main(argv: list[str] | None = None) -> int:
               file=sys.stderr)
         return 1
 
+    pushed_ok = pushed()
     rows = []
     failed = False
     for folder in folders:
@@ -144,6 +217,12 @@ def main(argv: list[str] | None = None) -> int:
         category = fields.get("category")
         if not category:
             rows.append((folder.name, name, "MISSING", "-", "-", "category required"))
+            failed = True
+            continue
+        blocked = gate(folder, pushed_ok)
+        if blocked:
+            rows.append((folder.name, name, category, "-", "-", "blocked"))
+            rows.append((folder.name, "", "", "", "", blocked))
             failed = True
             continue
         plan = dry_run(folder)
@@ -174,6 +253,12 @@ def main(argv: list[str] | None = None) -> int:
             name = fields.get("name") or folder.name
             if not fields.get("category"):
                 print(f"skip {folder.name}: category required", file=sys.stderr)
+                failed = True
+                continue
+            blocked = gate(folder, pushed_ok)
+            if blocked:
+                print(f"skip {folder.name}: {blocked}", file=sys.stderr)
+                failed = True
                 continue
             if exists(name):
                 print(f"skip {folder.name}: {name} already exists — decide version case by case")
