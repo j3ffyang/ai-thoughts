@@ -1,5 +1,6 @@
 ---
 name: arch-sign-off
+category: docs
 description: >
   Append the Arch Linux sign-off line `btw, i use arch` to the very bottom of
   an article in ai-thoughts/docs/ (EN or ZH). This is a standing default for
