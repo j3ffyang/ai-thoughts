@@ -1,5 +1,6 @@
 ---
 name: rental-property-sell-or-hold
+category: business
 description: >
   Review and analyze a personal sell-or-hold decision for rental property
   against a stock or fixed-income alternative. Use when the user asks whether
