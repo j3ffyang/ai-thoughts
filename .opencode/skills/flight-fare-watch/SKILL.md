@@ -16,34 +16,31 @@ One command runs one scan. The scan reads one route across a departure window an
 
 ## Defaults
 
-Single trip, one stop, 24 hours, economy, one adult, USD. A route and a start date are enough. The report repeats these defaults on its first line.
+One adult, economy, one-way, USD, up to one stop, 24 hours of travel. A route and a start date are enough. The report repeats these defaults on its first line.
+
+Resolve a bare date to the nearest future occurrence: "Feb 25" said on 16 December 2026 means `2027-02-25`. Never pass a past date.
+
+The 24-hour cap is a preference, not a veto. When the cap is the only reason a date has no fare — every row `FILTERED`, or the dropped count explained by `--max-duration` — rerun with `--max-duration -1` and report the longer options as above the cap. A `NOT RETRIEVED` date is a failed read, not a reason to widen it.
 
 Ask only when the answer changes the result. Ask for round-trip when the user mentions a return. Ask for an airline when the user names one. Ask for another limit when the user states one.
 
 Do not interview the user for flags. Run the defaults, then offer the flags that narrow the result.
 
-## Install
-
-Run these commands once:
-
-```sh
-VENV=~/.local/share/flight-watch/.venv
-python3 -m venv "$VENV"
-"$VENV/bin/pip" install -r scripts/requirements.txt
-```
-
-Add the optional Booking.com support when you need it:
-
-```sh
-"$VENV/bin/pip" install -r scripts/requirements-booking.txt
-"$VENV/bin/playwright" install chromium
-```
-
 ## Run one scan
 
+Nothing to install. `uv` resolves the dependencies from `scripts/requirements.txt` for each run:
+
 ```sh
-~/.local/share/flight-watch/.venv/bin/python scripts/watch.py \
-  --from JFK --to LHR --start 2027-03-10 --days 3
+uv run --with-requirements scripts/requirements.txt \
+  python scripts/watch.py --from JFK --to LHR --start 2027-03-10 --days 3
+```
+
+For the optional Booking.com source, add its requirements file. The adapter uses a system Chromium when one exists; run `uv run --with playwright playwright install chromium` only when none is installed.
+
+```sh
+uv run --with-requirements scripts/requirements.txt \
+  --with-requirements scripts/requirements-booking.txt \
+  python scripts/watch.py --from JFK --to LHR --start 2027-03-10 --days 3 --source booking
 ```
 
 The last line gives the offer count, the query count, and the history path.
