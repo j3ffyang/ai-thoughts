@@ -16,7 +16,7 @@
 
 | 文章 | 简介 |
 |---|---|
-| [flight-fare-watch-design](docs/261214-flight-fare-watch-design.md) | The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code; with a blueprint-style infographic |
+| [flight-fare-watch-design](docs/261214-flight-fare-watch-design.md) · [航班票价观察：设计蓝图](docs/261214-flight-fare-watch-design-zh-hans.md) | flight-fare-watch 技能的构建蓝图——九个阶段、精确的 CLI 默认值与错误字符串、数据与输出契约、过滤器、中位数基线，以及让文档与代码保持一致的文档漂移检查；附蓝图风格信息图 |
 | [What a Session Forgets](docs/261119-codify-work-skill.md) · [一场会话结束后，什么会被忘掉？](docs/261119-codify-work-skill-zh-hans.md) | 用两次会话测试 codify-work：不用再纠正一次，新的智能体还能把同一件事做对吗？ |
 | [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm.md) | 让个人笔记可被本地大模型检索问答——全程本地，无需云端与 API 密钥 |
 | [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm-chn.md) | 用 Obsidian + Karpathy LLM Wiki + Ollama 打造本地 AI 知识库（简体中文） |

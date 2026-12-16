@@ -122,7 +122,9 @@ rows:
     status: published
     links:
       - { label: "flight-fare-watch-design", path: "docs/261214-flight-fare-watch-design.md", lang: en }
+      - { label: "flight-fare-watch-design-zh-hans", path: "docs/261214-flight-fare-watch-design-zh-hans.md", lang: zh, label_zh: "航班票价观察：设计蓝图" }
     desc_en: "The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code; with a blueprint-style infographic"
+    desc_zh: "flight-fare-watch 技能的构建蓝图——九个阶段、精确的 CLI 默认值与错误字符串、数据与输出契约、过滤器、中位数基线，以及让文档与代码保持一致的文档漂移检查；附蓝图风格信息图"
   - section: second-brain
     status: published
     links:

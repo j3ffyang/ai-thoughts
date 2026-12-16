@@ -67,6 +67,7 @@ The rest of the collection — article translation, Traditional-Chinese twin syn
 *Timeline is editorial — edit it directly in `scripts/portfolio_template.md`, then regenerate.*
 
 ### Q4 2026 (Current)
+- **Dec 16:** Published [Flight fare watch — design blueprint](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261214-flight-fare-watch-design.md) on the blog
 - **Dec 15:** Added an `index-drift` check that fails when `articles.yaml` and the generated READMEs disagree
 - **Dec 15:** Restricted `astro-sync`: English from `ai-thoughts`, Simplified from `history`
 - **Dec 15:** Added the `flight-fare-watch` skill and its [design blueprint](https://github.com/j3ffyang/ai-thoughts/blob/main/docs/261214-flight-fare-watch-design.md), plus a doc-drift check that fails when the page and the code disagree
@@ -379,4 +380,4 @@ Most repos are **MIT License** — see individual repos for details.
 
 ---
 
-**Last Updated:** December 15, 2026 | Tracking: 6 active repos, 63 published articles, 20+ published skills
+**Last Updated:** December 16, 2026 | Tracking: 6 active repos, 63 published articles, 20+ published skills
