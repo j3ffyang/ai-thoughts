@@ -1,5 +1,6 @@
 ---
 name: custom-infographic
+category: creative
 description: Generate a professional infographic from an article, document, URL, or topic, using the baoyu layout x style system (21 layouts x 21 styles). Original author 宝玉 (JimLiu); ported & customized by j3ffyang. Use when the user asks to create an infographic, 信息图, visual summary, 可视化, or a high-density information image, or wants an article turned into a visual poster.
 license: MIT
 compatibility: opencode
