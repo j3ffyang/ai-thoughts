@@ -144,6 +144,21 @@ def exists(slug: str) -> bool:
     return False
 
 
+def status(slug: str) -> str:
+    """PUBLISHED, DRAFT, MISSING or UNKNOWN; retry only on a registry incident."""
+    for attempt in range(3):
+        proc = run(["info", slug])
+        out = proc.stdout + proc.stderr
+        if proc.returncode == 0:
+            m = re.search(r"Status:\s+(\w+)", out)
+            return (m.group(1) if m else "UNKNOWN").upper()
+        if "Skill not found" in out:
+            return "MISSING"
+        if attempt < 2:
+            time.sleep(3)
+    return "UNKNOWN"
+
+
 def auth_ok(attempts: int = 3) -> bool:
     """whoami flaps during a registry incident; retry before blaming the login."""
     for attempt in range(attempts):
@@ -265,11 +280,12 @@ def main(argv: list[str] | None = None) -> int:
                 skipped += 1
                 continue
             proc = publish(folder)
-            if proc.returncode != 0 and "having trouble" in (proc.stderr + proc.stdout):
-                time.sleep(5)
-                proc = publish(folder)
-            if proc.returncode != 0:
-                print(f"failed {folder.name}: {(proc.stderr or proc.stdout).strip()}", file=sys.stderr)
+            state = status(name)
+            if proc.returncode != 0 or state != "PUBLISHED":
+                print(f"failed {folder.name}: rc={proc.returncode}, status={state}. "
+                      "Check `info <slug>` before retrying: a failed publish can leave a draft "
+                      "that reserves the slug, and a retry creates <slug>-2.",
+                      file=sys.stderr)
                 return 1
             print(f"published {folder.name} as {name}")
             published += 1
