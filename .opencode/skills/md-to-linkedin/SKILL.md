@@ -1,5 +1,6 @@
 ---
 name: md-to-linkedin
+category: docs
 description: >
   Convert a Markdown article into rich text for LinkedIn's article editor,
   which has no Markdown and renders no tables. Headings, bold, italics, lists,
