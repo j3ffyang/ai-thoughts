@@ -6,12 +6,12 @@ description: >
   black — never cropped, so no content is lost. Use when the user wants a
   Twitter/X banner for an article or infographic. Twitter/X is the only target:
   LinkedIn and blog headers accept the original image, so never generate a
-  derivative for them. Never overwrites the original — writes a new file beside it.
+  derivative for them. Never overwrites the original — writes a new file in `imgs/banners/`.
 ---
 
 # Resize for Banner (Twitter/X only)
 
-Turn one image into a Twitter/X header banner with ImageMagick, keeping the original file untouched and writing a new file beside it. The image is **rescaled to fit and black-padded**, never cropped, so no content is lost.
+Turn one image into a Twitter/X header banner with ImageMagick, keeping the original file untouched and writing a new file into `imgs/banners/`. The image is **rescaled to fit and black-padded**, never cropped, so no content is lost.
 
 ## Target — Twitter/X only
 
@@ -38,7 +38,7 @@ Turn one image into a Twitter/X header banner with ImageMagick, keeping the orig
 
 ## Outputs
 
-- `imgs/<base>-banner-twitter.png` — e.g. `260806-1656-banner-twitter.png`.
+- `imgs/banners/<base>-banner-twitter.png` — e.g. `imgs/banners/260806-1656-banner-twitter.png`.
 - `<base>` keeps the original filename exactly. The original file is never modified.
 
 ## Procedure
@@ -49,7 +49,7 @@ Turn one image into a Twitter/X header banner with ImageMagick, keeping the orig
 
    ```sh
    magick <source> -resize "1500x600" -background black -gravity center \
-     -extent 1500x600 imgs/<base>-banner-twitter.png
+     -extent 1500x600 imgs/banners/<base>-banner-twitter.png
    ```
 
    - `-resize "1500x600"` (no bang) scales to fit inside the box, preserving the aspect ratio — the image is never distorted or cropped.
@@ -73,7 +73,7 @@ Turn one image into a Twitter/X header banner with ImageMagick, keeping the orig
 - The source image inside the banner is undistorted (aspect ratio preserved).
 - Black padding appears on the expected axis and the content is centered.
 - The original file is byte-identical (unchanged `identify` output / git status).
-- The output sits beside the original in the same directory.
+- The output sits in `imgs/banners/`.
 - A re-render matches the existing banner pixel for pixel: `magick compare -metric AE <new> <existing> null:` prints `0`. Do **not** compare renders with `md5sum` — ImageMagick writes per-path metadata, so two identical images hash differently.
 
 ## Error Handling

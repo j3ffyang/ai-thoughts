@@ -40,7 +40,7 @@ Every file in `docs/` and `imgs/` follows a `YYMMDD-slug` pattern. The date is 6
 
 `imgs/` holds assets that a file in this repo does not always reference. Treat "unreferenced" as a question, never as a delete signal.
 
-- **Social banner assets are consumed outside the repo.** Files like `imgs/*-banner-twitter.png` (and `*-xbanner`, `*-1500x600`, `*-5x2`) come from the `resize-for-banner` skill. That skill produces Twitter/X banners only: LinkedIn and blog headers accept the original image, so never generate a derivative for them. They are uploaded manually, e.g. to twitter.com, when publishing an article. Nothing in the repo links them, so a reference-based "unreferenced images" sweep must **never** flag them as deletable.
+- **Social banner assets are consumed outside the repo.** Files like `imgs/banners/*-banner-twitter.png` (and `*-xbanner`, `*-1500x600`, `*-5x2`) come from the `resize-for-banner` skill. That skill produces Twitter/X banners only: LinkedIn and blog headers accept the original image, so never generate a derivative for them. They are uploaded manually, e.g. to twitter.com, when publishing an article. Nothing in the repo links them, so a reference-based "unreferenced images" sweep must **never** flag them as deletable.
 - **Auto-generated backups are disposable.** `imgs/*-backup-*` and `infographic/**/*-backup-*` are byproducts of regenerating an asset. They are gitignored and can be deleted freely.
 - **Before deleting any image, confirm it is genuinely unused.** Check in-repo references, and account for externally consumed assets like the banners above.
 
