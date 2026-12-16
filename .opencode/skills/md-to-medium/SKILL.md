@@ -1,5 +1,6 @@
 ---
 name: md-to-medium
+category: docs
 description: >
   Convert a Markdown article into an HTML fragment Medium's story editor accepts
   on paste. Medium deletes any image whose source is a data: URI, silently, so
