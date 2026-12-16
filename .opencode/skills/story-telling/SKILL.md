@@ -1,5 +1,6 @@
 ---
 name: story-telling
+category: creative
 description: >
   Generate a narration script (voiceover + shot list + per-clip visual
   prompts + music cues) for a personal travel-story video or essay, from a
