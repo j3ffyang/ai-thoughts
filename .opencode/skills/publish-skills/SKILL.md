@@ -1,5 +1,6 @@
 ---
-name: publish-skills
+name: publish-skills-clawhub
+category: ops
 description: Publish approved skills to ClawHub through GitHub Actions. Use for skill publication, scoped release previews, registry verification, and publish failures.
 ---
 
