@@ -1,5 +1,6 @@
 ---
 name: read-image
+category: analysis
 description: >
   Generate textual descriptions of one or more images when the current
   session model (e.g. opencode/big-pickle) has no image input, by delegating
