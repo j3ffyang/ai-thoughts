@@ -4,6 +4,8 @@ This page is the build blueprint for `flight-fare-watch`. The blueprint reproduc
 
 **Skill:** [source on GitHub](https://github.com/j3ffyang/ai-thoughts/tree/main/.opencode/skills/flight-fare-watch) · [ClawHub](https://clawhub.ai/j3ffyang/skills/flight-fare-watch)
 
+![Blueprint-style infographic of the flight fare watch pipeline: nine stages from args to exit, four fare sources feeding the scan, the local history store, the three outcomes that never look alike, and the exit codes](../imgs/261214-flight-fare-watch.png)
+
 The rule that governs every decision: a failed read, a filtered date, and a cheap fare must never look alike.
 
 ## How to read this page
@@ -12,13 +14,25 @@ The rule that governs every decision: a failed read, a filtered date, and a chea
 - **warn**: continue. Print `warn: <reason>` to stderr, drop the named source.
 - Sections follow execution order. Pseudocode blocks are language-neutral.
 
+## Request assumptions
+
+When the request is vague, the agent uses these. They are call-site decisions, not filters: the tool applies whatever flags it is given.
+
+- One adult.
+- Economy.
+- One-way.
+- USD.
+- Up to one stop.
+- 24 hours of travel; widen the cap only when it is the sole reason a date has no fare.
+- A bare date means the nearest future occurrence: "Feb 25" on 16 December 2026 is `2027-02-25`.
+
 ## 0. Invariants
 
 Any reimplementation must keep these five.
 
-1. Filters run after the fetch. A source is never asked to apply a limit.
+1. Filters run after the fetch. A hard filter is never pushed to a source; the fetch may ask for a page size or a sort order, and the limits are applied after it.
 2. The report labels a failed read as a failed read. It never presents one as an empty market.
-3. One comparison uses one currency, one cabin, one passenger count, one bag assumption.
+3. One comparison uses one currency, one cabin, one passenger count.
 4. History is append-only. A dropped offer never enters it.
 5. The tool books nothing and schedules nothing.
 
@@ -76,7 +90,7 @@ Read the CLI into one namespace. Apply these defaults.
 
 ### 3.2 Validate
 
-Upper-case `--from` and `--to`. Collect every failure, then stop if the list is not empty. A `--start` that does not parse ends the collection at that point.
+Upper-case and strip `--from` and `--to`. Collect every failure, then stop if the list is not empty. A `--start` that does not parse ends the collection at that point.
 
 | Condition | Message |
 | --- | --- |
@@ -306,7 +320,7 @@ Preference is soft. The report gives the cheapest fare overall and the cheapest 
 | `--max-duration -1` | never |
 | `--only-airlines` | no airline matches a named airline |
 
-Only Booking reports elapsed time. Google reports air time, so the hour cap runs looser there in practice.
+Only Booking reports elapsed time. Google reports air time, so the hour cap runs looser there in practice. An offer whose stop count or duration is unknown is kept: the cap only drops a value it can compare.
 
 ## 9. Median
 
@@ -365,7 +379,7 @@ Blocks, in this order, each only when its condition holds:
 header line     route codes, optional city names, trip, cabin, pax, currency
 table           one row per pair, pairs sorted by (departure, return)
 airlines        code to name, order of first appearance among the best offers
-filters removed count and the active limits
+filters removed count and the active limits, when at least one offer was dropped
 by source       sorted source names, cheapest per pair, more than one source only
 preferred       one line per named airline, premium against the overall cheapest
 target          offers at or below --target, sorted by price, first five
@@ -389,9 +403,13 @@ Output goes to stdout with two-space indent.
 
 ### `runs.jsonl`
 
-An offer record holds every `Offer` field plus `run_id`, `origin`, `destination`, `trip`, `cabin`, `pax`, `max_stops`, `max_duration`, `status`.
+An offer record holds every `Offer` field plus the derived `signature`, `run_id`, `origin`, `destination`, `trip`, `cabin`, `pax`, `max_stops`, `max_duration`, `status`.
+
+`signature` is a stable identity string built from the source, both dates, the sorted airline codes, the stop count and the first departure time. The tool stores it for external deduplication and never reads it back.
 
 A failed record holds `run_id`, the route, the pair, `source`, the two limits, `currency`, `status : failed`, `error`.
+
+The file is the tool's only memory. It is written after the filters, so a dropped offer never reaches it, and read before the current run is appended, so a run never sets its own baseline. A failed record carries no price, which keeps an outage out of the median; a date where every offer was filtered writes no record at all, so it contributes nothing rather than a zero. Nothing prunes the file: deleting it is the only way to reset the baseline, and the median itself never appears in `--json`.
 
 ## 13. Deliberate non-goals
 
@@ -406,7 +424,5 @@ python3 scripts/check_flight_fare_watch_doc.py
 That check parses the code. It fails when a flag, field, endpoint, alias, output key, or exit value in this page no longer matches. CI runs it on pushes and pull requests that touch this page, the skill or the checker.
 
 It compares names and values, not behaviour: it can tell that a field exists, not that the stage handling it does the right thing. The behavioural claims here are checked against the code by hand.
-
-I checked the blueprint against the code on 2026-12-14.
 
 btw, i use arch

@@ -122,7 +122,7 @@ rows:
     status: published
     links:
       - { label: "flight-fare-watch-design", path: "docs/261214-flight-fare-watch-design.md", lang: en }
-    desc_en: "The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code"
+    desc_en: "The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code; with a blueprint-style infographic"
   - section: second-brain
     status: published
     links:

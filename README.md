@@ -16,7 +16,7 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 
 | Article | Description |
 |---|---|
-| [flight-fare-watch-design](docs/261214-flight-fare-watch-design.md) | The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code |
+| [flight-fare-watch-design](docs/261214-flight-fare-watch-design.md) | The build blueprint for the flight-fare-watch skill — nine stages, exact CLI defaults and error strings, the data and output contracts, the filters, the median baseline, and the doc-drift check that keeps the page true to the code; with a blueprint-style infographic |
 | [What a Session Forgets](docs/261119-codify-work-skill.md) | A two-session test of codify-work: can a fresh agent repeat a task without being given the same correction? |
 | [obsidian-karpathy-llm](docs/260721-obsidian-karpathy-llm.md) | Query your personal vault with a local LLM — no cloud, no API keys |
 | [ollama-gpu](docs/260716-ollama-gpu.md) | Running Ollama on Arch Linux with AMD GPUs (GPD Win 4) — diagnosing low GPU utilization and switching to the ROCm build |
