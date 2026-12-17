@@ -13,3 +13,12 @@ page shows the findings.
 
 Remove a row once the skill is published. Do not retry a held skill: its version
 is reserved.
+
+## Draft slugs — do not retry
+
+A failed publish can leave a draft that reserves the slug. Archive it with
+`unpublish <slug>`, then publish again. A bare retry creates `<slug>-2`.
+
+| Skill | Date | Note |
+| --- | --- | --- |
+| translate-to-zh-hans | 2026-12-17 | publish failed with "Skills Hub is having trouble right now"; v1.0.0 reserved as DRAFT |
