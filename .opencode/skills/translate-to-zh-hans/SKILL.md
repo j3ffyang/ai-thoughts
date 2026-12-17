@@ -1,5 +1,6 @@
 ---
 name: translate-to-zh-hans
+category: docs
 description: >
   Translate a specific article from ai-thoughts/docs/ into Simplified Chinese,
   writing the output to an exactly-same-filename "-zh-hans.md" file. Use when the

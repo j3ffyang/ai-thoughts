@@ -1,5 +1,6 @@
 ---
 name: untrusted-code-safety
+category: security
 description: >
   Zero-trust procedure for reviewing or running code from an unknown source.
   Use when reviewing, vetting, cloning, installing, or running code from an

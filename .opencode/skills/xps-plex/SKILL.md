@@ -1,5 +1,6 @@
 ---
 name: xps-plex
+category: ops
 description: >
   Project a web page fullscreen onto the second laptop (ssh host `xps`) over
   SSH: start the v2rayN proxy if it is down, launch Firefox or Brave on a

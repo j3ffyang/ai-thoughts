@@ -1,5 +1,6 @@
 ---
 name: thought-flow
+category: meta
 description: >
   The 8-stage collaboration loop for working with the user: INTENT,
   CONSTRAINTS, PROPOSE, PRESS, PRACTICE, INVESTIGATE, CODIFY, BOUNDARY-CHECK.
