@@ -12,12 +12,12 @@ Platform: GPD Win4 (Arch Linux + Hyprland, via Steam/Proton) — used as a stand
 - [Valerian Root (Dead Eye XP)](#valerian-root-dead-eye-xp)
 - [Store Backroom (Illicit) Business Robberies](#store-backroom-illicit-business-robberies)
 - [Legendary Animal Pelts](#legendary-animal-pelts)
-- [Trinket Components](#trinket-components)
+- [Trinkets & Talismans](#trinkets--talismans)
 - [Remaining Keepsakes](#remaining-keepsakes)
   - [Rock Carvings (Raven Claw Talisman)](#rock-carvings-raven-claw-talisman)
-  - [Locked until later chapters](#locked-until-later-chapters)
 - [Herbalist Challenge](#herbalist-challenge)
 - [Sharpshooter Challenge](#sharpshooter-challenge)
+  - [660 ft Long-Scope Kill](#660-ft-long-scope-kill)
   - [7 Consecutive Headshots](#7-consecutive-headshots)
   - [Disarm 3 Enemies Without Reloading/Switching](#disarm-3-enemies-without-reloadingswitching)
 - [Master Hunter Challenge](#master-hunter-challenge)
@@ -28,17 +28,18 @@ Platform: GPD Win4 (Arch Linux + Hyprland, via Steam/Proton) — used as a stand
 - Try to stay in Chapter 2 as long as possible
 - Avoid entering Chapter 3
 - Hint: leave Micah in jail forever unless deciding to enter Chapter 3
+- Take the two weapons that are cheap only in Chapter 2 (Bolt Action, Rolling Block) before leaving — see Weapon Strategy & Acquisitions
 
 ## Weapon Strategy & Acquisitions
 
 - Collect them freely, patiently, and have fun
 - Never purchase at gunsmith, unless it's free
-- **Important for a no-Chapter-3 run** — this section is effectively a must: several weapons (Bolt Action, Rolling Block) aren't obtainable cheaply later, so get them in Chapter 2. The Rolling Block Rifle glitch below is the free way to get it early.
+- **Two weapons are cheap only in Chapter 2** — the Bolt Action and the Rolling Block. Everything else can wait; the Rolling Block glitch below is the free route to it.
 
 | Weapon | Source | Method |
 |--------|--------|--------|
 | Rolling Block Rifle | Hosea | Glitch |
-| Lancaster Repeater | Rhodes gunsmith | Robbery after releasing boy in basement |
+| Lancaster Repeater | Rhodes gunsmith | Robbery after releasing the boy in the basement — see Store Backroom |
 | Bolt Action Rifle | Sheriff Malloy, Valentine | Wait for the public hanging event; Malloy carries it on his shoulder. After the hanging ends, follow him away from the gallows, then murder him and pick up the rifle. ~\$20 bounty. If you miss it, a bounty hunter in "The First Shall Be Last" (Sean's rescue, Chapter 2) drops one — after the stealth kills, shoot the left bounty hunter in the back first (before he notices) |
 | Schofield Revolver | Valentine Doctor's office backroom | Looted during the backroom robbery — see Store Backroom (Illicit) Business Robberies |
 | Flaco's Revolver | Flaco Hernandez, Cairn Lake cabin (Grizzlies West) | Duel in "The Noblest of Men, and a Woman" side quest; loot his body after. Rare, cannot be customized. Loot the cabin lockbox under the bed for the Poisonous Trail map 1 (see Gold Bars) |
@@ -51,7 +52,7 @@ Platform: GPD Win4 (Arch Linux + Hyprland, via Steam/Proton) — used as a stand
 4. Ride Silver Dollar far from camp so it won't walk back
 5. Bomb Silver Dollar to kill it and drop the Rolling Block Rifle
 
-Note: the only way to get the Rolling Block Rifle in Chapter 2 — miss it and it won't be available until later chapters. Essential for the 660 ft long-scope kill (Sharpshooter 6).
+Note: the glitch is the only way to get the Rolling Block in Chapter 2 — miss it and the rifle waits until later chapters. It is also the tool for the 660 ft long-scope kill (Sharpshooter 6, see Sharpshooter Challenge).
 
 ## Horse and Equipment
 
@@ -71,13 +72,13 @@ Note: the only way to get the Rolling Block Rifle in Chapter 2 — miss it and i
 | 2x | Train Wreck, Cotorra Springs | Derailed train near Cotorra Springs (S of Wapiti Reservation, W of Bacchus Station) — climb down from above into the upright car |
 | 3x | Strange Statues puzzle | Cave east of Donner Falls (under the "I" in AMBARINO); press the prime-finger statues (2, 3, 5, 7) → Harpy opens |
 | 2x | Jack Hall Gang Treasure | Map 1 Caliban's Seat → Map 2 Cotorra Springs → Map 3 O'Creagh's Run island |
-| 4x | Poisonous Trail Treasure | Map 1 Face Rock → Map 2 Snake Geoglyph → Map 3 Elysian Pool waterfall |
+| 4x | Poisonous Trail Treasure | Map 1 Cairn Lodge lockbox, Cairn Lake → Map 2 hollow tree near Face Rock → Map 3 Serpent Mound → treasure in the Elysian Pool cave |
 | 3x | High Stakes Treasure | Map 1 Heartlands treasure hunter → Map 2 Cumberland Falls → Map 3 Barrow Lagoon → Fort Wallace cave |
 | 6x | Landmarks of Riches Treasure | Map 1 Obelisk → Map 2 Tiny Church → Map 3 Mysterious Hill Home → Map 4 Bolger Glade → Mount Shann sundial |
 
 ## Valerian Root (Dead Eye XP)
 
-Each grants ~25% of next Dead Eye level threshold; fixed spawn loot that respawns after some in-game time. **Start these early** — collecting them from the start of Chapter 2 grows Dead Eye as fast as possible.
+Each grants ~25% of next Dead Eye level threshold; fixed spawn loot that respawns after some in-game time, with the one random encounter noted below. **Start these early** — collecting them from the start of Chapter 2 grows Dead Eye as fast as possible.
 
 | Location | Details |
 |----------|---------|
@@ -104,11 +105,11 @@ Each grants ~25% of next Dead Eye level threshold; fixed spawn loot that respawn
 
 Tip received: some stores at Strawberry are illicit — check for strange activity.
 
-There are 4 backroom businesses (General Store, Gunsmith, Doctor's office). How to rob, same pattern (PC keyboard): confirm the tip, enter the store, aim weapon at the shopkeep (**right mouse button**), the "Rob Back Room" option appears — be close and stay out of sight. **Important: the option only appears AFTER you become "aware" of the illicit business** — peer through the covered rear window and observe the lawman taking a bribe from the back door / knock on the rear security door, or receive a tip from an NPC (e.g. Tilly at camp) / freed prisoner.
+There are 4 backroom businesses — two gunsmiths, one general store, one doctor's office. How to rob, same pattern (PC keyboard): confirm the tip, enter the store, aim weapon at the shopkeep (**right mouse button**), the "Rob Back Room" option appears — be close and stay out of sight. **Important: the option only appears AFTER you become "aware" of the illicit business** — peer through the covered rear window and observe the lawman taking a bribe from the back door / knock on the rear security door, or receive a tip from an NPC (e.g. Tilly at camp) / freed prisoner.
 
 | Store | Loot | How |
 |-------|------|-----|
-| Rhodes Gunsmith | Lancaster Repeater | Weapon case opposite the bottom of the stairs (see Weapon Strategy) |
+| Rhodes Gunsmith | Lancaster Repeater | Weapon case opposite the bottom of the stairs |
 | Strawberry General Store | ~\$50 cash + supplies | Flip on ("you can now rob the side business") by peering through the basement window beneath the walkway. No Wanted level if you don't draw attention — the shopkeep can't report it (his business is illegal). Don't loot the store shelves on the way out while someone's watching |
 | Valentine Doctor's office | Schofield Revolver + cash + locked safe | Always draws the law (Sheriff's office next door): rob the register, have him open the back, Dead Eye the O'Driscolls inside, grab the Schofield + cash, then run. Lowest bounty ~\$5 |
 | Saint Denis Gunsmith | Garden secret | High-stakes secret in the garden behind the shop |
@@ -119,52 +120,81 @@ All legendary animal locations & info: https://www.shacknews.com/article/108175/
 
 Chapter 2 scope: 12 of the 16 legendary animals are huntable right now — 11 unlocked by "Exit, Pursued by a Bruised Ego", plus Giaguaro via Master Hunter rank 9 — all 12 are marked shot below. Kill quality does not matter on legendaries, so use Dead Eye freely — any kill yields the full pelt. Track 3 clues (2 for the bear), then the animal spawns close by. If it kills you it flees and you come back later; it never respawns once killed. A pelt lost in the field still reaches the Trapper, but it must be sold to him before any legendary craft unlocks.
 
-| Not huntable in Chapter 2 | Gate |
-|---|---|
-| Bullgator | Chapter 4 mission "Country Pursuits" |
-| Tatanka Bison | New Austin (Hennigan's Stead) — Epilogue |
-| Pronghorn | New Austin (Rio del Lobo Rock) — Epilogue |
-| Cougar | New Austin (Gaptooth Ridge, west of Tumbleweed) — Epilogue |
+Not huntable in Chapter 2: **Bullgator** (Chapter 4 at the earliest — see Trinkets & Talismans for the chapter question), plus **Tatanka Bison**, **Pronghorn** and **Cougar**, all in New Austin and therefore Epilogue. Every legendary part also makes a keepsake; the single table for those is under Trinkets & Talismans.
 
 | Animal | Location | Trapper Crafting |
 |--------|----------|------------------|
 | White Bison | Lake Isabella, west shore, Grizzlies West (Ambarino) | Hat (\$45), Coat (\$29) - Ghost Bison Set — shot |
-| Coyote | West end of Dewberry Creek, NW of Rhodes, Scarlett Meadows | The Huntsman set (Coyote + Pronghorn pelts). Fang → Coyote Fang Trinket at a fence (+10% Dead Eye XP) — shot |
-| Buck | Black Bone Forest, western foot of Mt. Shan, NW of Strawberry (Big Valley, West Elizabeth); north of Owanjila Dam, south of the "B" in BIG VALLEY. First clue NW of map icon, near "Black" in Black Bone Forest | Pelt → Trophy Buck set at trapper (Vest, Legendary Buck & Fox, Range Gloves). Antler → Buck Antler Trinket at fence (higher-quality skinning = perfect pelt boost) — shot |
-| Boar | NW section of Bluewater Marsh, northern edge of Bayou Nwa, Lemoyne (north of Lagras; ~halfway between Saint Denis and Van Horn) | Pelt → The Dreamcatcher set at trapper (with Beaver + Tatanka Bison pelts; also Legendary Boar & Bison Fowlers boots). Tusk → Boar Tusk Talisman (see Trinket Components) — shot |
-| Fox | Mattock Pond, just north of Rhodes, Scarlett Meadows, Lemoyne | Pelt → Legendary Fox Moccasins (\$40, + Perfect Elk Pelt) and Legendary Buck & Fox Range Gloves (\$28, Trophy Buck set). Claw → Fox Claw Trinket at fence (\$23.50: +5 sec Eagle Eye) — shot |
+| Coyote | West end of Dewberry Creek, NW of Rhodes, Scarlett Meadows | The Huntsman set (Coyote + Pronghorn pelts) — shot |
+| Buck | Black Bone Forest, western foot of Mt. Shan, NW of Strawberry (Big Valley, West Elizabeth); north of Owanjila Dam, south of the "B" in BIG VALLEY. First clue NW of map icon, near "Black" in Black Bone Forest | Trophy Buck set at trapper (Vest, Legendary Buck & Fox, Range Gloves) — shot |
+| Boar | NW section of Bluewater Marsh, northern edge of Bayou Nwa, Lemoyne (north of Lagras; ~halfway between Saint Denis and Van Horn) | The Dreamcatcher set at trapper (with Beaver + Tatanka Bison pelts; also Legendary Boar & Bison Fowlers boots) — shot |
+| Fox | Mattock Pond, just north of Rhodes, Scarlett Meadows, Lemoyne | Legendary Fox Moccasins (\$40, + Perfect Elk Pelt) and Legendary Buck & Fox Range Gloves (\$28, Trophy Buck set) — shot |
 | Elk | East of Fort Wallace, Cumberland Forest (New Hanover) | — shot |
 | Big Horn Ram | Rock hill by Cattail Pond, west of Valentine (Ambarino) | — shot |
 | Wolf | Cotorra Springs, west of Bacchus Bridge (Ambarino) | — shot |
 | Beaver | Pond south of Elysian Pool, due west of Van Horn (New Hanover) | — shot |
 | Moose | North of Brandywine Drop, Roanoke Ridge (New Hanover) | — shot |
 | Bharati Grizzly Bear | Grizzlies East, north of O'Creagh's Run, between the "L" and "S" in GRIZZLIES EAST (Ambarino); only 2 clues | Pelt → Legendary Bear Coat (\$28, + Perfect Bison Pelt), Head Hat (\$40), Roper (\$34) — shot |
-| Giaguaro Panther | South of Bolger Glade, Scarlett Meadows, Lemoyne — SE of the glade, E of Braithwaite Manor, W of Shady Belle, almost to the coast. Gated by Master Hunter rank 9 (see Master Hunter Challenge) | Pelt → Legendary Panther Cloak (\$45, pelt only) and Range Gloves (\$30, + Perfect Gila Monster Skin). Eye → Panther's Eye Trinket at a fence (\$24.50: Dead Eye drain -10% for the first 3 sec) — shot |
+| Giaguaro Panther | South of Bolger Glade, Scarlett Meadows, Lemoyne — SE of the glade, E of Braithwaite Manor, W of Shady Belle, almost to the coast. Gated by Master Hunter rank 9 (see Master Hunter Challenge) | Pelt → Legendary Panther Cloak (\$45, pelt only) and Range Gloves (\$30, + Perfect Gila Monster Skin) — shot |
 
 Hunted status: check the Compendium (Esc → Progress → Compendium → Animals → Legendary) — Studied / Killed / Skinned checkmarks. Camp satchels prove nothing, they use ordinary perfect pelts only.
 
-## Trinket Components
+## Trinkets & Talismans
 
-Keepsakes have two sources: **legendary parts and unique items are crafted at a Fence**, and eight of them are plain world finds. Pelts and carcasses still go to the **Trapper** — a different vendor; the keepsake part is consumed by the craft and the pelt stays usable for clothing.
+Keepsakes have two sources: **legendary parts and unique items are crafted at a Fence**, and eight of them are plain world finds. Pelts and carcasses go to the **Trapper** — a different vendor; the keepsake part is consumed by the craft and the pelt stays usable for clothing.
 
-Owned so far: trinkets Beaver Tooth, Buck Antler, Coyote Fang, Elk Antler, Fox Claw, Moose Antler, Panther's Eye, Ram Horn, Wolf Heart; talismans Bear Claw, Boar Tusk, Bison Horn; plus the edition-only keepsakes Eagle Talon (talisman) and Iguana Scale (trinket), which cannot be crafted. The Compendium is the authority, not this note — check `Esc → Progress → Compendium → Kit → Trinkets`. If Elk Antler or Boar Tusk is missing there, both are craft-only from parts already sold to a fence, so one fence visit fixes it with no hunting.
+This table is the only record of them. Ownership lives in the Compendium (`Esc → Progress → Compendium → Kit → Trinkets`), not here — the status column is what this note believes, and the two "confirm" rows are the ones worth checking.
 
-| Item | Location |
-|------|----------|
-| Abalone Shell Fragment | Boarded-up house just north of the main street in Rhodes; small room on the south side, on the workbench on the far side. One of a kind. Used for Bison Horn Talisman (with Legendary Bison Horn + Silver Earring at a fence; -10% stamina core drain) — acquired |
-| Boar Tusk Talisman recipe | Legendary Boar Tusk + Cobalt Petrified Wood (NW of Lake Isabella, chest on wagon under rock overhang) + Gold Earring → \$31 at fence. Effect: horse health & stamina core drain -10% — acquired |
-| Panther's Eye Trinket recipe | Legendary Panther Eye → \$24.50 at fence. Effect: Dead Eye bar drains 10% slower for the first 3 seconds. Eye comes from the Giaguaro Panther (see Legendary Animal Pelts) — acquired |
+| Item | Type | Effect | Source & cost | Status |
+|---|---|---|---|---|
+| Beaver Tooth Trinket | General | Weapons degrade 10% slower | Legendary Beaver Tooth → fence \$18.25 | owned |
+| Buck Antler Trinket | General | Better-quality parts from skinning | Legendary Buck Antler → fence \$22 | owned |
+| Coyote Fang Trinket | Dead Eye | +10% Dead Eye XP | Legendary Coyote Fang → fence \$21.50 | owned |
+| Fox Claw Trinket | General | Eagle Eye lasts 5 seconds longer | Legendary Fox Claw → fence \$23.50 | owned |
+| Moose Antler Trinket | Health | +10% Health XP | Legendary Moose Antler → fence \$19 | owned |
+| Panther's Eye Trinket | Dead Eye | Dead Eye bar drains 10% slower for the first 3 seconds | Legendary Panther Eye (Giaguaro) → fence \$24.50 | owned |
+| Ram Horn Trinket | General | Doubles oregano, creeping thyme and wild mint | Legendary Ram Horn → fence \$17.50 | owned |
+| Wolf Heart Trinket | General | Doubles alcohol resistance | Legendary Wolf Heart → fence \$16 | owned |
+| Elk Antler Trinket | General | +10% money from looting | Legendary Elk Antler → fence \$22.75 | recorded as owned — confirm |
+| Bear Claw Talisman | Health | Health core drains 10% slower | Legendary Bear Claw + Silver Chain Bracelet + Quartz Chunk → fence \$34.75 | owned |
+| Bison Horn Talisman | Stamina | Stamina core drains 10% slower | Legendary Bison Horn + Abalone Shell Fragment + Silver Earring → fence \$38.50 | owned |
+| Boar Tusk Talisman | General | Horse health and stamina cores drain 10% slower | Legendary Boar Tusk + Cobalt Petrified Wood + Gold Earring → fence \$31 | recorded as owned — confirm |
+| Eagle Talon Talisman | General | Eagle Eye lasts 5 seconds longer | Special/Ultimate edition only, not craftable | owned |
+| Iguana Scale Trinket | General | Damage taken on horseback -10% | Special/Ultimate edition only, not craftable | owned |
+| Hawk Talon Trinket | Stamina | Stamina drains 30% slower while drawing a bow | Lockbox at a destroyed campsite near the top of Deadboot Creek (Grizzlies West) | Chapter 2 |
+| Shark Tooth Trinket | General | +10% horse bonding XP | Lockbox in the beached ship east of Annesburg (Roanoke Ridge); cheat code "Better Than My Dog" is on the same wreck | Chapter 2 |
+| Cat Eye Trinket | General | Fortifying tonics last 20% longer | Lockbox on the southernmost island off Scarlett Meadows (Flat Iron Lake); needs a boat | Chapter 2 |
+| Raven Claw Talisman | General | Weapons degrade 20% slower, stacking with Beaver Tooth for 30% | Old Brass Compass from the rock carvings → fence \$29 | Chapter 2 |
+| Lion's Paw Trinket | Stamina | +10% stamina XP | Lion's Paw from "He's British, of Course" part IV | Chapter 3, missable |
+| Alligator Tooth Talisman | Dead Eye | Dead Eye core drains 10% slower | Legendary Alligator Tooth + Gold Jointed Bracelet + Vintage Civil War Handcuffs → fence \$40 | Chapter 4 at the earliest; the wiki says Chapter 6 — confirm |
+| Owl Feather Trinket | General | Health, Stamina and Dead Eye cores drain 15% slower | "Archeology for Beginners", kill none of the soldiers | Chapter 6, missable |
+| Tatanka Bison Horn Trinket | Health | Melee damage taken -10% | Legendary Tatanka Bison Horn → fence \$16.75 | Epilogue, New Austin |
+| Cougar Fang Trinket | Stamina | +10% stamina XP | Legendary Cougar Fang → fence \$20.50 | Epilogue, New Austin |
+| Pronghorn Horn Trinket | General | Stops animals stored on the horse from decomposing | Legendary Pronghorn Horn → fence \$24.50 | Epilogue, New Austin |
+| Turtle Shell Trinket | Health | Health bar refills 10% faster | Lockbox at Gaptooth Breach (New Austin) | Epilogue |
+| Crow Beak Trinket | General | +10% looted ammo | Elemental Trail map chain, under a loose rock on a grave at Coot's Chapel | Epilogue — the first map only spawns then |
+
+Four components are one of a kind and cannot be bought:
+
+| Component | Where |
+|---|---|
+| Abalone Shell Fragment | Boarded-up house just north of the main street in Rhodes; workbench in the small room on the south side |
+| Cobalt Petrified Wood | Chest on a wagon under a rock overhang, northwest of Lake Isabella |
+| Vintage Civil War Handcuffs | Mailed after the first complete Cigarette Card set |
+| Jewelry (Silver Chain Bracelet, Quartz Chunk, Silver Earring, Gold Earring, Gold Jointed Bracelet) | Looted from houses and lockboxes, or bought at a fence |
+
+New Austin is why the Epilogue block exists: as Arthur the border is sniper fire, so the three legendary animals there and the Gaptooth lockbox are John-only. Those pelts also feed Trapper sets, so the Epilogue becomes one legendary sweep rather than a trinket errand.
 
 ## Remaining Keepsakes
 
-Four are still reachable inside Chapter 2. None needs a legendary animal, and all four are free apart from the talisman's fence fee.
+Four are left inside Chapter 2 — six if Elk Antler and Boar Tusk turn out to be missing from the Compendium, and those two need only a fence visit, no hunting. The four here are free apart from the talisman's fee, and none needs a legendary animal. Effects are in the table above.
 
-| Item | Effect | Where & how |
-|------|--------|-------------|
-| Hawk Talon Trinket | Stamina bar drains 30% slower while drawing a bow | Lockbox at a destroyed campsite near the top of **Deadboot Creek**, Grizzlies West (Ambarino) |
-| Shark Tooth Trinket | +10% horse bonding XP | Lockbox in the **beached ship east of Annesburg**, Roanoke Ridge. The cheat code "Better Than My Dog" is on the same wreck |
-| Cat Eye Trinket | Fortifying tonic effects last 20% longer | Lockbox on the **southernmost island off Scarlett Meadows**, Flat Iron Lake. Needs a boat — take a canoe from the Braithwaite Manor shore, save first, and stay east: the lockdown line runs south of the manor and a patrol boat ends the trip |
-| Raven Claw Talisman | All weapons degrade 20% slower, stacking with Beaver Tooth for 30% | Old Brass Compass from the rock carvings below; craft at a fence for \$29 |
+| Item | Where & how |
+|---|---|
+| Hawk Talon Trinket | Lockbox at a destroyed campsite near the top of **Deadboot Creek**, Grizzlies West (Ambarino) |
+| Shark Tooth Trinket | Lockbox in the **beached ship east of Annesburg**, Roanoke Ridge |
+| Cat Eye Trinket | Lockbox on the **southernmost island off Scarlett Meadows**, Flat Iron Lake. Needs a boat — take a canoe from the Braithwaite Manor shore, save first, and stay east: the lockdown line runs south of the manor and a patrol boat ends the trip |
+| Raven Claw Talisman | Old Brass Compass from the rock carvings below; craft at a fence for \$29 |
 
 Quick route: one northern ride covers Hawk Talon, Shark Tooth and six of the carvings (Mount Hagen → Whinyard Strait → Bacchus Station → Cumberland cliff → Roanoke/Brandywine → Elysian Pool → Annesburg wreck); a western loop takes the other four carvings (Owanjila, north of Strawberry, Flatneck, Moonstone Pond) and the mail-in; the Cat Eye island is a separate Lemoyne run.
 
@@ -187,21 +217,6 @@ Geology for Beginners starts at **Francis Sinclair's hut, northwest of Strawberr
 
 Mail the carvings at any post office (\$10 and Kentucky Bourbon for the first, Rock Statue at five, an invitation at ten), wait two in-game days, then return to the cabin. **Take the Old Brass Compass off the table immediately** — the door locks once you leave, and if it is missed you have to save and reload to get back inside.
 
-### Locked until later chapters
-
-| Item | Effect | Gate |
-|---|---|---|
-| Lion's Paw Trinket | +10% stamina XP | Chapter 3 — "He's British, of Course" part IV (Margaret, west of Bluewater Marsh). Missable: the whole four-part chain has to be run |
-| Alligator Tooth Talisman | Dead Eye core drains 10% slower | Legendary Bullgator, Lagras. Not before Chapter 4, and the wiki says Chapter 6 — confirm when the chapter arrives |
-| Owl Feather Trinket | Health, Stamina and Dead Eye cores drain 15% slower | Chapter 6 — "Archeology for Beginners", kill none of the soldiers. Missable, and the strongest keepsake in the game |
-| Tatanka Bison Horn Trinket | Melee damage taken -10% | Legendary Tatanka Bison, Hennigan's Stead — Epilogue |
-| Cougar Fang Trinket | +10% stamina XP | Legendary Cougar, Gaptooth Ridge, west of Tumbleweed — Epilogue |
-| Pronghorn Horn Trinket | Stops animals stored on the horse from decomposing | Legendary Pronghorn, Rio del Lobo Rock — Epilogue |
-| Turtle Shell Trinket | Health bar refills 10% faster | Lockbox at Gaptooth Breach, New Austin — Epilogue |
-| Crow Beak Trinket | +10% looted ammo | Elemental Trail map chain; the first map only spawns after the Epilogue. Treasure is under a loose rock on a grave at Coot's Chapel |
-
-New Austin is the whole reason for that block: as Arthur the border is sniper fire, so the three legendary animals there and the Gaptooth lockbox are John-only. Those pelts also feed Trapper sets, so the Epilogue becomes one legendary sweep rather than a trinket errand.
-
 ## Herbalist Challenge
 
 Herbalist 2 — pick and eat 1 of each of the 4 berry species. **Eat directly from the bush** (eating from the satchel doesn't count).
@@ -216,6 +231,10 @@ Herbalist 2 — pick and eat 1 of each of the 4 berry species. **Eat directly fr
 Quick plan: Raspberry (~Heartlands/Scarlett) → Blackberry (Big Valley) → Evergreen Huckleberry (Kamassa River / Bayou Nwa) → Wintergreen (Cumberland Forest) — each is a different direction from camp, so one berry per trip unless you route them.
 
 ## Sharpshooter Challenge
+
+### 660 ft Long-Scope Kill
+
+Sharpshooter 6 — a kill from 660 ft with a long-scoped rifle. The Rolling Block Rifle is the tool (see Rolling Block Rifle Glitch Steps); without it this rank waits for later chapters.
 
 ### 7 Consecutive Headshots
 
