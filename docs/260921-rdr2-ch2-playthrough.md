@@ -13,6 +13,9 @@ Platform: GPD Win4 (Arch Linux + Hyprland, via Steam/Proton) — used as a stand
 - [Store Backroom (Illicit) Business Robberies](#store-backroom-illicit-business-robberies)
 - [Legendary Animal Pelts](#legendary-animal-pelts)
 - [Trinket Components](#trinket-components)
+- [Remaining Keepsakes](#remaining-keepsakes)
+  - [Rock Carvings (Raven Claw Talisman)](#rock-carvings-raven-claw-talisman)
+  - [Locked until later chapters](#locked-until-later-chapters)
 - [Herbalist Challenge](#herbalist-challenge)
 - [Sharpshooter Challenge](#sharpshooter-challenge)
   - [7 Consecutive Headshots](#7-consecutive-headshots)
@@ -142,13 +145,62 @@ Hunted status: check the Compendium (Esc → Progress → Compendium → Animals
 
 ## Trinket Components
 
-All Chapter-2 fence crafts are done — trinkets: Beaver Tooth, Buck Antler, Coyote Fang, Elk Antler, Fox Claw, Moose Antler, Panther's Eye, Ram Horn, Wolf Heart; talismans: Bear Claw, Boar Tusk, Bison Horn. Legendary keepsakes are crafted at a **Fence**, while pelts and carcasses go to the **Trapper** — different vendors; the keepsake is consumed by the craft, the pelt stays usable for clothing. Still out of reach in Chapter 2: Cougar Fang, Pronghorn Horn and Tatanka Bison Horn (New Austin / Epilogue) and the Alligator Tooth Talisman (Bullgator, Chapter 4).
+Keepsakes have two sources: **legendary parts and unique items are crafted at a Fence**, and eight of them are plain world finds. Pelts and carcasses still go to the **Trapper** — a different vendor; the keepsake part is consumed by the craft and the pelt stays usable for clothing.
+
+Owned so far: trinkets Beaver Tooth, Buck Antler, Coyote Fang, Elk Antler, Fox Claw, Moose Antler, Panther's Eye, Ram Horn, Wolf Heart; talismans Bear Claw, Boar Tusk, Bison Horn; plus the edition-only keepsakes Eagle Talon (talisman) and Iguana Scale (trinket), which cannot be crafted. The Compendium is the authority, not this note — check `Esc → Progress → Compendium → Kit → Trinkets`. If Elk Antler or Boar Tusk is missing there, both are craft-only from parts already sold to a fence, so one fence visit fixes it with no hunting.
 
 | Item | Location |
 |------|----------|
 | Abalone Shell Fragment | Boarded-up house just north of the main street in Rhodes; small room on the south side, on the workbench on the far side. One of a kind. Used for Bison Horn Talisman (with Legendary Bison Horn + Silver Earring at a fence; -10% stamina core drain) — acquired |
 | Boar Tusk Talisman recipe | Legendary Boar Tusk + Cobalt Petrified Wood (NW of Lake Isabella, chest on wagon under rock overhang) + Gold Earring → \$31 at fence. Effect: horse health & stamina core drain -10% — acquired |
 | Panther's Eye Trinket recipe | Legendary Panther Eye → \$24.50 at fence. Effect: Dead Eye bar drains 10% slower for the first 3 seconds. Eye comes from the Giaguaro Panther (see Legendary Animal Pelts) — acquired |
+
+## Remaining Keepsakes
+
+Four are still reachable inside Chapter 2. None needs a legendary animal, and all four are free apart from the talisman's fence fee.
+
+| Item | Effect | Where & how |
+|------|--------|-------------|
+| Hawk Talon Trinket | Stamina bar drains 30% slower while drawing a bow | Lockbox at a destroyed campsite near the top of **Deadboot Creek**, Grizzlies West (Ambarino) |
+| Shark Tooth Trinket | +10% horse bonding XP | Lockbox in the **beached ship east of Annesburg**, Roanoke Ridge. The cheat code "Better Than My Dog" is on the same wreck |
+| Cat Eye Trinket | Fortifying tonic effects last 20% longer | Lockbox on the **southernmost island off Scarlett Meadows**, Flat Iron Lake. Needs a boat — take a canoe from the Braithwaite Manor shore, save first, and stay east: the lockdown line runs south of the manor and a patrol boat ends the trip |
+| Raven Claw Talisman | All weapons degrade 20% slower, stacking with Beaver Tooth for 30% | Old Brass Compass from the rock carvings below; craft at a fence for \$29 |
+
+Quick route: one northern ride covers Hawk Talon, Shark Tooth and six of the carvings (Mount Hagen → Whinyard Strait → Bacchus Station → Cumberland cliff → Roanoke/Brandywine → Elysian Pool → Annesburg wreck); a western loop takes the other four carvings (Owanjila, north of Strawberry, Flatneck, Moonstone Pond) and the mail-in; the Cat Eye island is a separate Lemoyne run.
+
+### Rock Carvings (Raven Claw Talisman)
+
+Geology for Beginners starts at **Francis Sinclair's hut, northwest of Strawberry**, and is available from Chapter 2. All ten carvings sit in Ambarino, New Hanover and West Elizabeth, so nothing here is chapter-gated.
+
+| # | Area | Location |
+|---|---|---|
+| 1 | Grizzlies West | End of the road on Mount Hagen |
+| 2 | Grizzlies West | Whinyard Strait, rock facing the river, east of the "H" |
+| 3 | Bacchus Station | South of the "B", on the mountain — approach from the south, passage down between the trees |
+| 4 | Cumberland Forest | Cliff facing west over the Dakota River |
+| 5 | Owanjila | Western edge of the lake, opposite the dam |
+| 6 | Strawberry | Mountain north of town, right of the "T" in WEST |
+| 7 | Flatneck Station | Near the top of the mountain northwest of the station |
+| 8 | Grizzlies East | South of Moonstone Pond, on the plateau rock |
+| 9 | Roanoke Ridge | West of the "N" in ROANOKE, rock facing the road |
+| 10 | Elysian Pool | East side near the road, just north of the bridge |
+
+Mail the carvings at any post office (\$10 and Kentucky Bourbon for the first, Rock Statue at five, an invitation at ten), wait two in-game days, then return to the cabin. **Take the Old Brass Compass off the table immediately** — the door locks once you leave, and if it is missed you have to save and reload to get back inside.
+
+### Locked until later chapters
+
+| Item | Effect | Gate |
+|---|---|---|
+| Lion's Paw Trinket | +10% stamina XP | Chapter 3 — "He's British, of Course" part IV (Margaret, west of Bluewater Marsh). Missable: the whole four-part chain has to be run |
+| Alligator Tooth Talisman | Dead Eye core drains 10% slower | Legendary Bullgator, Lagras. Not before Chapter 4, and the wiki says Chapter 6 — confirm when the chapter arrives |
+| Owl Feather Trinket | Health, Stamina and Dead Eye cores drain 15% slower | Chapter 6 — "Archeology for Beginners", kill none of the soldiers. Missable, and the strongest keepsake in the game |
+| Tatanka Bison Horn Trinket | Melee damage taken -10% | Legendary Tatanka Bison, Hennigan's Stead — Epilogue |
+| Cougar Fang Trinket | +10% stamina XP | Legendary Cougar, Gaptooth Ridge, west of Tumbleweed — Epilogue |
+| Pronghorn Horn Trinket | Stops animals stored on the horse from decomposing | Legendary Pronghorn, Rio del Lobo Rock — Epilogue |
+| Turtle Shell Trinket | Health bar refills 10% faster | Lockbox at Gaptooth Breach, New Austin — Epilogue |
+| Crow Beak Trinket | +10% looted ammo | Elemental Trail map chain; the first map only spawns after the Epilogue. Treasure is under a loose rock on a grave at Coot's Chapel |
+
+New Austin is the whole reason for that block: as Arthur the border is sniper fire, so the three legendary animals there and the Gaptooth lockbox are John-only. Those pelts also feed Trapper sets, so the Epilogue becomes one legendary sweep rather than a trinket errand.
 
 ## Herbalist Challenge
 
