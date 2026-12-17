@@ -8,11 +8,13 @@ page shows the findings.
 | --- | --- | --- | --- |
 | custom-infographic | 2026-12-16 | PENDING_REVIEW | 49 files, scripts, external image API |
 | medical-record-review | 2026-12-16 | PENDING_REVIEW | healthcare content, held for security review |
-| simplified-to-traditional | 2026-12-16 | PENDING_REVIEW | ships a converter script; held for review |
-| skills-hub-publish | 2026-12-16 | PENDING_REVIEW | publishing automation; held for review |
+| untrusted-code-safety | 2026-12-17 | PENDING_REVIEW | zero-trust review procedure; held for review |
 
 Remove a row once the skill is published. Do not retry a held skill: its version
 is reserved.
+
+Cleared on 2026-12-17: `simplified-to-traditional` and `skills-hub-publish` are
+`PUBLISHED`. `custom-infographic` and `medical-record-review` are still held.
 
 ## Draft slugs — do not retry
 
@@ -21,4 +23,4 @@ A failed publish can leave a draft that reserves the slug. Archive it with
 
 | Skill | Date | Note |
 | --- | --- | --- |
-| translate-to-zh-hans | 2026-12-17 | publish failed with "Skills Hub is having trouble right now"; v1.0.0 reserved as DRAFT |
+| translate-to-zh-hans | 2026-12-17 | publish failed with "Skills Hub is having trouble right now"; v1.0.0 reserved as DRAFT — archived and republished the same day, now PUBLISHED |
