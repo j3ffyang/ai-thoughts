@@ -1,5 +1,6 @@
 ---
 name: xps-plex
+version: 1.0.3
 category: ops
 description: >
   Project a page or Plex live TV on a second Hyprland machine over SSH.
