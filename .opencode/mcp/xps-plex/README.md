@@ -1,56 +1,38 @@
 # xps-plex MCP
 
-A local [Model Context Protocol](https://modelcontextprotocol.io) server that opens a web page on a second machine over SSH, starts the proxy it needs, and fullscreens the window on that machine's compositor.
+This local MCP server controls a remote Hyprland desktop through SSH. It calls the [shared launcher](../../skills/xps-plex/scripts/xps-plex.sh). Keep both directories in their repository layout.
 
-It was written to project Plex live TV from a handheld onto a laptop across the LAN, and the parts are general enough to open any page on any Wayland host reachable over SSH.
+## Tools
 
-## What it does
-
-Three tools, all narrow by design. None of them accepts a command to run remotely.
-
-| Tool | Does |
+| Tool | Result |
 |---|---|
-| `open_page(browser="firefox", fullscreen=True)` | ensures the proxy, launches the browser on the configured URL, fullscreens the window |
-| `xps_start_proxy()` | starts the v2rayN proxy if its port is not already listening |
-| `xps_status()` | reports the proxy, the browser process counts, and the window titles |
+| `xps_status()` | Proxy listener, process counts and window titles |
+| `xps_start_proxy()` | v2rayN startup and workspace placement |
+| `open_page(browser="firefox", fullscreen=True)` | Configured page in Firefox or Brave |
+| `change_channel(channel)` | Firefox navigation and playback sample for a Plex slug or alias |
+| `playback_status()` | Media channel, playback estimate, window state and audio evidence |
+| `player_fullscreen()` | One Plex `f` toggle for a visible guide |
+| `unmute()` | One Plex `m` toggle for a crossed-out speaker with no Firefox stream |
+
+Use `change_channel("reuters")` to request Reuters. Check `requested` against `media channel`. A background tab can supply the media metadata. Browser fullscreen and player fullscreen are independent. Never repeat a toggle without checking its effect.
+
+See the [operator guide](../../skills/xps-plex/SKILL.md) for aliases, environment variables, playback checks and recovery.
 
 ## Requirements
 
-Locally: `uv`, `ssh`, and a working key for the remote host.
+Install `uv`, Bash and OpenSSH locally. Configure a trusted SSH alias with key authentication. Verify the host key before use.
 
-On the remote host:
-
-| Need | Why |
+| Remote component | Purpose |
 |---|---|
-| `Hyprland` + `hyprctl` + `jq` | fullscreen and window discovery |
-| `firefox` and/or `brave` | the browser |
-| `iproute2` (`ss`) | proxy port check |
-| `v2rayN` | optional. Started when the proxy port is down; if absent the browser still launches |
+| Bash, Hyprland, `hyprctl`, `jq`, `ss`, `pgrep` | Session discovery and window control |
+| Firefox or Brave | Page launch |
+| v2rayN and XWayland | Optional proxy startup |
+| Python 3, Firefox, `playerctl`, `pactl`, `grim` | Playback checks |
+| Hyprland with `hl.dsp.send_shortcut` | Player controls |
 
-## Configuration
+## Register the server
 
-Everything machine-specific comes from the environment, so the committed file stays portable. Defaults are in `server.py`.
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `XPS_SSH_HOST` | `xps` | ssh destination, normally an alias from `~/.ssh/config` |
-| `XPS_URL` | `https://watch.plex.tv/live-tv/channel/newsworld` | page to open (the NewsWorld channel; `…/live-tv` opens the guide) |
-| `XPS_PROXY_ADDR` | `127.0.0.1:10808` | where `ss` looks for the proxy |
-| `XPS_PROXY_URL` | `http://127.0.0.1:10808` | what Brave is given as `--proxy-server` |
-| `XPS_V2RAY_DIR` | `$HOME/pool/Downloads/rog_drive/v2rayN-linux-64` | directory holding the `v2rayN` binary |
-
-The host is an SSH alias on purpose: the remote address is usually a DHCP lease, and an alias keeps that fact in `~/.ssh/config` where it belongs, instead of in the server.
-
-```
-Host xps
-    HostName 10.0.0.42
-    User you
-    IdentityFile ~/.ssh/your_key
-```
-
-## Registering it
-
-In `opencode.jsonc`:
+Add this entry to `opencode.jsonc`. Adjust the absolute path. Restart the MCP client after changes.
 
 ```jsonc
 "mcp": {
@@ -58,49 +40,19 @@ In `opencode.jsonc`:
     "type": "local",
     "command": [
       "uv", "run", "--with", "mcp",
-      "/path/to/xps-plex/server.py"
+      "/path/to/.opencode/mcp/xps-plex/server.py"
     ],
+    "environment": {
+      "XPS_SSH_HOST": "xps",
+      "XPS_V2RAY_DIR": "/opt/v2rayN-linux-64"
+    },
     "enabled": true
   }
 }
 ```
 
-`uv run --with mcp` keeps the SDK out of the system Python; nothing is installed globally. MCP servers load at startup, so restart the client after editing the config.
+## Scope
 
-Override any variable with an `environment` block:
+The server accepts fixed operations. Channel arguments accept lowercase letters, digits and internal hyphens. Keep credentials out of configuration URLs. Site login stays in the remote browser profile.
 
-```jsonc
-"environment": {
-  "XPS_SSH_HOST": "xps",
-  "XPS_V2RAY_DIR": "/opt/v2rayN-linux-64"
-}
-```
-
-## How it works, and why each piece is there
-
-**The proxy is not optional on a censored network.** On the network this was built for, `watch.plex.tv` does not resolve to Plex: the resolver answers with `157.240.20.18` when measured, and with a different address a week later. Direct connections hang or reach nothing. Only the proxy path works, so a browser without it renders an error page rather than the site.
-
-**The two browsers take the proxy differently.** Brave accepts `--proxy-server` on the command line. Firefox has no such flag: the proxy lives in the profile's `prefs`, so the server writes a dedicated profile's `user.js` on every call. The profile is what makes the setting stick, and it is also where the site login persists.
-
-**Neither can be retrofitted.** A browser already running without the proxy ignores the flag — a second invocation only forwards the URL to the running process. The server therefore restarts a browser that lacks the setting, and opens a new window in one that has it.
-
-**Fullscreen needs the compositor.** `--start-fullscreen` is ignored when the launch is forwarded, and under a tiling compositor it often does not apply even on a fresh start. Hyprland 0.56 and later take Lua dispatchers (`hl.dsp.*`); the server focuses the target window by address and calls `hl.dsp.window.fullscreen()`. Mode 2 is fullscreen; mode 1 is only maximize.
-
-**v2rayN needs an X display.** The Avalonia build has an X11 backend only, so it fails with `XOpenDisplay failed` unless `DISPLAY` is set. An SSH session has no display, Hyprland does not export one, and XWayland's number changes across boots, so the server reads it from the Xwayland command line. It also starts the binary from its own directory, because `bin/` and `guiConfigs/` are resolved relative to it.
-
-## Troubleshooting
-
-| Symptom | Cause |
-|---|---|
-| `XOpenDisplay failed` | no `DISPLAY`; v2rayN is X11-only |
-| `Authorization required, but no authorization protocol specified` | `DISPLAY` points at the wrong X server |
-| Browser opens an error page | proxy down and no v2rayN binary found |
-| Window is tiled, not fullscreen | dispatched `fullscreen` mode 1 instead of 2 |
-| `pkill -f brave` kills your SSH session | the pattern matches the shell's own command line; match exact process names instead |
-| Two windows appear | the site opens its own popup, usually a sign-in step |
-
-## Security notes
-
-The server holds no credentials. The site login happens in the browser, on the remote machine, and stays in that browser profile.
-
-It exposes no generic remote-execution tool. The host, the URL and the browser are fixed by configuration, and the only commands run remotely are the ones implementing these three tools.
+The playback check samples the center of the focused fullscreen Plex window. Only the comparison result leaves the remote host. Missing evidence can produce `unverified`. The tools never change the system volume.
