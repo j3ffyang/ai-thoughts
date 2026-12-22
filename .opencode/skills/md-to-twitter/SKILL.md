@@ -1,5 +1,6 @@
 ---
 name: md-to-twitter
+version: 1.0.3
 category: docs
 description: Export Markdown for X Articles with bold numbered sections. Use --clip to copy the rendered article automatically on Wayland. Use --text for plain text.
 ---
