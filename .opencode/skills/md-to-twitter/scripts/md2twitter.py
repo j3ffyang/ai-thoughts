@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["markdown", "beautifulsoup4", "pymdown-extensions"]
+# dependencies = ["markdown", "beautifulsoup4", "pymdown-extensions", "playwright"]
 # ///
 """Export a Markdown article for X Articles.
 
@@ -16,10 +16,14 @@ screenshots them instead.
 from __future__ import annotations
 
 import argparse
+from html import escape
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -27,6 +31,7 @@ import markdown
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 BASE = "https://github.com/j3ffyang/ai-thoughts/blob/main/docs/"
+NUMBERED_SECTION = re.compile(r"(?:[〇零一二三四五六七八九十百千]+、|\d+(?:、|[.)]\s+))")
 
 def _default_out(source: Path, name: str) -> Path:
     """Where a converter artifact lands.
@@ -75,7 +80,7 @@ def table_to_list(table: Tag, soup: BeautifulSoup, source_dir: Path) -> Tag:
         ul.append(li)
     return ul
 
-def export_article(source: Path, out: Path, clip: bool = False,
+def export_article(source: Path, out: Path,
                    article_code: str = "fenced", tables: str = "list") -> int:
     """Write an HTML body and ordered assets for manual assembly in X Articles."""
     soup, title = article_document(source.read_text(encoding="utf-8"))
@@ -154,7 +159,12 @@ def export_article(source: Path, out: Path, clip: bool = False,
         for attr in list(node.attrs):
             if attr not in ("href", "title") and not (attr == "class" and node.name == "code"):
                 del node[attr]
-    fragment = str(soup)
+    for heading in soup.find_all("h2"):
+        if NUMBERED_SECTION.match(heading.get_text(strip=True)):
+            heading.name = "strong"
+            heading.wrap(soup.new_tag("p"))
+    fragment = (f'<!doctype html>\n<html><head><meta charset="utf-8"><title>{escape(title)}</title>'
+                f'</head><body>\n{soup}\n</body></html>\n')
     out.write_text(fragment, encoding="utf-8")
     manifest = out.with_suffix(".json")
     manifest.write_text(json.dumps({"title": title, "body": str(out.resolve()),
@@ -166,7 +176,7 @@ def export_article(source: Path, out: Path, clip: bool = False,
         "# X Articles assembly", "", f"Title: {title}", "",
         "1. Enter the title in the article title field.",
         f"2. Open `{out.name}` in a browser.",
-        "3. Copy the rendered body.",
+        "3. Click inside the rendered page. Press Ctrl+A, then Ctrl+C.",
         "4. Paste with Ctrl+V into an empty article body.",
         "5. Replace each placeholder at its position, in the order below.", "",
         *([
@@ -191,18 +201,9 @@ def export_article(source: Path, out: Path, clip: bool = False,
         details = item.get("language", item.get("alt", ""))
         lines.append(f"- {item['id']} — {details}: `{item['path']}`")
     guide.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    if clip:
-        process = subprocess.Popen(
-            ["wl-copy", "--foreground", "--type", "text/html"],
-            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL, start_new_session=True,
-        )
-        process.stdin.write(fragment.encode("utf-8"))
-        process.stdin.close()
-        print(f"clipboard: HTML ready (owner PID {process.pid})")
     print(f"article: {out}\ntitle: {title}\ninstructions: {guide}\nmanifest: {manifest}")
     print(f"blocks: {counts['code']} code, {counts['table']} tables, {counts['image']} images")
-    print("Paste the body with Ctrl+V. " + (
+    print(f"Open {out.resolve().as_uri()} in a browser. Copy the rendered page, then paste into X. " + (
         "Code is included as literal fences; replace media placeholders."
         if article_code == "fenced" else
         "Assemble native code blocks through Insert → Code."))
@@ -313,26 +314,125 @@ def render_block_png(tag: Tag, out: Path, kind: str) -> None:
     for leftover in (src, shot):
         leftover.unlink(missing_ok=True)
 
+def export_text(source: Path, out: Path, clip: bool) -> int:
+    soup, title = article_document(source.read_text(encoding="utf-8"))
+    lines = [title] if title else []
+    images: list[Path] = []
+    for tag in soup.find_all(True, recursive=False):
+        if tag.name == "pre":
+            lines.append(tag.get_text().rstrip("\n"))
+        elif tag.name in ("ul", "ol"):
+            for i, item in enumerate(tag.find_all("li", recursive=False), 1):
+                prefix = f"{i}." if tag.name == "ol" else "•"
+                lines.append(f"{prefix} {_squash(inline_text(item, images, source.parent))}")
+        elif tag.name == "table":
+            for row in tag.find_all("tr"):
+                cells = row.find_all(["th", "td"])
+                lines.append(" | ".join(_squash(inline_text(cell, images, source.parent)) for cell in cells))
+        else:
+            text = _squash(inline_text(tag, images, source.parent))
+            if not text:
+                continue
+            if tag.name in ("h2", "h3") and NUMBERED_SECTION.match(text):
+                text = f"【{text}】"
+            elif tag.name == "blockquote":
+                text = f"> {text}"
+            lines.append(text)
+    lines.extend(f"  [image: {image.name}]" for image in images)
+    payload = ("\n".join(lines) + "\n").encode("utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(payload)
+    print(f"text: {out}")
+    if clip:
+        subprocess.run(["wl-copy", "--type", "text/plain"], input=payload, check=True)
+    return 0
+
+
+def copy_rendered_page(path: Path) -> None:
+    from playwright.sync_api import Error, sync_playwright
+
+    chromium = shutil.which("chromium")
+    if not chromium:
+        raise ValueError("HTML --clip needs Chromium on PATH")
+    if not shutil.which("wl-paste"):
+        raise ValueError("HTML --clip needs wl-paste to verify the Wayland clipboard")
+    if not sys.stdin.isatty():
+        raise ValueError("Run HTML --clip in an interactive terminal to keep the clipboard available")
+    try:
+        with sync_playwright() as playwright:
+            # XWayland can publish a clipboard offer without a physical input event.
+            platform = "x11" if os.environ.get("DISPLAY") else "wayland"
+            browser = playwright.chromium.launch(executable_path=chromium, headless=False,
+                                                 args=[f"--ozone-platform={platform}"])
+            page = browser.new_page(java_script_enabled=False, offline=True,
+                                    permissions=["clipboard-write"])
+            page.goto(path.resolve().as_uri())
+            page.bring_to_front()
+            expected = page.evaluate("""async () => {
+                const range = document.createRange();
+                range.selectNodeContents(document.body);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                const text = selection.toString();
+                const body = document.createElement("div");
+                body.append(range.cloneContents());
+                await navigator.clipboard.write([new ClipboardItem({
+                    "text/html": new Blob([body.innerHTML], {type: "text/html"}),
+                    "text/plain": new Blob([text], {type: "text/plain"})
+                })]);
+                return {text, html: body.innerHTML};
+            }""")
+            original = BeautifulSoup(expected["html"], "html.parser")
+            # The compositor can publish the new MIME offer after clipboard.write resolves.
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                plain, html = [subprocess.run(["wl-paste", "--no-newline", "--type", mime],
+                                              capture_output=True, timeout=5)
+                               for mime in ("text/plain", "text/html")]
+                if not (plain.returncode or html.returncode) and plain.stdout == expected["text"].encode():
+                    copied = BeautifulSoup(html.stdout.decode("utf-8"), "html.parser")
+                    if (list(copied.stripped_strings) == list(original.stripped_strings)
+                            and copied.find_all("strong") == original.find_all("strong")):
+                        break
+                time.sleep(0.1)
+            else:
+                raise ValueError("Wayland clipboard did not match the rendered article")
+            input("Verified HTML and plain text. Paste into X with Ctrl+V, then press Enter here: ")
+    except (Error, subprocess.TimeoutExpired) as exc:
+        raise ValueError(f"Chromium clipboard copy failed: {exc}") from exc
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Export a Markdown article for X Articles.")
     ap.add_argument("source", type=Path, help="Markdown article")
-    ap.add_argument("--out", type=Path, default=None, help="HTML output file")
-    ap.add_argument("--tables", choices=("list", "image"), default="list",
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--article", action="store_true", help="export browser-copy HTML (default)")
+    modes.add_argument("--text", action="store_true", help="export plain text with bracketed headings")
+    ap.add_argument("--out", type=Path, help="output file (.txt or .html)")
+    ap.add_argument("--tables", choices=("list", "image"),
                     help="list: one bullet per row (default); image: one screenshot per table")
-    ap.add_argument("--article-code", choices=("fenced", "native"), default="fenced",
+    ap.add_argument("--article-code", choices=("fenced", "native"),
                     help="fenced: literal fences in the body (default); native: placeholders plus code files")
-    ap.add_argument("--clip", action="store_true", help="also copy the body to the clipboard as HTML")
+    ap.add_argument("--clip", action="store_true", help="also copy the export to the Wayland clipboard")
     args = ap.parse_args(argv)
 
+    if args.text and (args.tables or args.article_code):
+        ap.error("--tables and --article-code are HTML options")
+    suffix = "-twitter.txt" if args.text else "-twitter-article.html"
+    out = args.out or _default_out(args.source, args.source.stem + suffix)
+    if out.suffix.lower() != Path(suffix).suffix:
+        ap.error(f"--out must use a {Path(suffix).suffix} filename")
     if not args.source.is_file():
         print(f"no such file: {args.source}", file=sys.stderr)
         return 1
-    out = args.out or _default_out(args.source, f"{args.source.stem}-twitter-article.html")
-    if out.suffix.lower() != ".html":
-        print("error: --out must use an .html filename", file=sys.stderr)
-        return 1
     try:
-        return export_article(args.source, out, args.clip, args.article_code, args.tables)
+        if not args.text:
+            export_article(args.source, out, args.article_code or "fenced", args.tables or "list")
+            if args.clip:
+                copy_rendered_page(out)
+            return 0
+        return export_text(args.source, out, args.clip)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"article export failed: {exc}", file=sys.stderr)
         return 1
