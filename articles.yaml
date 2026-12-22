@@ -516,6 +516,13 @@ rows:
   - section: cross
     status: published
     links:
+      - { label: "OpenCode: Using core/skill-guidance and core/instructions", path: "docs/261130-opencode-core-skill-guidance-and-instructions.md", lang: en }
+      - { label: "OpenCode rules and skills (Simplified Chinese)", path: "docs/261130-opencode-core-skill-guidance-and-instructions-zh-hans.md", lang: zh, label_zh: "OpenCode：持久规则与任务技能" }
+    desc_en: "How OpenCode V2 loads persistent rules from AGENTS.md, discovers skills, and checks tool permissions."
+    desc_zh: "OpenCode V2 如何从 AGENTS.md 加载持久规则、发现技能，并在执行工具时检查权限。"
+  - section: cross
+    status: published
+    links:
       - { label: "agents-opencode-config", path: "docs/260811-agents-opencode-config.md", lang: en, label_zh: "AGENTS + opencode.jsonc 架构" }
       - { label: "agents-opencode-config", path: "docs/260811-agents-opencode-config-chn.md", lang: zh, label_zh: "AGENTS + opencode.jsonc 架构（中文）" }
     desc_en: "OpenCode AGENTS.md + opencode.jsonc — architecture, precedence and workflow: how the two surfaces load, resolve conflicts, evaluate permissions, and isolate across submodule context walls; verified against anomalyco/opencode source HEAD e11dbd0."
