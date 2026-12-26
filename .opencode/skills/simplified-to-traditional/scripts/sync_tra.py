@@ -78,6 +78,7 @@ OVERRIDES = [
     ("製表符", "制表符"),  # ai-thoughts: tab character (制表符), not 製 (manufacture)
     ("里加", "裡加"),  # ai-thoughts: 里 = "inside" (…里加), not the unit 里 after Latin text
     ("幹淨", "乾淨"),  # ai-thoughts: 干 = dry/clean (干净), not 幹
+    ("AI 乾的嗎", "AI 幹的嗎"),  # 幹 means to do the work.
     ("可擴充套件性", "可擴充性"),  # ai-thoughts: 拡展性 → 擴充性; s2twp leaks 套件
     ("介面連線", "介面連接"),  # ai-thoughts: 连接 = "connected by", not 連線
     ("介面與實現", "介面與實作"),  # ai-thoughts: 实现 = implementation → 實作
