@@ -12,7 +12,17 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 
 ## Contents
 
-### I. Second Brain & Knowledge Management
+### I. Solo Business & Personal Writing
+
+| Article | Description |
+|---|---|
+| [AI Is Patient. Are You?](docs/261225-ai-is-patient.md) | Christmas thoughts on a year of coding and writing with AI, working at my own pace and finding the courage to say “I misunderstood you” over dinner. |
+| [raindrop-bookmark-manager](docs/260606-raindrop.md) | Notes on Raindrop.io as a bookmark manager — privacy, security, and open-source clients |
+| [tech-conversation](docs/260521-tech-interview.md) | Tech Q&A conversation (not a job interview) on day-to-day AI agent workflows — mindset, environment, skills, prompts, work style, quality, and security |
+| [engage-ai](docs/260420-engage-ai.md) | Notes and links on Claude tooling and AI productivity tips for developers |
+| [the-timeless-allure-of-motorcycle-riding](docs/260323-the-timeless-allure-of-motorcycle-riding.md) | English article on motorcycle culture, history, and riding styles |
+
+### II. Second Brain & Knowledge Management
 
 | Article | Description |
 |---|---|
@@ -22,7 +32,7 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [ollama-gpu](docs/260716-ollama-gpu.md) | Running Ollama on Arch Linux with AMD GPUs (GPD Win 4) — diagnosing low GPU utilization and switching to the ROCm build |
 | [2nd-brain-design](docs/260710-2nd-brain-design.md) | Design doc for an AI-powered bilingual knowledge assistant ("2nd Brain") on Obsidian — architecture, milestones, and tech stack |
 
-### II. Cross-Platform & Comparative
+### III. Cross-Platform & Comparative
 
 | Article | Description |
 |---|---|
@@ -49,7 +59,7 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [choose-between-opencode-and-claude-code](docs/260513-choose-cc-opencode.md) | Comparison of OpenCode vs Claude Code for running Claude Opus and other models |
 | [engageOpenClaw](docs/260420-engage-openclaw.md) | Reflections after 3 months with OpenClaw and Hermes: orchestrating multi-step AI tasks and per-section image generation workflows |
 
-### III. Personal Tech, Privacy & Gaming
+### IV. Personal Tech, Privacy & Gaming
 
 | Article | Description |
 |---|---|
@@ -70,7 +80,7 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [immutable-os-strategy](docs/260622-immutable-os.md) | Personal strategy on "immutable" OS choices — why a quarter-century Linux power user sticks with native Arch Linux and Debian LTS over Bazzite/Silverblue |
 | [dcs-joystick-tuning](docs/260620-dcs-joystick-tuning.md) | Beginner's guide to DCS World with a VKB Gladiator NXT EVO joystick and a no-numpad keyboard — game-mode flying, keybindings, and axis tuning |
 
-### IV. Hermes Agent ⚕
+### V. Hermes Agent ⚕
 
 | Article | Description |
 |---|---|
@@ -91,21 +101,12 @@ Custom OpenCode skills developed here auto-publish to [ClawHub](https://clawhub.
 | [hermes-connect-nvidiamodel-openrouter](docs/260421-hermes-connect-nvidiamodel-openrouter.md) | Guide to connecting Hermes to Nvidia Nemotron free model via OpenRouter, with primary and fallback model configuration |
 | [hermes-openrouter-elephant-alpha](docs/260414-hermes-elephant-alpha.md) | Practical guide to setting up Hermes with OpenRouter's free Elephant-Alpha model as an alternative to OpenClaw, including WhatsApp integration and multi-user configuration |
 
-### V. History, Culture & Philosophy
+### VI. History, Culture & Philosophy
 
 | Article | Description |
 |---|---|
 | [terminal-is-an-art](docs/260811-terminal-is-an-art.md) | Almost 30 years on Unix/Linux distilled into why the command line is an art — simple, direct, honest, powerful, universal, and still growing as AI agents' natural interface |
 | [unknown-unknowns](docs/260722-unknown-unknowns2.md) | Personal essay on the four types of knowledge — known knowns, known unknowns, unknown knowns, and the unknown unknowns that shape our lives |
-
-### VI. Solo Business & Personal Writing
-
-| Article | Description |
-|---|---|
-| [raindrop-bookmark-manager](docs/260606-raindrop.md) | Notes on Raindrop.io as a bookmark manager — privacy, security, and open-source clients |
-| [tech-conversation](docs/260521-tech-interview.md) | Tech Q&A conversation (not a job interview) on day-to-day AI agent workflows — mindset, environment, skills, prompts, work style, quality, and security |
-| [engage-ai](docs/260420-engage-ai.md) | Notes and links on Claude tooling and AI productivity tips for developers |
-| [the-timeless-allure-of-motorcycle-riding](docs/260323-the-timeless-allure-of-motorcycle-riding.md) | English article on motorcycle culture, history, and riding styles |
 
 ### VII. OpenClaw Platform 🦞
 
@@ -122,6 +123,7 @@ Developed in this repo and auto-published to [ClawHub](https://clawhub.ai/j3ffya
 
 | Skill | Description |
 |---|---|
+| [simplified-to-traditional](https://clawhub.ai/j3ffyang/skills/simplified-to-traditional) | Convert a Simplified-Chinese article in ai-thoughts/docs/ into its Traditional-Chinese twin, and keep the two in sync. The Simplified article is the source of truth and lives as <YYMMDD-slug>-zh-hans.md; the Traditional twin is generated to <YYMMDD-slug>-zh-hant.md with OpenCC (s2twp) plus a permanent cross-link. Use when the user asks to make, sync, or update the Traditional (繁體) version of a Chinese article — "convert to traditional", "做繁體版", "同步繁简", "zh-hant", "繁體". Never runs automatically; acts only on an explicitly named article. Future articles only — do NOT backfill existing files unless the user explicitly orders it. |
 | [md-to-twitter](https://clawhub.ai/j3ffyang/skills/md-to-twitter) | Export Markdown for X Articles with bold numbered sections. Use --clip to copy the rendered article automatically on Wayland. Use --text for plain text. |
 | [xps-plex](https://clawhub.ai/j3ffyang/skills/xps-plex) | Project a page or Plex live TV on a second Hyprland machine over SSH. Use for channel changes, fullscreen video, silent or frozen playback, remote browser status and v2rayN startup. |
 | [skills-hub-publish](https://clawhub.ai/j3ffyang/skills/skills-hub-publish) | Publish this repository's skills to skills-hub.ai through the official CLI. Use when the user asks to publish skills to skills-hub, preview what would upload, check registry status, or add the required category to skill frontmatter. It never uploads without a dry-run plan and explicit approval. |
@@ -130,7 +132,6 @@ Developed in this repo and auto-published to [ClawHub](https://clawhub.ai/j3ffya
 | [untrusted-code-safety](https://clawhub.ai/j3ffyang/skills/untrusted-code-safety) | Zero-trust procedure for reviewing or running code from an unknown source. Use when reviewing, vetting, cloning, installing, or running code from an untrusted source (repo invites, packages, scripts, executable config files), when asked whether code is safe or hazardous, when executed code may read secrets/files or reach the network, and when the user says "raise hands", "stop and alert", or "sandbox it". Also trigger on suspicion of malicious, harmful, deceptive, cheating, or stealing behavior. |
 | [unwrap-markdown](https://clawhub.ai/j3ffyang/skills/unwrap-markdown) | Unwrap hard-wrapped Markdown prose into one line per paragraph, while keeping code fences, tables, headings, setext headings, lists, blockquotes, hard line breaks, and YAML frontmatter intact. Use when a Markdown file was written with hard line breaks at a fixed width and needs to become one paragraph per line, when checking a folder of Markdown files for hard-wrapped prose (for CI), or when the user asks to unwrap, reflow, or un-hard-wrap Markdown. Handles CJK text without adding spaces between Chinese or Japanese characters. |
 | [story-telling](https://clawhub.ai/j3ffyang/skills/story-telling) | Generate a narration script (voiceover + shot list + per-clip visual prompts + music cues) for a personal travel-story video or essay, from a thought-flow master skill and the author's own photos. Use when the user wants "a script", "旁白脚本", a storytelling/故事化 script for a video, or asks to turn a personal travel story (e.g. the death-in-Mexico project) into a narrated video or essay. Output is Simplified Chinese first-person storytelling, engine-agnostic in voiceover and timing, engine-specific in clip prompts. Never runs automatically; acts only when the user asks for a script. |
-| [simplified-to-traditional](https://clawhub.ai/j3ffyang/skills/simplified-to-traditional) | Convert a Simplified-Chinese article in ai-thoughts/docs/ into its Traditional-Chinese twin, and keep the two in sync. The Simplified article is the source of truth and lives as <YYMMDD-slug>-zh-hans.md; the Traditional twin is generated to <YYMMDD-slug>-zh-hant.md with OpenCC (s2twp) plus a permanent cross-link. Use when the user asks to make, sync, or update the Traditional (繁體) version of a Chinese article — "convert to traditional", "做繁體版", "同步繁简", "zh-hant", "繁體". Never runs automatically; acts only on an explicitly named article. Future articles only — do NOT backfill existing files unless the user explicitly orders it. |
 | [security-writeup-bad-effects](https://clawhub.ai/j3ffyang/skills/security-writeup-bad-effects) | Add a plain per-section "Bad effect:" statement to each section of a defensive security or incident-analysis write-up, naming the concrete harm and the failure mode. Use when reviewing or finishing a security/analysis article (e.g. a malware dissection) or when the user asks what the bad effect of a section is or wants each section annotated. |
 | [resize-for-banner](https://clawhub.ai/j3ffyang/skills/resize-for-banner) | Resize an image into a Twitter/X header banner (5:2, 1500x600) using ImageMagick. The image is rescaled to fit and the leftover space is padded black — never cropped, so no content is lost. Use when the user wants a Twitter/X banner for an article or infographic. Twitter/X is the only target: LinkedIn and blog headers accept the original image, so never generate a derivative for them. Never overwrites the original — writes a new file in `imgs/banners/`. |
 | [mac-remote](https://clawhub.ai/j3ffyang/skills/mac-remote) | Inspect or administer a macOS machine over SSH, on the LAN or through a reverse tunnel. Every command requires explicit approval before execution, including read-only checks. Use for health reports, app launches, VSCodium workspace setup, SSH UI automation, screenshot permissions, app removal, and tunnel diagnosis. |

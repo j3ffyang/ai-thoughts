@@ -12,7 +12,21 @@
 
 ## 目录
 
-### 一、第二大脑与知识管理
+### 一、一人企业与个人随笔
+
+| 文章 | 简介 |
+|---|---|
+| [AI Is Patient. Are You?](docs/261225-ai-is-patient.md) · [AI 很有耐心。你呢？](docs/261225-ai-is-patient-zh-hans.md) | 圣诞随想：这一年，我和 AI 一起写代码、写文章，学着按自己的节奏做事，也想在餐桌上多一点说出“我误会你的意思了”的勇气。 |
+| [raindrop-bookmark-manager](docs/260606-raindrop.md) | Raindrop.io 书签管理工具的使用笔记——隐私、安全与开源客户端 |
+| [raindrop-bookmark-manager](docs/260606-raindrop-chn.md) | 书签管理器 Raindrop.io 的隐私、安全与开源客户端使用笔记（简体中文） |
+| [tech-conversation](docs/260521-tech-interview.md) | 技术问答对话（非面试）：AI Agent 日常工作流——思维模式、环境准备、技能、提示词、工作方式与安全 |
+| [tech-conversation](docs/260521-tech-interview-chn.md) | 技术问答对话（非面试）：AI Agent 日常工作流（简体中文） |
+| [engage-ai](docs/260420-engage-ai.md) | Claude工具使用笔记与面向开发者的AI效率提升技巧 |
+| [the-timeless-allure-of-motorcycle-riding](docs/260323-the-timeless-allure-of-motorcycle-riding.md) | 摩托车文化、历史与骑行风格英文文章 |
+| [timeless-allure-motorcycle-riding](docs/260323-timeless-allure-motorcycle-riding-chn.md) | 摩托车骑行主题文章中文重写版，附各章节配图 |
+| [一人公司](docs/260317-illustrated.md) | 借助AI创办一人企业的图文指南——六个步骤、推荐技术栈与90天路线图（中文） |
+
+### 二、第二大脑与知识管理
 
 | 文章 | 简介 |
 |---|---|
@@ -23,7 +37,7 @@
 | [ollama-gpu](docs/260716-ollama-gpu.md) | 在Arch Linux上以AMD GPU（GPD Win 4）运行Ollama——排查GPU利用率过低并切换到ROCm版本 |
 | [2nd-brain-design](docs/260710-2nd-brain-design.md) | 基于Obsidian的中英双语AI知识助手（"第二大脑"）设计文档——架构、里程碑与技术栈 |
 
-### 二、跨平台与比较
+### 三、跨平台与比较
 
 | 文章 | 简介 |
 |---|---|
@@ -53,7 +67,7 @@
 | [opencode-vs-claude-code_chn](docs/260513-choose-cc-opencode-chn.md) | OpenCode 与 Claude Code 对比（简体中文） |
 | [engageOpenClaw](docs/260420-engage-openclaw.md) | 使用OpenClaw与Hermes三个月后的复盘：多步骤AI任务编排与章节配图生成工作流 |
 
-### 三、个人技术、隐私与游戏
+### 四、个人技术、隐私与游戏
 
 | 文章 | 简介 |
 |---|---|
@@ -75,7 +89,7 @@
 | [immutable-os-strategy](docs/260622-immutable-os.md) | "不可变操作系统"选型策略——为何一位使用Linux四分之一世纪的老用户坚持原生Arch与Debian LTS，而非Bazzite/Silverblue |
 | [dcs-joystick-tuning](docs/260620-dcs-joystick-tuning.md) | DCS World新手入门指南：VKB Gladiator NXT EVO摇杆 + 无数字键盘的键位映射、游戏模式飞行与摇杆轴调校 |
 
-### 四、Hermes Agent ⚕
+### 五、Hermes Agent ⚕
 
 | 文章 | 简介 |
 |---|---|
@@ -103,26 +117,13 @@
 | [hermes-openrouter-elephant-alpha](docs/260414-hermes-elephant-alpha.md) | 将Hermes接入OpenRouter免费Elephant-Alpha模型的实操指南（作为OpenClaw的替代方案），含WhatsApp集成与多用户配置 |
 | [hermes-openrouter-elephant-alpha_chn](docs/260414-hermes-elephant-alpha-chn.md) | 使用 Hermes 连接 OpenRouter 免费 Elephant-Alpha 模型的配置指南（简体中文） |
 
-### 五、历史、文化与哲思
+### 六、历史、文化与哲思
 
 | 文章 | 简介 |
 |---|---|
 | [terminal-is-an-art](docs/260811-terminal-is-an-art.md) · [terminal-is-an-art](docs/260811-terminal-is-an-art-chn.md) | 近30年Unix/Linux经验凝练：命令行为何是艺术——简单、直接、诚实、强大、通用，且作为AI智能体的原生界面仍在进化 |
 | [unknown-unknowns](docs/260722-unknown-unknowns2.md) | 关于知识四种类型的个人随笔——已知的已知、已知的未知、未知的已知，以及塑造我们人生的"未知的未知" |
 | [unknown-unknowns](docs/260722-unknown-unknowns2-chn.md) | 不知道自己不知道的事——知识的四种类型（简体中文） |
-
-### 六、一人企业与个人随笔
-
-| 文章 | 简介 |
-|---|---|
-| [raindrop-bookmark-manager](docs/260606-raindrop.md) | Raindrop.io 书签管理工具的使用笔记——隐私、安全与开源客户端 |
-| [raindrop-bookmark-manager](docs/260606-raindrop-chn.md) | 书签管理器 Raindrop.io 的隐私、安全与开源客户端使用笔记（简体中文） |
-| [tech-conversation](docs/260521-tech-interview.md) | 技术问答对话（非面试）：AI Agent 日常工作流——思维模式、环境准备、技能、提示词、工作方式与安全 |
-| [tech-conversation](docs/260521-tech-interview-chn.md) | 技术问答对话（非面试）：AI Agent 日常工作流（简体中文） |
-| [engage-ai](docs/260420-engage-ai.md) | Claude工具使用笔记与面向开发者的AI效率提升技巧 |
-| [the-timeless-allure-of-motorcycle-riding](docs/260323-the-timeless-allure-of-motorcycle-riding.md) | 摩托车文化、历史与骑行风格英文文章 |
-| [timeless-allure-motorcycle-riding](docs/260323-timeless-allure-motorcycle-riding-chn.md) | 摩托车骑行主题文章中文重写版，附各章节配图 |
-| [一人公司](docs/260317-illustrated.md) | 借助AI创办一人企业的图文指南——六个步骤、推荐技术栈与90天路线图（中文） |
 
 ### 七、OpenClaw 🦞 平台
 
@@ -142,6 +143,7 @@
 
 | 技能 | 简介 |
 |---|---|
+| [simplified-to-traditional](https://clawhub.ai/j3ffyang/skills/simplified-to-traditional) | Convert a Simplified-Chinese article in ai-thoughts/docs/ into its Traditional-Chinese twin, and keep the two in sync. The Simplified article is the source of truth and lives as <YYMMDD-slug>-zh-hans.md; the Traditional twin is generated to <YYMMDD-slug>-zh-hant.md with OpenCC (s2twp) plus a permanent cross-link. Use when the user asks to make, sync, or update the Traditional (繁體) version of a Chinese article — "convert to traditional", "做繁體版", "同步繁简", "zh-hant", "繁體". Never runs automatically; acts only on an explicitly named article. Future articles only — do NOT backfill existing files unless the user explicitly orders it. |
 | [md-to-twitter](https://clawhub.ai/j3ffyang/skills/md-to-twitter) | Export Markdown for X Articles with bold numbered sections. Use --clip to copy the rendered article automatically on Wayland. Use --text for plain text. |
 | [xps-plex](https://clawhub.ai/j3ffyang/skills/xps-plex) | Project a page or Plex live TV on a second Hyprland machine over SSH. Use for channel changes, fullscreen video, silent or frozen playback, remote browser status and v2rayN startup. |
 | [skills-hub-publish](https://clawhub.ai/j3ffyang/skills/skills-hub-publish) | Publish this repository's skills to skills-hub.ai through the official CLI. Use when the user asks to publish skills to skills-hub, preview what would upload, check registry status, or add the required category to skill frontmatter. It never uploads without a dry-run plan and explicit approval. |
@@ -150,7 +152,6 @@
 | [untrusted-code-safety](https://clawhub.ai/j3ffyang/skills/untrusted-code-safety) | Zero-trust procedure for reviewing or running code from an unknown source. Use when reviewing, vetting, cloning, installing, or running code from an untrusted source (repo invites, packages, scripts, executable config files), when asked whether code is safe or hazardous, when executed code may read secrets/files or reach the network, and when the user says "raise hands", "stop and alert", or "sandbox it". Also trigger on suspicion of malicious, harmful, deceptive, cheating, or stealing behavior. |
 | [unwrap-markdown](https://clawhub.ai/j3ffyang/skills/unwrap-markdown) | Unwrap hard-wrapped Markdown prose into one line per paragraph, while keeping code fences, tables, headings, setext headings, lists, blockquotes, hard line breaks, and YAML frontmatter intact. Use when a Markdown file was written with hard line breaks at a fixed width and needs to become one paragraph per line, when checking a folder of Markdown files for hard-wrapped prose (for CI), or when the user asks to unwrap, reflow, or un-hard-wrap Markdown. Handles CJK text without adding spaces between Chinese or Japanese characters. |
 | [story-telling](https://clawhub.ai/j3ffyang/skills/story-telling) | Generate a narration script (voiceover + shot list + per-clip visual prompts + music cues) for a personal travel-story video or essay, from a thought-flow master skill and the author's own photos. Use when the user wants "a script", "旁白脚本", a storytelling/故事化 script for a video, or asks to turn a personal travel story (e.g. the death-in-Mexico project) into a narrated video or essay. Output is Simplified Chinese first-person storytelling, engine-agnostic in voiceover and timing, engine-specific in clip prompts. Never runs automatically; acts only when the user asks for a script. |
-| [simplified-to-traditional](https://clawhub.ai/j3ffyang/skills/simplified-to-traditional) | Convert a Simplified-Chinese article in ai-thoughts/docs/ into its Traditional-Chinese twin, and keep the two in sync. The Simplified article is the source of truth and lives as <YYMMDD-slug>-zh-hans.md; the Traditional twin is generated to <YYMMDD-slug>-zh-hant.md with OpenCC (s2twp) plus a permanent cross-link. Use when the user asks to make, sync, or update the Traditional (繁體) version of a Chinese article — "convert to traditional", "做繁體版", "同步繁简", "zh-hant", "繁體". Never runs automatically; acts only on an explicitly named article. Future articles only — do NOT backfill existing files unless the user explicitly orders it. |
 | [security-writeup-bad-effects](https://clawhub.ai/j3ffyang/skills/security-writeup-bad-effects) | Add a plain per-section "Bad effect:" statement to each section of a defensive security or incident-analysis write-up, naming the concrete harm and the failure mode. Use when reviewing or finishing a security/analysis article (e.g. a malware dissection) or when the user asks what the bad effect of a section is or wants each section annotated. |
 | [resize-for-banner](https://clawhub.ai/j3ffyang/skills/resize-for-banner) | Resize an image into a Twitter/X header banner (5:2, 1500x600) using ImageMagick. The image is rescaled to fit and the leftover space is padded black — never cropped, so no content is lost. Use when the user wants a Twitter/X banner for an article or infographic. Twitter/X is the only target: LinkedIn and blog headers accept the original image, so never generate a derivative for them. Never overwrites the original — writes a new file in `imgs/banners/`. |
 | [mac-remote](https://clawhub.ai/j3ffyang/skills/mac-remote) | Inspect or administer a macOS machine over SSH, on the LAN or through a reverse tunnel. Every command requires explicit approval before execution, including read-only checks. Use for health reports, app launches, VSCodium workspace setup, SSH UI automation, screenshot permissions, app removal, and tunnel diagnosis. |

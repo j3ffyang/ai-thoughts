@@ -48,6 +48,13 @@ rows:
   - section: solo
     status: published
     links:
+      - { label: "AI Is Patient. Are You?", path: "docs/261225-ai-is-patient.md", lang: en }
+      - { label: "ai-is-patient-zh-hans", path: "docs/261225-ai-is-patient-zh-hans.md", lang: zh, label_zh: "AI 很有耐心。你呢？" }
+    desc_en: "Christmas thoughts on a year of coding and writing with AI, working at my own pace and finding the courage to say “I misunderstood you” over dinner."
+    desc_zh: "圣诞随想：这一年，我和 AI 一起写代码、写文章，学着按自己的节奏做事，也想在餐桌上多一点说出“我误会你的意思了”的勇气。"
+  - section: solo
+    status: published
+    links:
       - { label: "one-person-company", path: "docs/260317-illustrated.md", lang: zh, label_zh: "一人公司" }
     desc_zh: "借助AI创办一人企业的图文指南——六个步骤、推荐技术栈与90天路线图（中文）"
   - section: solo
